@@ -55,6 +55,7 @@ int main(void)
 	float ballLeftBound = ballRadius;
 	float ballRightBound = WIDTH - ballRadius;
 	long lastBounce = clock() - 1000000;
+	long lastDrift = clock() - 1000000;
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
 	//Paddle
@@ -66,7 +67,7 @@ int main(void)
 	float padSpeed = 400;
 	Color padColor = BLACK;
 	Color padCircleColor= RED;
-	float padFriction = 0.95;
+	float padFriction = 0.925;
 	float padInputMovement = 0;
 	float padRightBound = WIDTH - (padWidth + padCircleRadius);
 	float padLeftBound = padCircleRadius;
@@ -80,8 +81,10 @@ int main(void)
 
 	// SFX
 	Sound rebound_mp3 = LoadSound("assets/sounds/boom.mp3");
-
-
+	Sound drift_mp3 = LoadSound("assets/sounds/drift.mp3");
+	Image amiImage = LoadImage("assets/images/LACOURSE2.png");
+	Texture2D ami = LoadTextureFromImage(amiImage);
+	UnloadImage(amiImage);
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
 	//--------------------------------------------------------------------------------------
@@ -90,17 +93,26 @@ int main(void)
 		//PAD MOVEMENT BY PLAYER
 		bool left = IsKeyDown(KEY_LEFT);
 		bool right = IsKeyDown(KEY_RIGHT);
-
+		int drift = 0;
 		if (left && !right) {
 			padInputMovement = -1;
 		}
 		else if (right && !left) {
 			padInputMovement = 1;
 		}
-		else padInputMovement*= padFriction;
-
+		else {
+			padInputMovement *= padFriction;
+			drift = 1;
+		}
 		//COLLISION CHECK FOR PAD
 		float newPadX = padX + padInputMovement * padSpeed * GetFrameTime();
+		
+		if ((drift == 1) && ( (int) newPadX != (int) padX) && !IsSoundPlaying(drift_mp3) && clock()-lastDrift>1500 )
+		{
+			PlaySound(drift_mp3);
+			lastDrift = clock();
+		}
+
 
 		if (padRightBound < newPadX) {
 			padX = padRightBound;
@@ -199,10 +211,12 @@ int main(void)
 			//Ball
 			DrawCircle(ballX + screenShake.x, ballY + screenShake.y, max(ballRadius, (lastBounce - clock() + 150) * 0.3), ballColor);
 
-			//Paddle
+			/*Paddle*/
 			DrawCircle(padX + screenShake.x, padY + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
 			DrawCircle(padX + padWidth + screenShake.x, padY + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
 			DrawRectangle(padX + screenShake.x, padY + screenShake.y, padWidth, padHeight, padColor);
+			DrawTextureEx(ami, (Vector2) { padX + screenShake.x - padCircleRadius*2, padY + screenShake.y}, 0, 2,WHITE);
+
 
 			//Bricks
 			DrawRectangle(100 + screenShake.x, 200 + screenShake.y, 100, 50, BLUE);
@@ -219,6 +233,6 @@ int main(void)
 
 	CloseAudioDevice();
 	CloseWindow();
-
+	UnloadTexture(ami);
 	return 0;
 }
