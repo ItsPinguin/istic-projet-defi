@@ -46,17 +46,18 @@ int main(void)
 	Vector2 velocity = (Vector2){ 1., 1. };
 	float ballRadius = 10.0;
 	Color ballColor = ORANGE;
-	float ballSpeed = 325;
+	float ballSpeed = 500;
 	float ballFriction = 0.9;
 	float ballLeftBound = ballRadius;
 	float ballRightBound = WIDTH - ballRadius;
 
+	Vector2 inputVelocity = (Vector2){ 1., 1. };
 	//Paddle
 	float padX = 150.;
 	float padY = 750.;
 	float padWidth = 100.;
 	float padHeight = 30.;
-	float padCircleRadius = padHeight / 2;
+	float padCircleRadius = padHeight;
 	float padSpeed = 400;
 	Color padColor = BLACK;
 	Color padCircleColor= RED;
@@ -64,7 +65,6 @@ int main(void)
 	float padInputMovement = 0;
 	float padRightBound = WIDTH - (padWidth + padCircleRadius);
 	float padLeftBound = padCircleRadius;
-
 
 
 	//Brick
@@ -105,7 +105,6 @@ int main(void)
 
 		// BALL MOVEMENT BY PLAYER
 		/*
-		Vector2 inputVelocity = (Vector2){ 0, 0 };
 		if (IsKeyDown(KEY_W) && !IsKeyDown(KEY_S)) {
 			inputVelocity.y = -1;
 		}
@@ -118,27 +117,25 @@ int main(void)
 		}
 		else if (IsKeyDown(KEY_D) && !IsKeyDown(KEY_A)) {
 			inputVelocity.x = 1;
-		}
+		}*/
+		
 
-		if (Vector2Length(inputVelocity) == 0) {
-			
-		}
-		*/
-		velocity = Vector2Scale(Vector2Normalize(velocity), ballSpeed*GetFrameTime());
-		
-		
+		velocity = Vector2Scale(Vector2Normalize(inputVelocity), ballSpeed*GetFrameTime());
+		Rectangle padRectangle = { padX,padY,padWidth,padHeight };
+		Vector2 padRightCircle = (Vector2){ padX, padY + padCircleRadius };
+		Vector2 padLeftCircle = (Vector2){ padX + padWidth, padY + padCircleRadius };
 
 		//COLLISION CHECK FOR BALL
 		float newBallX = ballX+ velocity.x;
 		if (newBallX < ballLeftBound)
 		{
 			ballX = ballLeftBound;
-			velocity.x = -velocity.x;
+			inputVelocity.x = -inputVelocity.x;
 		}
 		else if(newBallX > ballRightBound)
 		{
 			ballX = ballRightBound;
-			velocity.x = -velocity.x;
+			inputVelocity.x = -inputVelocity.x;
 
 		}else ballX += velocity.x;
 		
@@ -147,17 +144,36 @@ int main(void)
 		if (newBallY - ballRadius < 0)
 		{
 			ballY = ballRadius;
-			velocity.y = -velocity.y;
+			inputVelocity.y = -inputVelocity.y;
 		}
 		else if (newBallY + ballRadius > HEIGHT)
 		{
 			ballY = HEIGHT - ballRadius;
-			velocity.y = -velocity.y;
-
+			inputVelocity.y = -inputVelocity.y;
 		}
-		else { 
+		else {
+			if (CheckCollisionCircleRec((Vector2) { ballX, ballY }, ballRadius, padRectangle)) {
+				ballY = padY-ballRadius;
+				inputVelocity.y = -abs(inputVelocity.y);
+			}
+			else if (CheckCollisionCircles(padLeftCircle, padCircleRadius, (Vector2) { ballX, ballY }, ballRadius))
+			{
+				ballRadius += 50;
+				float ballLeftBound = ballRadius;
+				float ballRightBound = WIDTH - ballRadius;
+
+			}
+			else if (CheckCollisionCircles(padRightCircle, padCircleRadius, (Vector2) { ballX, ballY }, ballRadius))
+			{
+				ballRadius += 50;
+				float ballLeftBound = ballRadius;
+				float ballRightBound = WIDTH - ballRadius; 
+			}
+
 			ballY += velocity.y; 
 		}
+
+
 
 
 		BeginDrawing();
