@@ -202,7 +202,7 @@ int main(void)
 	}
 
 	CloseAudioDevice();
-	CloseWindow();    
+	CloseWindow();
 
 	return 0;
 }
