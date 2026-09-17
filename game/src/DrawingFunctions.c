@@ -1,0 +1,70 @@
+#include "DrawingFunctions.h"
+
+#include <raylib.h>
+#include <raymath.h>
+
+#include "GeometryPrimitive.h"
+
+void drawBall(Ball b) {
+	// TODO
+}
+
+void drawPaddle(Paddle p)
+{
+	// TODO
+}
+
+void drawBrick(Brick b)
+{
+	// TODO
+}
+
+// ----------------
+
+void drawBricks(BrickContainer* bc)
+{
+	// TODO
+}
+
+void drawBalls(BallContainer* bc)
+{
+	// TODO
+}
+
+// ----------------
+
+Color targetBrickColor(int hitLeft)
+{
+	return BLANK; // TODO
+}
+
+Color fadeToward(Color current, Color target, float fadeValue) {
+	Vector4 currentAsV4 = ColorNormalize(current);
+	Vector4 targetAsV4 = ColorNormalize(target);
+
+	Vector4 res = Vector4Lerp(currentAsV4, targetAsV4, fadeValue);
+	return ColorFromNormalized(res);
+}
+
+
+void fadeBricks(BrickContainer* bc, float fadeValue)
+{
+	// TODO
+}
+
+// ----------------
+
+
+void drawRectangleWithText(const char* text, RectangleV rect, Color background) {
+	// TODO
+}
+
+
+
+// ----------------
+
+
+void drawGame(GameData* game)
+{
+	// TODO
+}

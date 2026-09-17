@@ -1,0 +1,139 @@
+#include "BrickbreakerData.h"
+#include "DrawingFunctions.h"
+// ----------------
+
+Ball createBall(Vector2 startPos)
+{
+	Ball ball; // TODO
+	return ball;
+}
+
+
+
+// ----------------
+
+
+Paddle createPaddle()
+{
+	Paddle paddle; // TODO
+	return paddle;
+}
+
+
+// ----------------
+
+
+Brick createBrick(Vector2 topLeft, Vector2 size)
+{
+	Brick brick; // TODO
+	return brick;
+}
+
+
+
+// ----------------
+
+BrickContainer createBrickContainer()
+{
+	BrickContainer bc = {
+		.size = 0
+	};
+	return bc;
+}
+
+void addBrick(BrickContainer* bc, Brick b)
+{
+	if (bc->size < BRICK_MAX_NUMBER) {
+		bc->bricks[bc->size] = b;
+		bc->size += 1;
+	}
+}
+
+void removeBrick(BrickContainer* bc, int index)
+{
+	if (0 <= index && index < bc->size) {
+		bc->bricks[index] = bc->bricks[bc->size - 1];
+		bc->size -= 1;
+	}
+}
+
+
+void removeFadedBricks(BrickContainer* brickContainer)
+{
+	int i = 0;
+	while (i < brickContainer->size) {
+		if (brickContainer->bricks[i].color.a == 0) {
+			removeBrick(brickContainer, i);
+		}
+		else {
+			i++;
+		}
+	}
+}
+
+
+// ----------------
+
+BallContainer createBallContainer()
+{
+	BallContainer bc; // TODO
+	return bc;
+}
+
+void addBall(BallContainer* ballContainer, Ball b)
+{
+	// TODO
+}
+
+void removeBall(BallContainer* ballContainer, int index)
+{
+	// TODO
+}
+
+void removeDeadBalls(BallContainer* ballContainer)
+{
+	// TODO
+}
+
+
+
+// ----------------
+
+GameData createGame()
+{
+	GameData gd; // TODO
+	return gd;
+}
+
+
+// ----------------
+
+Vector2 getPositionInArrayArrangement(Vector2 startPos, Vector2 brickSize, int line, int column)
+{
+	return startPos; // TODO
+}
+
+BrickContainer createLevel1()
+{
+	BrickContainer bc =	createBrickContainer();
+	// TODO
+	return bc;
+}
+
+BrickContainer createLevel2()
+{
+	BrickContainer bc = createBrickContainer();
+	// TODO
+	return bc;
+}
+
+BrickContainer createLevel(int level)
+{
+	return createLevel1(); // TODO
+}
+
+
+
+
+
+

@@ -1,0 +1,134 @@
+#include "GeometryIntersection.h"
+
+
+// -----------------
+
+IntersectionData createIntersectionData() {
+	IntersectionData interData; // TODO
+	return interData;
+}
+
+IntersectionData closestCollisionData(IntersectionData a, IntersectionData b) {
+	return a; // TODO
+}
+
+
+// -----------------
+
+IntersectionData computeIntersectionVerticalSegment(MovingPoint ball, VerticalSegment segment)
+{
+	IntersectionData interData = createIntersectionData();
+
+	// TODO
+
+	return interData;
+}
+
+IntersectionData computeIntersectionHorizontalSegment(MovingPoint ball, HorizontalSegment segment)
+{
+	IntersectionData interData = createIntersectionData();
+
+	// TODO
+
+	return interData;
+}
+
+IntersectionData computeIntersectionRectangle(MovingPoint ball, RectangleV r)
+{
+	IntersectionData interData = createIntersectionData();
+
+	// TODO
+
+	return interData;
+}
+
+IntersectionData computeIntersectionCircularArc(MovingPoint ball, CircularArc arc)
+{
+	IntersectionData interData = createIntersectionData();
+
+	// projection du centre de l'arc sur la droite du movement
+	float d_proj = Vector2DotProduct(Vector2Subtract(arc.center, ball.position), ball.direction);
+	Vector2 projectionPoint = Vector2Add(ball.position, Vector2Scale(ball.direction, d_proj));
+
+	float distanceProjCenter = Vector2Distance(arc.center, projectionPoint);
+	if (d_proj < 0 || distanceProjCenter > arc.radius) {
+		return interData; // NO HIT
+	}
+
+	// Phytagore
+	float distanceProjHit = sqrtf(arc.radius * arc.radius - distanceProjCenter * distanceProjCenter);
+
+	// Distance entre balle et point d'intersection
+	float d_hit = d_proj - distanceProjHit / Vector2Length(ball.direction);
+	Vector2 intersectionPoint = Vector2Add(ball.position, Vector2Scale(ball.direction, d_hit));
+
+	// Vecteur normal à l'arc de cercle en le point d'intersection
+	Vector2 normal = Vector2Normalize(Vector2Subtract(intersectionPoint, arc.center));
+
+	float angleInterPoint = angleFromVector2(Vector2Subtract(intersectionPoint, arc.center));
+	if (!isAngleBetween(angleInterPoint, arc.startAngleDegree, arc.endAngleDegree)) {
+		return interData; // NO HIT
+	}
+
+	interData.hasIntersection = true;
+	interData.intersectionDistance = d_hit;
+	interData.intersectionPoint = intersectionPoint;
+	interData.reflectedDirection = normal;
+
+	return interData;
+}
+
+
+
+
+
+
+// -----------------
+
+IntersectionData computeIntersectionVerticalSegmentCircle(MovingCircle ball, VerticalSegment segment) {
+	return createIntersectionData(); // TODO
+}
+
+IntersectionData computeIntersectionHorizontalSegmentCircle(MovingCircle ball, HorizontalSegment segment) {
+	return createIntersectionData(); // TODO
+}
+
+IntersectionData computeIntersectionRectangleCircle(MovingCircle ball, RectangleV r)
+{
+	return createIntersectionData(); // TODO
+}
+
+IntersectionData computeIntersectionCircularArcCircle(MovingCircle ball, CircularArc arc)
+{
+	return createIntersectionData(); // TODO
+}
+
+
+// ----------------- 
+
+float angleFromVector2(Vector2 v)
+{
+	return Vector2Angle((Vector2) { 1, 0 }, v) / PI * 180;
+}
+
+float normalizeAngle(float angle)
+{
+	float angleMod360 = fmod(angle, 360);
+	if (angle < 0) angle += 360;
+	return angle;
+
+}
+
+bool isAngleBetween(float angle, float startAngle, float endAngle)
+{
+	float angleNorm = normalizeAngle(angle);
+	float sAngleNorm = normalizeAngle(startAngle);
+	float eAngleNorm = normalizeAngle(endAngle);
+
+	if (sAngleNorm <= eAngleNorm) {
+		return sAngleNorm <= angleNorm && angleNorm <= eAngleNorm;
+	}
+	else {
+		return !(eAngleNorm <= angleNorm && angleNorm <= sAngleNorm);
+	}
+}
