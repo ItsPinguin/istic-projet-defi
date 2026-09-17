@@ -18,6 +18,7 @@
 #include "raymath.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <time.h>
 #include "ArduinoComP1DEFI.h"
 
 #include "BrickbreakerData.h"
@@ -39,6 +40,9 @@ int main(void)
 	InitWindow(WIDTH, HEIGHT, "Projet 1 DEFI - Martine - Yann");
 	InitAudioDevice();      // Initialize audio device
 	SetTargetFPS(60);       // Set our game to run at 60 frames-per-second
+
+	Vector2 screenShake = (Vector2){ 0., 0. };
+	long screenShakeDuration = 300;
 	
 	//Ball
 	float ballX = 150.;
@@ -50,6 +54,7 @@ int main(void)
 	float ballFriction = 0.9;
 	float ballLeftBound = ballRadius;
 	float ballRightBound = WIDTH - ballRadius;
+	long lastBounce = clock() - 1000000;
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
 	//Paddle
@@ -155,19 +160,21 @@ int main(void)
 			if (CheckCollisionCircleRec((Vector2) { ballX, ballY }, ballRadius, padRectangle)) {
 				ballY = padY-ballRadius;
 				inputVelocity.y = -abs(inputVelocity.y);
+				lastBounce = clock();
 			}
 			else if (CheckCollisionCircles(padLeftCircle, padCircleRadius, (Vector2) { ballX, ballY }, ballRadius))
 			{
-				ballRadius += 50;
+				//ballRadius += 50;
 				float ballLeftBound = ballRadius;
 				float ballRightBound = WIDTH - ballRadius;
-
+				lastBounce = clock();
 			}
 			else if (CheckCollisionCircles(padRightCircle, padCircleRadius, (Vector2) { ballX, ballY }, ballRadius))
 			{
-				ballRadius += 50;
+				//ballRadius += 50;
 				float ballLeftBound = ballRadius;
 				float ballRightBound = WIDTH - ballRadius; 
+				lastBounce = clock();
 			}
 
 			ballY += velocity.y; 
@@ -178,18 +185,21 @@ int main(void)
 
 		BeginDrawing();
 		{
+
+			screenShake.x = max((rand() / (double) 0x7fff) * ((lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+			screenShake.y = max((rand() / (double) 0x7fff) * ((lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
 			ClearBackground(RAYWHITE);
 			
 			//Ball
-			DrawCircle(ballX, ballY, ballRadius, ballColor);
+			DrawCircle(ballX + screenShake.x, ballY + screenShake.y, max(ballRadius, (lastBounce - clock() + 150) * 0.3), ballColor);
 
 			//Paddle
-			DrawCircle(padX, padY + padCircleRadius, padCircleRadius, padCircleColor);
-			DrawCircle(padX + padWidth, padY + padCircleRadius, padCircleRadius, padCircleColor);
-			DrawRectangle(padX, padY, padWidth, padHeight, padColor);
+			DrawCircle(padX + screenShake.x, padY + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
+			DrawCircle(padX + padWidth + screenShake.x, padY + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
+			DrawRectangle(padX + screenShake.x, padY + screenShake.y, padWidth, padHeight, padColor);
 
 			//Bricks
-			DrawRectangle(100, 200, 100, 50, BLUE);
+			DrawRectangle(100 + screenShake.x, 200 + screenShake.y, 100, 50, BLUE);
 					
 
 			DrawFPS(10, 10);
