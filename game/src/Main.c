@@ -78,6 +78,9 @@ int main(void)
 	float brickWidth = 100;
 	float brickHeight= 50;
 
+	// SFX
+	Sound rebound_mp3 = LoadSound("assets/sounds/boom.mp3");
+
 
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
@@ -161,6 +164,7 @@ int main(void)
 				ballY = padY-ballRadius;
 				inputVelocity.y = -abs(inputVelocity.y);
 				lastBounce = clock();
+				PlaySound(rebound_mp3);
 			}
 			else if (CheckCollisionCircles(padLeftCircle, padCircleRadius, (Vector2) { ballX, ballY }, ballRadius))
 			{
@@ -168,6 +172,7 @@ int main(void)
 				float ballLeftBound = ballRadius;
 				float ballRightBound = WIDTH - ballRadius;
 				lastBounce = clock();
+				PlaySound(rebound_mp3);
 			}
 			else if (CheckCollisionCircles(padRightCircle, padCircleRadius, (Vector2) { ballX, ballY }, ballRadius))
 			{
@@ -175,12 +180,13 @@ int main(void)
 				float ballLeftBound = ballRadius;
 				float ballRightBound = WIDTH - ballRadius; 
 				lastBounce = clock();
+				PlaySound(rebound_mp3);
 			}
 
 			ballY += velocity.y; 
 		}
 
-
+			
 
 
 		BeginDrawing();
