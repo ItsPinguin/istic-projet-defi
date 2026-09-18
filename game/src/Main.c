@@ -107,10 +107,18 @@ int main(void)
 		//COLLISION CHECK FOR PAD
 		float newPadX = padX + padInputMovement * padSpeed * GetFrameTime();
 		
-		if ((drift == 1) && ( (int) newPadX != (int) padX) && !IsSoundPlaying(drift_mp3) && clock()-lastDrift>1500 )
+		if ((drift == 1) && ( (int) newPadX != (int) padX) && clock()-lastDrift>350)
 		{
+			if (IsSoundPlaying(drift_mp3))
+			{
+				PauseSound(drift_mp3);
+			}
 			PlaySound(drift_mp3);
 			lastDrift = clock();
+		}
+		if (IsSoundPlaying(drift_mp3) && fabs(padInputMovement) != 1.0)
+		{
+			SetSoundVolume(drift_mp3, fabs(padInputMovement));
 		}
 
 
