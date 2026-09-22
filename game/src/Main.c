@@ -47,7 +47,7 @@ int main(void)
 	//Ball
 	Vector2 ballPos = {300.,150.};
 	Vector2 velocity = (Vector2){ 1., 1. };
-	float ballRadius = 10.0;
+	float ballRadius = 20.0;
 	Color ballColor = ORANGE;
 	float ballSpeed = 500;
 	float ballFriction = 0.9;
@@ -80,8 +80,11 @@ int main(void)
 	Sound rebound_mp3 = LoadSound("assets/sounds/boom.mp3");
 	Sound drift_mp3 = LoadSound("assets/sounds/drift.mp3");
 	Image amiImage = LoadImage("assets/images/LACOURSE2.png");
+	Image saucissonImage = LoadImage("assets/images/saucisson.png");
 	Texture2D ami = LoadTextureFromImage(amiImage);
+	Texture2D saucisson = LoadTextureFromImage(saucissonImage);
 	UnloadImage(amiImage);
+	UnloadImage(saucissonImage);
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
 	//--------------------------------------------------------------------------------------
@@ -214,7 +217,11 @@ int main(void)
 			ClearBackground(RAYWHITE);
 			
 			//Ball
-			DrawCircle(ballPos.x + screenShake.x, ballPos.y + screenShake.y, max(ballRadius, (lastBounce - clock() + 150) * 0.3), ballColor);
+			//DrawCircle(ballPos.x + screenShake.x, ballPos.y + screenShake.y, max(ballRadius, (lastBounce - clock() + 150) * 0.3), ballColor);
+			float timeSinceLastBounce = clock() - lastBounce + 1;
+			float actualRadius = ballRadius; // en pixels
+			//actualRadius = (sin(clock() / 1000)) * Clamp((150 - timeSinceLastBounce)/ 150, 0, 1) * 10 + actualRadius;
+			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ballPos, screenShake)), 0, actualRadius * 0.002, WHITE);
 
 			/*Paddle*/
 			DrawCircle(padPos.x + screenShake.x, padPos.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
