@@ -10,25 +10,27 @@
 // Rectangle
 
 typedef struct {
-	int remplaceMoi; // TODO
+	Vector2 topLeft;
+	Vector2 dimension;
 } RectangleV;
 
-//float left(RectangleV r); // A DECOMMENTER
-//float right(RectangleV r); // A DECOMMENTER
-//float top(RectangleV r); // A DECOMMENTER
-//float bottom(RectangleV r); // A DECOMMENTER
-//Vector2 topLeft(RectangleV r); // A DECOMMENTER
-//Vector2 topRight(RectangleV r); // A DECOMMENTER
-//Vector2 bottomLeft(RectangleV r); // A DECOMMENTER
-//Vector2 bottomRight(RectangleV r); // A DECOMMENTER
-//Vector2 centre(RectangleV r); // A DECOMMENTER
+float left(RectangleV r);
+float right(RectangleV r);
+float top(RectangleV r);
+float bottom(RectangleV r);
+Vector2 topLeft(RectangleV r);
+Vector2 topRight(RectangleV r);
+Vector2 bottomLeft(RectangleV r);
+Vector2 bottomRight(RectangleV r);
+Vector2 centre(RectangleV r);
 
 // Transforme un RectangleV en Rectangle equivalent
-//Rectangle toRaylibRec(RectangleV r); // A DECOMMENTER
+
+Rectangle toRaylibRec(RectangleV r);
 // Transforme un Rectangle en RectangleV equivalent
-//RectangleV fromRaylibRec(Rectangle r); // A DECOMMENTER
+RectangleV fromRaylibRec(Rectangle r);
 // Créer un RectangleV à partir de son centre et de sa taille.
-//RectangleV recVCentre(Vector2 centre, Vector2 size); // A DECOMMENTER
+RectangleV recVCentre(Vector2 centre, Vector2 size);
 
 // Segments (murs, briques)
 

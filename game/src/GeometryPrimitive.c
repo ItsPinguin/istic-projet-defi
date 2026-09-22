@@ -3,69 +3,71 @@
 
 float left(RectangleV r)
 {
-	return 0; // TODO
+	return r.topLeft.x;
 }
 
 float right(RectangleV r)
 {
-	return 0; // TODO
+	return r.topLeft.x + r.dimension.x;
 }
 
 float top(RectangleV r)
 {
-	return 0; // TODO
+	return r.topLeft.y;
 }
 
 float bottom(RectangleV r)
 {
-	return 0; // TODO
+	return r.topLeft.y + r.dimension.y;
 }
 
 Vector2 topLeft(RectangleV r)
 {
-	Vector2 res; // TODO
-	return res;
+	return r.topLeft;
 }
 
 Vector2 topRight(RectangleV r)
 {
-	Vector2 res; // TODO
+	Vector2 res = { r.topLeft.x + r.dimension.x, r.topLeft.y };
 	return res;
 }
 
 Vector2 bottomLeft(RectangleV r)
 {
-	Vector2 res; // TODO
+	Vector2 res = { r.topLeft.x, r.topLeft.y + r.dimension.y };
 	return res;
 }
 
 Vector2 bottomRight(RectangleV r)
 {
-	Vector2 res; // TODO
+	Vector2 res = { r.topLeft.x + r.dimension.x, r.topLeft.y + r.dimension.y};
 	return res;
 }
 
 Vector2 centre(RectangleV r)
 {
-	Vector2 res; // TODO
+	Vector2 res = { r.topLeft.x + r.dimension.x / 2.0, r.topLeft.y + r.dimension.y / 2.0};
 	return res;
 }
 
 Rectangle toRaylibRec(RectangleV r)
 {
-	Rectangle out; // TODO
+	Rectangle out = { r.topLeft.x, r.topLeft.y, r.dimension.x, r.dimension.y };
 	return out;
 }
 
 RectangleV fromRaylibRec(Rectangle r)
 {
-	RectangleV out; // TODO
+	RectangleV out = { { r.x, r.y }, { r.width, r.height } };
 	return out;
 }
 
 RectangleV recVCentre(Vector2 centre, Vector2 size)
 {
-	RectangleV out; // TODO
+	RectangleV out = {
+		{ centre.x - size.x / 2.0, centre.y - size.y / 2.0 },
+		size
+	};
 	return out;
 }
 
