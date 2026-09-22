@@ -21,9 +21,9 @@ typedef struct {
 } IntersectionData;
 
 // Créer une donnée d'intersection représentant l'absence d'intersection.
-//IntersectionData createIntersectionData(); // A DECOMMENTER
+IntersectionData createIntersectionData(); // A DECOMMENTER
 // Renvois l'intersection la plus proche. On supposera qu'en cas de hasIntersection, les deux intersectionDistance sont positives.
-//IntersectionData closestCollisionData(IntersectionData a, IntersectionData b); // A DECOMMENTER
+IntersectionData closestCollisionData(IntersectionData a, IntersectionData b); // A DECOMMENTER
 
 
 

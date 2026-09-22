@@ -75,13 +75,13 @@ RectangleV recVCentre(Vector2 centre, Vector2 size)
 
 VerticalSegment createVerticalSegmentfff(float x, float startY, float length)
 {
-	VerticalSegment vs; // TODO
+	VerticalSegment vs = { { x, startY }, length };
 	return vs;
 }
 
 VerticalSegment createVerticalSegmentVf(Vector2 start, float length)
 {
-	VerticalSegment vs; // TODO
+	VerticalSegment vs = { start, length };
 	return vs;
 }
 
