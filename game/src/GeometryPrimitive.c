@@ -28,19 +28,19 @@ Vector2 topLeft(RectangleV r)
 
 Vector2 topRight(RectangleV r)
 {
-	Vector2 res = { r.topLeft.x + r.dimension.x, r.topLeft.y };
+	Vector2 res = { right(r), top(r)};
 	return res;
 }
 
 Vector2 bottomLeft(RectangleV r)
 {
-	Vector2 res = { r.topLeft.x, r.topLeft.y + r.dimension.y };
+	Vector2 res = { left(r), bottom(r) };
 	return res;
 }
 
 Vector2 bottomRight(RectangleV r)
 {
-	Vector2 res = { r.topLeft.x + r.dimension.x, r.topLeft.y + r.dimension.y};
+	Vector2 res = { right(r), bottom(r) };
 	return res;
 }
 
