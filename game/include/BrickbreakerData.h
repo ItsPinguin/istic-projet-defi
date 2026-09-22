@@ -12,23 +12,23 @@
 
 // ----------------
 
-// Données d'une balle
+// Données d'une e
 typedef struct {
-	Vector2 ballPos ;
+	Vector2 pos ;
 	Vector2 velocity ;
-	float ballRadius ;
-	Color ballColor ;
-	float ballSpeed;
-	float ballFriction ;
-	float ballLeftBound;
-	float ballRightBound ;
+	float radius ;
+	Color color ;
+	float speed;
+	float friction ;
+	float leftBound;
+	float rightBound ;
 	long lastBounce ;
 	long lastDrift;
 } Ball;
 
 
 // Créer une balle avec les paramètres par défaut à la position indiquée.
-// Ball createBall(Vector2 startPos); // A DECOMMENTER
+Ball createBall(Vector2 startPos); // A DECOMMENTER
 
 
 // ----------------
