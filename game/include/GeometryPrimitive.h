@@ -39,8 +39,8 @@ typedef struct {
 	float length;
 } VerticalSegment;
 
-//VerticalSegment createVerticalSegmentVf(Vector2 start, float length); // A DECOMMENTER
-//VerticalSegment createVerticalSegmentfff(float x, float startY, float length); // A DECOMMENTER
+VerticalSegment createVerticalSegmentVf(Vector2 start, float length); // A DECOMMENTER
+VerticalSegment createVerticalSegmentfff(float x, float startY, float length); // A DECOMMENTER
 
 typedef struct {
 	Vector2 start; // point du segment avec l'abscisse (x) la plus petite

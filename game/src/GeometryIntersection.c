@@ -4,12 +4,18 @@
 // -----------------
 
 IntersectionData createIntersectionData() {
-	IntersectionData interData; // TODO
+	IntersectionData interData = (IntersectionData){
+		.hasIntersection = false,
+	};
 	return interData;
 }
 
 IntersectionData closestCollisionData(IntersectionData a, IntersectionData b) {
-	return a; // TODO
+	if (!a.hasIntersection && !b.hasIntersection) return  createIntersectionData();
+	if (a.hasIntersection && !b.hasIntersection) return a;
+	if (!a.hasIntersection && b.hasIntersection) return b;
+	if (a.intersectionDistance > b.intersectionDistance) return b;
+	return a;
 }
 
 
