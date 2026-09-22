@@ -14,7 +14,16 @@
 
 // Données d'une balle
 typedef struct {
-	int remplaceMoi; // TODO
+	Vector2 ballPos ;
+	Vector2 velocity ;
+	float ballRadius ;
+	Color ballColor ;
+	float ballSpeed;
+	float ballFriction ;
+	float ballLeftBound;
+	float ballRightBound ;
+	long lastBounce ;
+	long lastDrift;
 } Ball;
 
 
