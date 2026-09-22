@@ -45,16 +45,8 @@ int main(void)
 	long screenShakeDuration = 300;
 	
 	//Ball
-	Vector2 ballPos = {300.,150.};
-	Vector2 velocity = (Vector2){ 1., 1. };
-	float ballRadius = 20.0;
-	Color ballColor = ORANGE;
-	float ballSpeed = 500;
-	float ballFriction = 0.9;
-	float ballLeftBound = ballRadius;
-	float ballRightBound = WIDTH - ballRadius;
-	long lastBounce = clock() - 1000000;
-	long lastDrift = clock() - 1000000;
+	Vector2 startPos = { 300,300 };
+	Ball ball = createBall(startPos);
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
 	//Paddle
@@ -107,14 +99,14 @@ int main(void)
 		//COLLISION CHECK FOR PAD
 		float newPadX = padPos.x + padInputMovement * padSpeed * GetFrameTime();
 		
-		if ((drift == 1) && ( (int) newPadX != (int) padPos.x) && clock()-lastDrift>350)
+		if ((drift == 1) && ( (int) newPadX != (int) padPos.x) && clock()-ball.lastDrift>350)
 		{
 			if (IsSoundPlaying(drift_mp3))
 			{
 				PauseSound(drift_mp3);
 			}
 			PlaySound(drift_mp3);
-			lastDrift = clock();
+			ball.lastDrift = clock();
 		}
 		if (IsSoundPlaying(drift_mp3) && fabs(padInputMovement) != 1.0)
 		{
@@ -148,62 +140,61 @@ int main(void)
 		}*/
 		
 
-		velocity = Vector2Scale(Vector2Normalize(inputVelocity), ballSpeed*GetFrameTime());
+		ball.velocity = Vector2Scale(Vector2Normalize(inputVelocity), ball.speed*GetFrameTime());
 		Rectangle padRectangle = { padPos.x,padPos.y,padDim.x,padDim.y };
 		Vector2 padRightCircle = (Vector2){ padPos.x, padPos.y + padCircleRadius };
 		Vector2 padLeftCircle = (Vector2){ padPos.x + padDim.x, padPos.y + padCircleRadius };
 
 		//COLLISION CHECK FOR BALL
-		float newBallX = ballPos.x+ velocity.x;
-		if (newBallX < ballLeftBound)
+		float newBallX = ball.pos.x+ ball.velocity.x;
+		if (newBallX < ball.leftBound)
 		{
-			ballPos.x = ballLeftBound;
+			ball.pos.x = ball.leftBound;
 			inputVelocity.x = -inputVelocity.x;
 		}
-		else if(newBallX > ballRightBound)
+		else if(newBallX > ball.rightBound)
 		{
-			ballPos.x = ballRightBound;
+			ball.pos.x = ball.rightBound;
 			inputVelocity.x = -inputVelocity.x;
 
-		}else ballPos.x += velocity.x;
+		}else ball.pos.x += ball.velocity.x;
 		
-		float newBallY = ballPos.y + velocity.y;
+		float newBallY =ball.pos.y + ball.velocity.y;
 
-		if (newBallY - ballRadius < 0)
+		if (newBallY - ball.radius < 0)
 		{
-			ballPos.y = ballRadius;
+			ball.pos.y = ball.radius;
 			inputVelocity.y = -inputVelocity.y;
 		}
-		else if (newBallY + ballRadius > HEIGHT)
+		else if (newBallY + ball.radius > HEIGHT)
 		{
-			ballPos.y = HEIGHT - ballRadius;
+			ball.pos.y = HEIGHT - ball.radius;
 			inputVelocity.y = -inputVelocity.y;
 		}
 		else {
-			if (CheckCollisionCircleRec((Vector2) { ballPos.x, ballPos.y }, ballRadius, padRectangle)) {
-				ballPos.y = padPos.y-ballRadius;
+			if (CheckCollisionCircleRec(ball.pos, ball.radius, padRectangle)) {
+				ball.pos.y = padPos.y-ball.radius;
 				inputVelocity.y = -abs(inputVelocity.y);
-				lastBounce = clock();
+				ball.lastBounce = clock();
 				PlaySound(rebound_mp3);
 			}
-			else if (CheckCollisionCircles(padLeftCircle, padCircleRadius, (Vector2) { ballPos.x, ballPos.y }, ballRadius))
+			else if (CheckCollisionCircles(padLeftCircle, padCircleRadius, ball.pos, ball.radius))
 			{
-				//ballRadius += 50;
-				float ballLeftBound = ballRadius;
-				float ballRightBound = WIDTH - ballRadius;
-				lastBounce = clock();
+				ball.leftBound = ball.radius;
+				ball.rightBound = WIDTH - ball.radius;
+				ball.lastBounce = clock();
 				PlaySound(rebound_mp3);
 			}
-			else if (CheckCollisionCircles(padRightCircle, padCircleRadius, (Vector2) { ballPos.x, ballPos.y }, ballRadius))
+			else if (CheckCollisionCircles(padRightCircle, padCircleRadius, ball.pos, ball.radius))
 			{
-				//ballRadius += 50;
-				float ballLeftBound = ballRadius;
-				float ballRightBound = WIDTH - ballRadius; 
-				lastBounce = clock();
+				//ball.radius += 50;
+				ball.leftBound = ball.radius;
+				ball.rightBound = WIDTH - ball.radius; 
+				ball.lastBounce = clock();
 				PlaySound(rebound_mp3);
 			}
 
-			ballPos.y += velocity.y; 
+			ball.pos.y += ball.velocity.y; 
 		}
 
 			
@@ -212,16 +203,16 @@ int main(void)
 		BeginDrawing();
 		{
 
-			screenShake.x = max((rand() / (double) 0x7fff) * ((lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
-			screenShake.y = max((rand() / (double) 0x7fff) * ((lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
+			screenShake.x = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+			screenShake.y = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
 			ClearBackground(RAYWHITE);
 			
 			//Ball
 			//DrawCircle(ballPos.x + screenShake.x, ballPos.y + screenShake.y, max(ballRadius, (lastBounce - clock() + 150) * 0.3), ballColor);
 			float timeSinceLastBounce = clock() - lastBounce + 1;
-			float actualRadius = ballRadius; // en pixels
+			float actualRadius = ball.radius; // en pixels
 			//actualRadius = (sin(clock() / 1000)) * Clamp((150 - timeSinceLastBounce)/ 150, 0, 1) * 10 + actualRadius;
-			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ballPos, screenShake)), 0, actualRadius * 0.002, WHITE);
+			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), 0, actualRadius * 0.002, WHITE);
 
 			/*Paddle*/
 			DrawCircle(padPos.x + screenShake.x, padPos.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
@@ -235,7 +226,7 @@ int main(void)
 					
 
 			DrawFPS(10, 10);
-			DrawText(TextFormat("ballPos.y: %f", ballPos.y), 10, 30, 10, BLACK);
+			DrawText(TextFormat("ball.pos.y: %f",ball.pos.y), 10, 30, 10, BLACK);
 
 			DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
 			DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);

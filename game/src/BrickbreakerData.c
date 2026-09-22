@@ -4,7 +4,18 @@
 
 Ball createBall(Vector2 startPos)
 {
-	Ball ball; // TODO
+	Ball ball = {
+	.pos = {startPos.x,startPos.y},
+	.velocity = (Vector2){ 1., 1. },
+	.radius = 10.0,
+	.color = ORANGE,
+	.speed = 500,
+	.friction = 0.9,
+	};
+	ball.leftBound = ball.radius;
+	ball.rightBound = GetScreenWidth() - ball.radius;
+	ball.lastBounce = clock() - 1000000;
+	ball.lastDrift = clock() - 1000000;
 	return ball;
 }
 
