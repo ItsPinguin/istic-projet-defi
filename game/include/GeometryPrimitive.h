@@ -53,7 +53,7 @@ typedef struct {
 
 // Rectangle décomposé en segments
 
-typedef struct {
+typedef struct SegmentedRectangle {
 	VerticalSegment left;
 	VerticalSegment right;
 	HorizontalSegment top;
@@ -61,7 +61,7 @@ typedef struct {
 } SegmentedRectangle;
 
 // Calcule les quatres segments correspondant à un rectangle.
-//SegmentedRectangle getSegments(RectangleV r); // A DECOMMENTER
+SegmentedRectangle getSegments(RectangleV r);
 
 // Arc de cercle (paddle)
 

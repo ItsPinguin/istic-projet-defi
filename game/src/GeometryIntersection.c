@@ -25,7 +25,24 @@ IntersectionData computeIntersectionVerticalSegment(MovingPoint ball, VerticalSe
 {
 	IntersectionData interData = createIntersectionData();
 
-	// TODO
+	if (ball.direction.x == 0 && ball.direction.x != segment.start.x) return interData;
+
+	float mp = segment.start.x - ball.position.x;
+	float D = mp / ball.direction.x;
+	
+	if (D < 0.0001) return interData;
+
+	Vector2 I = Vector2Add(ball.position, Vector2Scale(ball.direction, D));
+
+	if (segment.start.y <= I.y && I.y <= segment.start.y + segment.length) {
+		interData.hasIntersection = true;
+		interData.intersectionPoint = I;
+		interData.intersectionDistance = Vector2Length(Vector2Subtract(I, ball.position));
+		interData.reflectedDirection = ball.direction;
+		interData.reflectedDirection.x = -interData.reflectedDirection.x;
+		interData.intersectionDistance = D;
+		return interData;
+	}
 
 	return interData;
 }
@@ -34,7 +51,23 @@ IntersectionData computeIntersectionHorizontalSegment(MovingPoint ball, Horizont
 {
 	IntersectionData interData = createIntersectionData();
 
-	// TODO
+	if (ball.direction.y == 0 && ball.direction.y != segment.start.y) return interData;
+
+	float mp = segment.start.y - ball.position.y;
+	float D = mp / ball.direction.y;
+
+	if (D < 0.0001) return interData;
+
+	Vector2 I = Vector2Add(ball.position, Vector2Scale(ball.direction, D));
+
+	if (segment.start.x <= I.x && I.x <= segment.start.x + segment.length) {
+		interData.hasIntersection = true;
+		interData.intersectionPoint = I;
+		interData.intersectionDistance = Vector2Length(Vector2Subtract(I, ball.position));
+		interData.reflectedDirection = ball.direction;
+		interData.reflectedDirection.y = -interData.reflectedDirection.y;
+		return interData;
+	}
 
 	return interData;
 }
@@ -43,7 +76,16 @@ IntersectionData computeIntersectionRectangle(MovingPoint ball, RectangleV r)
 {
 	IntersectionData interData = createIntersectionData();
 
-	// TODO
+	SegmentedRectangle segRect = getSegments(r);
+
+	IntersectionData inter = computeIntersectionVerticalSegment(ball, segRect.left);
+	//printf("left: %s", inter.hasIntersection ? "true " : "false ");
+	inter = closestCollisionData(inter, computeIntersectionVerticalSegment(ball, segRect.right));
+	//printf("right: %s", inter.hasIntersection ? "true " : "false ");
+	inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(ball, segRect.top));
+	//printf("top: %s", inter.hasIntersection ? "true " : "false ");
+	inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(ball, segRect.bottom));
+	//printf("bottom: %s\n", inter.hasIntersection ? "true " : "false ");
 
 	return interData;
 }

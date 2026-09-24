@@ -34,8 +34,8 @@ Ball createBall(Vector2 startPos); // A DECOMMENTER
 // ----------------
 
 // Données de la raquette (paddle)
-typedef struct {
-	int remplaceMoi; // TODO
+typedef struct Paddle {
+	RectangleV box;
 } Paddle;
 
 // Créer une raqutte avec les paramètres par défaut.

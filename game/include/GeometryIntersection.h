@@ -21,9 +21,9 @@ typedef struct {
 } IntersectionData;
 
 // Créer une donnée d'intersection représentant l'absence d'intersection.
-IntersectionData createIntersectionData(); // A DECOMMENTER
+IntersectionData createIntersectionData();
 // Renvois l'intersection la plus proche. On supposera qu'en cas de hasIntersection, les deux intersectionDistance sont positives.
-IntersectionData closestCollisionData(IntersectionData a, IntersectionData b); // A DECOMMENTER
+IntersectionData closestCollisionData(IntersectionData a, IntersectionData b);
 
 
 
@@ -33,9 +33,9 @@ IntersectionData closestCollisionData(IntersectionData a, IntersectionData b); /
  * Chaque fonction ci-dessous calcule l'intersection entre un MovingPoint ou MovingCircle (plus difficile) et l'une des quatres géométries pouvant être tapés. 
  */
 
-//IntersectionData computeIntersectionVerticalSegment(MovingPoint ball, VerticalSegment segment); // A DECOMMENTER
-//IntersectionData computeIntersectionHorizontalSegment(MovingPoint ball, HorizontalSegment segment); // A DECOMMENTER
-//IntersectionData computeIntersectionRectangle(MovingPoint ball, RectangleV r); // A DECOMMENTER
+IntersectionData computeIntersectionVerticalSegment(MovingPoint ball, VerticalSegment segment);
+IntersectionData computeIntersectionHorizontalSegment(MovingPoint ball, HorizontalSegment segment);
+IntersectionData computeIntersectionRectangle(MovingPoint ball, RectangleV r);
 IntersectionData computeIntersectionCircularArc(MovingPoint ball, CircularArc arc); 
 
 // IntersectionData computeIntersectionVerticalSegmentCircle(MovingCircle ball, VerticalSegment segment); // A DECOMMENTER 
