@@ -66,6 +66,7 @@ IntersectionData computeIntersectionHorizontalSegment(MovingPoint ball, Horizont
 		interData.intersectionDistance = Vector2Length(Vector2Subtract(I, ball.position));
 		interData.reflectedDirection = ball.direction;
 		interData.reflectedDirection.y = -interData.reflectedDirection.y;
+		interData.intersectionDistance = D;
 		return interData;
 	}
 

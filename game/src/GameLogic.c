@@ -1,11 +1,27 @@
 #pragma once
 
-#include "GameLogic.h"
+#include <time.h>
+
+#include "GameLogic.h" 
 
 Paddle movePaddle(Paddle p, float paddleXMovement)
 {
 	Paddle updatedPaddle = p;
-	// TODO
+	if (paddleXMovement == 0) {
+		updatedPaddle.lastInput = clock();
+		updatedPaddle.velocity = p.velocity * (1 - p.friction);
+	}
+	else {
+		updatedPaddle.velocity = paddleXMovement;
+	}
+	updatedPaddle.box.topLeft.x += p.velocity * GetFrameTime() * p.speed;
+
+	if (left(updatedPaddle.box) < 0) {
+			updatedPaddle.box.topLeft.x = 0;
+		}
+		else if (right(updatedPaddle.box) > GetScreenWidth()) {
+			updatedPaddle.box.topLeft.x = GetScreenWidth() - p.box.dimension.x;
+		}
 	return updatedPaddle;
 }
 

@@ -53,7 +53,10 @@ int main(void)
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
 	//Paddle
 	Paddle paddle = (Paddle){
-		(RectangleV) { { 150,750 }, {100,30 }}
+		.box = (RectangleV) { { 150,750 }, {100,30 }},
+		.friction = 0.075,
+		.velocity = 0,
+		.speed = 400
 	};
 	//Vector2 padPos = { 150,750 };
 	//Vector2 padDim = { 100,30 };
@@ -102,13 +105,15 @@ int main(void)
 			padInputMovement = 1;
 		}
 		else {
-			padInputMovement *= padFriction;
+			padInputMovement = 0;
 			drift = 1;
 		}
+
+		paddle = movePaddle(paddle, padInputMovement);
 		//COLLISION CHECK FOR PAD
-		float newPadX = paddle.box.topLeft.x + padInputMovement * padSpeed * GetFrameTime();
+		//float newPadX = paddle.box.topLeft.x + padInputMovement * padSpeed * GetFrameTime();
 		
-		if ((drift == 1) && ( (int) newPadX != (int)paddle.box.topLeft.x) && clock()-ball.lastDrift>350)
+		if ((drift == 1) && paddle.velocity > 0.2 && clock()-ball.lastDrift>350)
 		{
 			if (IsSoundPlaying(drift_mp3))
 			{
@@ -123,13 +128,7 @@ int main(void)
 		}
 
 
-		if (padRightBound < newPadX) {
-			paddle.box.topLeft.x = padRightBound;
-		}
-		else if (newPadX < padLeftBound) {
-			paddle.box.topLeft.x = padLeftBound;
-		}
-		else paddle.box.topLeft.x = newPadX;
+		
 
 		// BALL MOVEMENT BY PLAYER
 		/*

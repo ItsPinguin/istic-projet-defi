@@ -10,7 +10,7 @@
 #include "DrawingFunctions.h"
 
 // Calcule la nouvelle version de la raquette après déplacement
-// Paddle movePaddle(Paddle p, float paddleXMovement); // A DECOMMENTER // SIGNATURE A CHANGER
+Paddle movePaddle(Paddle p, float paddleXMovement); // A DECOMMENTER // SIGNATURE A CHANGER
 
 // Trandforme une balle en "MovingPoint"
 MovingPoint ballAsMP(Ball b); // A DECOMMENTER 

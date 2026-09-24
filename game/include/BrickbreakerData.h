@@ -15,14 +15,12 @@
 // Données d'une e
 typedef struct {
 	Vector2 pos ;
-	Vector2 velocity ;
+	Vector2 velocity;
 	float radius ;
-	Color color ;
+	Color color;
 	float speed;
-	float friction ;
-	float leftBound;
-	float rightBound ;
-	long lastBounce ;
+	float friction;
+	long lastBounce;
 	long lastDrift;
 } Ball;
 
@@ -36,6 +34,10 @@ Ball createBall(Vector2 startPos); // A DECOMMENTER
 // Données de la raquette (paddle)
 typedef struct Paddle {
 	RectangleV box;
+	long lastInput;
+	float friction;
+	float velocity;
+	float speed;
 } Paddle;
 
 // Créer une raqutte avec les paramètres par défaut.
