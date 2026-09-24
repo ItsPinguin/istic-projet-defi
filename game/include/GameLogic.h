@@ -10,10 +10,10 @@
 #include "DrawingFunctions.h"
 
 // Calcule la nouvelle version de la raquette après déplacement
-// Paddle movePaddle(Paddle p, float paddleXMovement); // A DECOMMENTER // SIGNATURE A CHANGER
+Paddle movePaddle(Paddle p, float paddleXMovement); // A DECOMMENTER // SIGNATURE A CHANGER
 
 // Trandforme une balle en "MovingPoint"
-// MovingPoint ballAsMP(Ball b); // A DECOMMENTER 
+MovingPoint ballAsMP(Ball b); // A DECOMMENTER 
 // // Trandforme une balle en "MovingCircle"
 // MovingCircle ballAsMC(Ball b); // A DECOMMENTER 
 
@@ -21,13 +21,13 @@
 // Ball moveBall(Ball b, Vector2 ballInputMovement, Paddle paddle, Brick brick); // A DECOMMENTER // SIGNATURE A CHANGER
 
 // Calcule la première intersection entre la balle et l'environnement
-//IntersectionData collide(Ball b, Paddle paddle, Brick brick); // A DECOMMENTER // SIGNATURE A CHANGER
+IntersectionData collide(Ball b, Paddle paddle, Brick brick); // A DECOMMENTER // SIGNATURE A CHANGER
 // Calcule la première intersection entre la balle et les murs
-//IntersectionData collideWall(Ball b, bool bottomWallOn); // A DECOMMENTER 
+IntersectionData collideWall(Ball b, bool bottomWallOn); // A DECOMMENTER 
 // Calcule la première intersection entre la balle et la raquette (si elle existe)
-//IntersectionData collidePaddle(Ball b, Paddle paddle); // A DECOMMENTER 
+IntersectionData collidePaddle(Ball b, Paddle paddle); // A DECOMMENTER 
 // Calcule la première intersection entre la balle et une brique (si elle existe)
-//IntersectionData collideBrick(Ball b, Brick brick); // A DECOMMENTER // SIGNATURE A CHANGER
+IntersectionData collideBrick(Ball b, Brick brick); // A DECOMMENTER // SIGNATURE A CHANGER
 
 // Vérifie si le niveau est fini. Peut aussi redémarer le jeu.
 // void checkVictoryAndChangeLevel(GameData* game); // A DECOMMENTER 

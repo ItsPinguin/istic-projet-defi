@@ -12,8 +12,6 @@ Ball createBall(Vector2 startPos)
 	.speed = 500,
 	.friction = 0.9,
 	};
-	ball.leftBound = ball.radius;
-	ball.rightBound = GetScreenWidth() - ball.radius;
 	ball.lastBounce = clock() - 1000000;
 	ball.lastDrift = clock() - 1000000;
 	return ball;

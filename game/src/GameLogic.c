@@ -1,17 +1,33 @@
 #pragma once
 
-#include "GameLogic.h"
+#include <time.h>
+
+#include "GameLogic.h" 
 
 Paddle movePaddle(Paddle p, float paddleXMovement)
 {
 	Paddle updatedPaddle = p;
-	// TODO
+	if (paddleXMovement == 0) {
+		updatedPaddle.lastInput = clock();
+		updatedPaddle.velocity = p.velocity * (1 - p.friction);
+	}
+	else {
+		updatedPaddle.velocity = paddleXMovement;
+	}
+	updatedPaddle.box.topLeft.x += p.velocity * GetFrameTime() * p.speed;
+
+	if (left(updatedPaddle.box) < 0) {
+			updatedPaddle.box.topLeft.x = 0;
+		}
+		else if (right(updatedPaddle.box) > GetScreenWidth()) {
+			updatedPaddle.box.topLeft.x = GetScreenWidth() - p.box.dimension.x;
+		}
 	return updatedPaddle;
 }
 
 MovingPoint ballAsMP(Ball b)
 {
-	MovingPoint mp; // TODO
+	MovingPoint mp = (MovingPoint){b.pos, b.velocity};
 	return mp;
 }
 
@@ -30,33 +46,39 @@ Ball moveBall(Ball b, Vector2 ballInputMovement, Paddle paddle, Brick brick)
 
 IntersectionData collide(Ball b, Paddle paddle, Brick brick)
 {
-	IntersectionData interData;
-	// TODO
+	IntersectionData interPaddle = collidePaddle(b, paddle);
+	IntersectionData interData = closestCollisionData(collidePaddle(b, paddle), collideBrick(b, brick));
+	interData = closestCollisionData(interData, collideWall(b, true));
 
 	return interData;
 }
 
 IntersectionData collideWall(Ball b, bool bottomWallOn)
 {
-	IntersectionData interData;
+	MovingPoint mp = ballAsMP(b);
+	SegmentedRectangle walls = getSegments((RectangleV) { { 0, 0 }, { 600, 800 } });
+	IntersectionData inter = computeIntersectionVerticalSegment(mp, walls.left);
+	inter = closestCollisionData(inter, computeIntersectionVerticalSegment(mp, walls.right));
+	inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(mp, walls.top));
+	if (bottomWallOn) {
+		inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(mp, walls.bottom));
+	}
 
-	// TODO
-
-	return interData;
+	return inter;
 }
 
 IntersectionData collidePaddle(Ball b, Paddle paddle)
 {
-	IntersectionData interData;
-	// TODO
+	IntersectionData interData = computeIntersectionHorizontalSegment(ballAsMP(b), getSegments(paddle.box).top);
+	//IntersectionData interData = computeIntersectionRectangle(ballAsMP(b), paddle.box);
+	//printf("%5.2f\n", paddle.box.topLeft.x);
 
 	return interData;
 }
 
 IntersectionData collideBrick(Ball b, Brick brick)
 {
-	IntersectionData interData;
-	// TODO
+	IntersectionData interData = computeIntersectionRectangle(ballAsMP(b), brick.rect);
 
 	return interData;
 }

@@ -100,7 +100,12 @@ HorizontalSegment createHorizontalSegmentVf(Vector2 start, float length)
 
 SegmentedRectangle getSegments(RectangleV r)
 {
-	SegmentedRectangle out; // TODO
+	SegmentedRectangle out = (SegmentedRectangle){
+	.left = (VerticalSegment){ .start = topLeft(r), r.dimension.y},
+	.right = (VerticalSegment){ .start = topRight(r), r.dimension.y},
+	.top = (HorizontalSegment){ .start = topLeft(r), r.dimension.x},
+	.bottom = (HorizontalSegment){ .start = bottomLeft(r), r.dimension.x}
+	};
 	return out;
 }
 
