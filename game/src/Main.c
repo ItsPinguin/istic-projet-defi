@@ -209,7 +209,7 @@ int main(void)
 			
 			//Ball
 			//DrawCircle(ballPos.x + screenShake.x, ballPos.y + screenShake.y, max(ballRadius, (lastBounce - clock() + 150) * 0.3), ballColor);
-			float timeSinceLastBounce = clock() - lastBounce + 1;
+			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
 			float actualRadius = ball.radius; // en pixels
 			//actualRadius = (sin(clock() / 1000)) * Clamp((150 - timeSinceLastBounce)/ 150, 0, 1) * 10 + actualRadius;
 			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), 0, actualRadius * 0.002, WHITE);
