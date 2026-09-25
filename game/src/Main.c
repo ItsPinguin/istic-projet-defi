@@ -78,8 +78,6 @@ int main(void)
 		.velocity = 0,
 		.speed = 400
 	};
-	//Vector2 padPos = { 150,750 };
-	//Vector2 padDim = { 100,30 };
 	float padCircleRadius = paddle.box.dimension.y;
 	float padSpeed = 400;
 	float padFriction = 0.925;
@@ -146,6 +144,7 @@ int main(void)
 	//--------------------------------------------------------------------------------------
 	while (!WindowShouldClose())    // Detect window close button or ESC key
 	{
+
 		if (IsKeyPressed('P')) {
 			if (strcmp(menu, "J") == 0) {
 				menu[0] = 'P';
@@ -221,7 +220,7 @@ int main(void)
 		}
 		if (strcmp(menu,"J")==0)
 		{
-
+			/**/
 			rotation++;
 			//PAD MOVEMENT BY PLAYER
 			bool left = IsKeyDown(KEY_LEFT);
@@ -234,13 +233,14 @@ int main(void)
 				padInputMovement = 1;
 			}
 			else {
-				padInputMovement *= padFriction;
+				padInputMovement = 0;
 				drift = 1;
 			}
+			paddle = movePaddle(paddle, padInputMovement);
 			//COLLISION CHECK FOR PAD
-			float newPadX = padPos.x + padInputMovement * padSpeed * GetFrameTime();
+			//float newPadX = paddle.box.topLeft.x + padInputMovement * padSpeed * GetFrameTime();
 
-			if ((drift == 1) && ((int)newPadX != (int)padPos.x) && clock() - ball.lastDrift > 350)
+			if ((drift == 1) && paddle.velocity > 0.2 && clock() - ball.lastDrift > 350) 
 			{
 				if (IsSoundPlaying(drift_mp3))
 				{
@@ -286,11 +286,11 @@ int main(void)
 			ball.pos = Vector2Add(ball.pos, Vector2Scale(ball.velocity, distanceAParcourir));
 		}
 		
-
-		/*ball.velocity = Vector2Scale(Vector2Normalize(inputVelocity), ball.speed*GetFrameTime());
 		Rectangle padRectangle = { padPos.x,padPos.y,padDim.x,padDim.y };
 		Vector2 padRightCircle = (Vector2){ padPos.x, padPos.y + padCircleRadius };
 		Vector2 padLeftCircle = (Vector2){ padPos.x + padDim.x, padPos.y + padCircleRadius };
+		/*ball.velocity = Vector2Scale(Vector2Normalize(inputVelocity), ball.speed*GetFrameTime());
+
 
 			//COLLISION CHECK FOR BALL
 			float newBallX = ball.pos.x + ball.velocity.x;
@@ -360,13 +360,11 @@ int main(void)
 			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), rotation, actualRadius * 0.002, WHITE);
 
 			/*Paddle (DO NOT REMOVE IT SIR*)/
-			/*
-			DrawCircle(padPos.x + screenShake.x, padPos.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
-			DrawCircle(padPos.x + padDim.x + screenShake.x, padPos.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
-			DrawRectangle(padPos.x + screenShake.x, padPos.y + screenShake.y, padDim.x, padDim.y, padColor);
+			DrawCircle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
+			DrawCircle(paddle.box.topLeft.x + paddle.box.dimension.x + screenShake.x, paddle.box.topLeft.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
+			DrawRectangle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + screenShake.y, paddle.box.dimension.x, paddle.box.dimension.y, padColor);
 			*/
-			DrawTextureEx(padTexture, (Vector2) { padPos.x + screenShake.x - padCircleRadius * 2, padPos.y + screenShake.y }, 0, 2, WHITE);
-
+			DrawTextureEx(padTexture, (Vector2) { paddle.box.topLeft.x + screenShake.x - padCircleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
 
 			//Bricks
 			DrawRectangle(brickX + screenShake.x, brickY + screenShake.y, brickWidth, brickHeight, BLUE);
@@ -384,6 +382,8 @@ int main(void)
 			{
 				DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
 				DrawTextureEx(inventory, Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
+				DrawTextureEx(ami, (Vector2) { allButton[0][1].x, allButton[0][1].y }, 0, 1, WHITE);
+				DrawTextureEx(kebab, (Vector2) { allButton[1][1].x, allButton[1][1].y }, 0, 1, WHITE);
 				for (int i = 0; i < 3; i++)
 				{
 					for (int j = 0; j < 9; j++)
