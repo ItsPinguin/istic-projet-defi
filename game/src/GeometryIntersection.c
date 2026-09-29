@@ -79,14 +79,14 @@ IntersectionData computeIntersectionRectangle(MovingPoint ball, RectangleV r)
 
 	SegmentedRectangle segRect = getSegments(r);
 
-	IntersectionData inter = computeIntersectionVerticalSegment(ball, segRect.left);
-	//printf("left: %s", inter.hasIntersection ? "true " : "false ");
-	inter = closestCollisionData(inter, computeIntersectionVerticalSegment(ball, segRect.right));
-	//printf("right: %s", inter.hasIntersection ? "true " : "false ");
-	inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(ball, segRect.top));
-	//printf("top: %s", inter.hasIntersection ? "true " : "false ");
-	inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(ball, segRect.bottom));
-	//printf("bottom: %s\n", inter.hasIntersection ? "true " : "false ");
+	interData = computeIntersectionVerticalSegment(ball, segRect.left);
+	//printf("left: %s", interData.hasIntersection ? "true " : "false ");
+	interData = closestCollisionData(interData, computeIntersectionVerticalSegment(ball, segRect.right));
+	//printf("right: %s", interData.hasIntersection ? "true " : "false ");
+	interData = closestCollisionData(interData, computeIntersectionHorizontalSegment(ball, segRect.top));
+	//printf("top: %s", interData.hasIntersection ? "true " : "false ");
+	interData = closestCollisionData(interData, computeIntersectionHorizontalSegment(ball, segRect.bottom));
+	//printf("bottom: %s\n", interData.hasIntersection ? "true " : "false ");
 
 	return interData;
 }
