@@ -10,9 +10,9 @@
 
 // ----------------
 
-//void drawBall(Ball b); // A DECOMMENTER
-//void drawPaddle(Paddle p); // A DECOMMENTER
-//void drawBrick(Brick b); // A DECOMMENTER
+void drawBall(Ball b); // A DECOMMENTER
+void drawPaddle(Paddle p); // A DECOMMENTER
+void drawBrick(Brick b); // A DECOMMENTER
 
 // ----------------
 

@@ -38,6 +38,8 @@ typedef struct Paddle {
 	float friction;
 	float velocity;
 	float speed;
+	Texture2D texture;
+	float circleRadius;
 } Paddle;
 
 // Créer une raqutte avec les paramètres par défaut.

@@ -59,17 +59,14 @@ int main(void)
 	ball.velocity = (Vector2){ -0.2, -0.4 };
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
-	//Paddle
 	Paddle paddle = (Paddle){
-		.box = (RectangleV) { { 150,750 }, { 100,30 }},
-		.friction = 0.075,
-		.velocity = 0,
-		.speed = 400
+	.box = (RectangleV) { { 150,750 }, { 100,30 }},
+	.friction = 0.075,
+	.velocity = 0,
+	.speed = 400,
+	
 	};
-	float padCircleRadius = paddle.box.dimension.y;
-	float padInputMovement = 0;
-	float padRightBound = WIDTH - (paddle.box.dimension.x + padCircleRadius);
-	float padLeftBound = padCircleRadius;
+	
 	Color padColor = BLACK;
 	Color padCircleColor = RED;
 
@@ -106,7 +103,6 @@ int main(void)
 	UnloadImage(saucissonImage);
 	UnloadImage(inventoryImage);
 	int rotation = 0;
-	Texture2D padTexture = kebab;
 	int curseur[2] = { 0,0 };
 
 	butt allButton[3][9];
@@ -120,7 +116,10 @@ int main(void)
 		}
 	}
 	allButton[curseur[0]][curseur[1]].isSelected = true;
-
+	//Paddle
+	paddle.circleRadius = paddle.box.dimension.y;
+	float padInputMovement = 0;
+	paddle.texture = kebab;
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
 	//--------------------------------------------------------------------------------------
@@ -194,10 +193,10 @@ int main(void)
 
 
 			if (curseur[0] == 0 && curseur[1] == 1 && IsKeyPressed('F')) {
-				padTexture = ami;
+				paddle.texture = ami;
 			}
 			if (curseur[0] == 1 && curseur[1] == 1 && IsKeyPressed('F')) {
-				padTexture = kebab;
+				paddle.texture = kebab;
 			}
 		}
 		if (strcmp(menu,"J")==0)
@@ -250,12 +249,11 @@ int main(void)
 			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), 0, actualRadius * 0.002, WHITE);
 
 			/*Paddle (DO NOT REMOVE IT SIR*)/
-			DrawCircle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
-			DrawCircle(paddle.box.topLeft.x + paddle.box.dimension.x + screenShake.x, paddle.box.topLeft.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
+			DrawCircle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
+			DrawCircle(paddle.box.topLeft.x + paddle.box.dimension.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
 			DrawRectangle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + screenShake.y, paddle.box.dimension.x, paddle.box.dimension.y, padColor);
 			*/
-			DrawTextureEx(padTexture, (Vector2) { paddle.box.topLeft.x + screenShake.x - padCircleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
-
+			drawPaddle(paddle, screenShake);
 			//Bricks
 			DrawRectangle(brick.rect.topLeft.x + screenShake.x, brick.rect.topLeft.y + screenShake.y, brick.rect.dimension.x, brick.rect.dimension.y, BLUE);
 					
