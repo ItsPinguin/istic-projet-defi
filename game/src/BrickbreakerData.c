@@ -24,7 +24,14 @@ Ball createBall(Vector2 startPos)
 
 Paddle createPaddle()
 {
-	Paddle paddle; // TODO
+	Paddle paddle = (Paddle){
+		.box = (RectangleV) { { 150,750 }, { 100,30 }},
+		.arc = (CircularArc) { { 150,750 },100,0,120 },
+		.friction = 0.075,
+		.velocity = 0,
+		.speed = 400,
+		.color = RED,
+	};
 	return paddle;
 }
 

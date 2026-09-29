@@ -20,6 +20,7 @@ typedef struct {
 	float friction;
 	long lastBounce;
 	long lastDrift;
+	Texture2D texture;
 } Ball;
 
 
@@ -29,17 +30,18 @@ Ball createBall(Vector2 startPos);
 
 // Paddle
 typedef struct Paddle {
+	CircularArc arc;
 	RectangleV box;
 	long lastInput;
 	float friction;
 	float velocity;
 	float speed;
 	Texture2D texture;
+	Color color;
 	float circleRadius;
 } Paddle;
-
 // Créer une raqutte avec les paramètres par défaut.
-// Paddle createPaddle(); // A DECOMMENTER
+Paddle createPaddle(); // A DECOMMENTER
 
 // ----------------
 

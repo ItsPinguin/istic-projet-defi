@@ -45,7 +45,7 @@ int main(void)
 	InitWindow(WIDTH, HEIGHT, "Projet 1 DEFI - Martine - Yann");
 	InitAudioDevice();      // Initialize audio device
 	SetTargetFPS(60);       // Set our game to run at 60 frames-per-second
-	
+	SetWindowIcon(LoadImage("assets/images/title.png"));
 	Vector2 screenShake = (Vector2){ 0., 0. };
 	long screenShakeDuration = 300;
 	// Menu possible : J-> Jeu, P-> Pause, T-> Texture Switcher
@@ -59,13 +59,7 @@ int main(void)
 	ball.velocity = Vector2Normalize((Vector2) { -1, 0 });
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
-	Paddle paddle = (Paddle){
-	.box = (RectangleV) { { 150,750 }, { 100,30 }},
-	.friction = 0.075,
-	.velocity = 0,
-	.speed = 400,
-	
-	};
+	Paddle paddle = createPaddle();
 	
 	Color padColor = BLACK;
 	Color padCircleColor = RED;
@@ -99,7 +93,7 @@ int main(void)
 	Texture2D saucisson = LoadTextureFromImage(saucissonImage);
 	UnloadImage(kebabImage);
 	UnloadImage(amiImage);
-
+	ball.texture = saucisson;
 	UnloadImage(saucissonImage);
 	UnloadImage(inventoryImage);
 	int rotation = 0;
@@ -125,7 +119,7 @@ int main(void)
 	//--------------------------------------------------------------------------------------
 	while (!WindowShouldClose())    // Detect window close button or ESC key
 	{
-
+		rotation++;
 		if (IsKeyPressed('P')) {
 			if (strcmp(menu, "J") == 0) {
 				menu[0] = 'P';
@@ -251,19 +245,13 @@ int main(void)
 			
 			//Ball
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
-			float actualRadius = ball.radius; // en pixels
-			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), 0, actualRadius * 0.002, WHITE);
+			drawBall(ball, screenShake);//, rotation);
 			DrawLineV(ball.pos, Vector2Add(ball.pos, Vector2Scale(ball.velocity, ball.speed)), GREEN);
 			DrawCircleLinesV(ball.pos, ball.radius, GREEN);
-			/*Paddle (DO NOT REMOVE IT SIR*)/
-			DrawCircle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
-			DrawCircle(paddle.box.topLeft.x + paddle.box.dimension.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
-			DrawRectangle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + screenShake.y, paddle.box.dimension.x, paddle.box.dimension.y, padColor);
-			*/
-			drawPaddle(paddle, screenShake);
+			//Paddle
+			drawPaddle(paddle, screenShake);//, rotation);
 			//Bricks
-			DrawRectangle(brick.rect.topLeft.x + screenShake.x, brick.rect.topLeft.y + screenShake.y, brick.rect.dimension.x, brick.rect.dimension.y, BLUE);
-					
+			drawBrick(brick,screenShake);//, rotation);
 
 			DrawFPS(10, 10);
 			DrawText(TextFormat("ball.pos.y: %f",ball.pos.y), 10, 30, 10, BLACK);
