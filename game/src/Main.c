@@ -99,7 +99,7 @@ int main(void)
 	Texture2D saucisson = LoadTextureFromImage(saucissonImage);
 	UnloadImage(kebabImage);
 	UnloadImage(amiImage);
-
+	ball.texture = saucisson;
 	UnloadImage(saucissonImage);
 	UnloadImage(inventoryImage);
 	int rotation = 0;
@@ -245,18 +245,11 @@ int main(void)
 			
 			//Ball
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
-			float actualRadius = ball.radius; // en pixels
-			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), 0, actualRadius * 0.002, WHITE);
-
-			/*Paddle (DO NOT REMOVE IT SIR*)/
-			DrawCircle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
-			DrawCircle(paddle.box.topLeft.x + paddle.box.dimension.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
-			DrawRectangle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + screenShake.y, paddle.box.dimension.x, paddle.box.dimension.y, padColor);
-			*/
+			drawBall(ball, screenShake);
+			//Paddle
 			drawPaddle(paddle, screenShake);
 			//Bricks
-			DrawRectangle(brick.rect.topLeft.x + screenShake.x, brick.rect.topLeft.y + screenShake.y, brick.rect.dimension.x, brick.rect.dimension.y, BLUE);
-					
+			drawBrick(brick,screenShake);
 
 			DrawFPS(10, 10);
 			DrawText(TextFormat("ball.pos.y: %f",ball.pos.y), 10, 30, 10, BLACK);

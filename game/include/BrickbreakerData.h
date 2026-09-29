@@ -42,7 +42,15 @@ typedef struct Paddle {
 	Texture2D texture;
 	float circleRadius;
 } Paddle;
-
+typedef struct Paddle {
+	RectangleV box;
+	long lastInput;
+	float friction;
+	float velocity;
+	float speed;
+	Texture2D texture;
+	float circleRadius;
+} ;
 // Créer une raqutte avec les paramètres par défaut.
 // Paddle createPaddle(); // A DECOMMENTER
 
