@@ -69,8 +69,8 @@ IntersectionData collideWall(Ball b, bool bottomWallOn)
 
 IntersectionData collidePaddle(Ball b, Paddle paddle)
 {
-	IntersectionData interData = computeIntersectionHorizontalSegment(ballAsMP(b), getSegments(paddle.box).top);
-	//IntersectionData interData = computeIntersectionRectangle(ballAsMP(b), paddle.box);
+	//IntersectionData interData = computeIntersectionHorizontalSegment(ballAsMP(b), getSegments(paddle.box).top);
+	IntersectionData interData = computeIntersectionRectangle(ballAsMP(b), paddle.box);
 	//printf("%5.2f\n", paddle.box.topLeft.x);
 
 	return interData;
