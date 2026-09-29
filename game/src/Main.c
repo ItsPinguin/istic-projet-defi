@@ -20,6 +20,7 @@
 #include <stdlib.h>
 #include <time.h>
 #include "ArduinoComP1DEFI.h"
+#include "TextureManager.h"
 
 #include "BrickbreakerData.h"
 #include "DrawingFunctions.h"
@@ -233,7 +234,7 @@ int main(void)
 				padInputMovement = 1;
 			}
 			else {
-				padInputMovement = 0;
+				padInputMovement *=padFriction ;
 				drift = 1;
 			}
 			paddle = movePaddle(paddle, padInputMovement);
@@ -280,17 +281,17 @@ int main(void)
 		{
 			//ball.pos = inter.intersectionPoint;
 			ball.velocity = inter.reflectedDirection;
-
+			ball.lastBounce = clock();
 		}
 		else {
 			ball.pos = Vector2Add(ball.pos, Vector2Scale(ball.velocity, distanceAParcourir));
 		}
 		
+
+		/*ball.velocity = Vector2Scale(Vector2Normalize(inputVelocity), ball.speed*GetFrameTime());
 		Rectangle padRectangle = { padPos.x,padPos.y,padDim.x,padDim.y };
 		Vector2 padRightCircle = (Vector2){ padPos.x, padPos.y + padCircleRadius };
 		Vector2 padLeftCircle = (Vector2){ padPos.x + padDim.x, padPos.y + padCircleRadius };
-		/*ball.velocity = Vector2Scale(Vector2Normalize(inputVelocity), ball.speed*GetFrameTime());
-
 
 			//COLLISION CHECK FOR BALL
 			float newBallX = ball.pos.x + ball.velocity.x;
@@ -357,7 +358,7 @@ int main(void)
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
 			float actualRadius = ball.radius; // en pixels
 			//actualRadius = (sin(clock() / 1000)) * Clamp((150 - timeSinceLastBounce)/ 150, 0, 1) * 10 + actualRadius;
-			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), rotation, actualRadius * 0.002, WHITE);
+			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), 0, actualRadius * 0.002, WHITE);
 
 			/*Paddle (DO NOT REMOVE IT SIR*)/
 			DrawCircle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + padCircleRadius + screenShake.y, padCircleRadius, padCircleColor);
