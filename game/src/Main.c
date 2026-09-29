@@ -9,7 +9,7 @@
 
 /**
 *  Projet 1 DEFI
-*     Nom prénom : McNamara Martine
+*     Nom prénom : McNamara Martin
 *     Nom prénom : de Chauvigny de Blot Yann
 *     Numéro binôme sur Moodle : 
 */
@@ -20,23 +20,12 @@
 #include <stdlib.h>
 #include <time.h>
 #include "ArduinoComP1DEFI.h"
-#include "TextureManager.h"
 
 #include "BrickbreakerData.h"
 #include "DrawingFunctions.h"
 #include "GeometryIntersection.h"
 #include "GameLogic.h"
 #include "Button.h"
-
-
-//Source : Stack Overflow : https://stackoverflow.com/questions/22219933/how-to-change-the-value-of-char-pointer
-static void ChangeTheWord(char* str, size_t maxlen, char newWord)
-{
-	strncpy(str, newWord, maxlen - 1);
-	str[maxlen] = '\0';
-}
-
-
 
 //----------------------------------------------------------------------------------
 // Fonction main
@@ -67,21 +56,17 @@ int main(void)
 	//Ball
 	Vector2 startPos = { 300,600 };
 	Ball ball = createBall(startPos);
-	ball.velocity = (Vector2){ 0.2, 0.4 };
+	ball.velocity = (Vector2){ -0.2, -0.4 };
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
 	//Paddle
-	Vector2 padPos = { 150,750 };
-	Vector2 padDim = { 100,30 };
 	Paddle paddle = (Paddle){
-		.box = (RectangleV) { padPos, padDim},
+		.box = (RectangleV) { { 150,750 }, { 100,30 }},
 		.friction = 0.075,
 		.velocity = 0,
 		.speed = 400
 	};
 	float padCircleRadius = paddle.box.dimension.y;
-	float padSpeed = 400;
-	float padFriction = 0.925;
 	float padInputMovement = 0;
 	float padRightBound = WIDTH - (paddle.box.dimension.x + padCircleRadius);
 	float padLeftBound = padCircleRadius;
@@ -94,10 +79,6 @@ int main(void)
 		.rect = (RectangleV) { {100, 200}, {100, 50}},
 		.color = BLUE
 	};
-	float brickX = 100;
-	float brickY = 200;
-	float brickWidth = 100;
-	float brickHeight= 50;
 
 	// SFX
 	Sound rebound_mp3 = LoadSound("assets/sounds/boom.mp3");
@@ -108,7 +89,7 @@ int main(void)
 	Image saucissonImage = LoadImage("assets/images/saucisson.png");
 	Image kebabImage = LoadImage("assets/images/kebab.png");
 	Image* kebabImagePtr = &kebabImage;
-	ImageResize(kebabImagePtr, padDim.x, padDim.y);
+	ImageResize(kebabImagePtr, paddle.box.dimension.x, paddle.box.dimension.y);
 
 	Image inventoryImage = LoadImage("assets/images/inventory.png");
 	Image *inventoryImagePtr = &inventoryImage;
@@ -234,13 +215,11 @@ int main(void)
 				padInputMovement = 1;
 			}
 			else {
-				padInputMovement *=padFriction ;
+				padInputMovement = 0;
 				drift = 1;
 			}
 			paddle = movePaddle(paddle, padInputMovement);
 			//COLLISION CHECK FOR PAD
-			//float newPadX = paddle.box.topLeft.x + padInputMovement * padSpeed * GetFrameTime();
-
 			if ((drift == 1) && paddle.velocity > 0.2 && clock() - ball.lastDrift > 350) 
 			{
 				if (IsSoundPlaying(drift_mp3))
@@ -255,25 +234,6 @@ int main(void)
 				SetSoundVolume(drift_mp3, fabs(padInputMovement));
 			}
 
-
-		
-
-		// BALL MOVEMENT BY PLAYER
-		/*
-		if (IsKeyDown(KEY_W) && !IsKeyDown(KEY_S)) {
-			inputVelocity.y = -1;
-		}
-		else if (IsKeyDown(KEY_S) && !IsKeyDown(KEY_W)) {
-			inputVelocity.y = 1;
-		}
-
-		if (IsKeyDown(KEY_A) && !IsKeyDown(KEY_D)) {
-			inputVelocity.x = -1;
-		}
-		else if (IsKeyDown(KEY_D) && !IsKeyDown(KEY_A)) {
-			inputVelocity.x = 1;
-		}*/
-
 		float distanceAParcourir = ball.speed * GetFrameTime();
 		IntersectionData inter = collide(ball, paddle, brick);
 		
@@ -286,64 +246,6 @@ int main(void)
 		else {
 			ball.pos = Vector2Add(ball.pos, Vector2Scale(ball.velocity, distanceAParcourir));
 		}
-		
-
-		/*ball.velocity = Vector2Scale(Vector2Normalize(inputVelocity), ball.speed*GetFrameTime());
-		Rectangle padRectangle = { padPos.x,padPos.y,padDim.x,padDim.y };
-		Vector2 padRightCircle = (Vector2){ padPos.x, padPos.y + padCircleRadius };
-		Vector2 padLeftCircle = (Vector2){ padPos.x + padDim.x, padPos.y + padCircleRadius };
-
-			//COLLISION CHECK FOR BALL
-			float newBallX = ball.pos.x + ball.velocity.x;
-			if (newBallX < ball.leftBound)
-			{
-				ball.pos.x = ball.leftBound;
-				inputVelocity.x = -inputVelocity.x;
-			}
-			else if (newBallX > ball.rightBound)
-			{
-				ball.pos.x = ball.rightBound;
-				inputVelocity.x = -inputVelocity.x;
-
-			}
-			else ball.pos.x += ball.velocity.x;
-
-			float newBallY = ball.pos.y + ball.velocity.y;
-
-			if (newBallY - ball.radius < 0)
-			{
-				ball.pos.y = ball.radius;
-				inputVelocity.y = -inputVelocity.y;
-			}
-			else if (newBallY + ball.radius > HEIGHT)
-			{
-				ball.pos.y = HEIGHT - ball.radius;
-				inputVelocity.y = -inputVelocity.y;
-			}
-			else {
-				if (CheckCollisionCircleRec(ball.pos, ball.radius, padRectangle)) {
-					ball.pos.y = padPos.y - ball.radius;
-					inputVelocity.y = -abs(inputVelocity.y);
-					ball.lastBounce = clock();
-					PlaySound(rebound_mp3);
-				}
-				else if (CheckCollisionCircles(padLeftCircle, padCircleRadius, ball.pos, ball.radius))
-				{
-					ball.leftBound = ball.radius;
-					ball.rightBound = WIDTH - ball.radius;
-					ball.lastBounce = clock();
-					PlaySound(rebound_mp3);
-				}
-				else if (CheckCollisionCircles(padRightCircle, padCircleRadius, ball.pos, ball.radius))
-				{
-					ball.leftBound = ball.radius;
-					ball.rightBound = WIDTH - ball.radius;
-					ball.lastBounce = clock();
-					PlaySound(rebound_mp3);
-				}
-
-			ball.pos.y += ball.velocity.y; 
-		}*/
 
 		}
 		BeginDrawing();
@@ -354,10 +256,8 @@ int main(void)
 			ClearBackground(RAYWHITE);
 			
 			//Ball
-			//DrawCircle(ballPos.x + screenShake.x, ballPos.y + screenShake.y, max(ballRadius, (lastBounce - clock() + 150) * 0.3), ballColor);
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
 			float actualRadius = ball.radius; // en pixels
-			//actualRadius = (sin(clock() / 1000)) * Clamp((150 - timeSinceLastBounce)/ 150, 0, 1) * 10 + actualRadius;
 			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), 0, actualRadius * 0.002, WHITE);
 
 			/*Paddle (DO NOT REMOVE IT SIR*)/
@@ -368,7 +268,7 @@ int main(void)
 			DrawTextureEx(padTexture, (Vector2) { paddle.box.topLeft.x + screenShake.x - padCircleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
 
 			//Bricks
-			DrawRectangle(brickX + screenShake.x, brickY + screenShake.y, brickWidth, brickHeight, BLUE);
+			DrawRectangle(brick.rect.topLeft.x + screenShake.x, brick.rect.topLeft.y + screenShake.y, brick.rect.dimension.x, brick.rect.dimension.y, BLUE);
 					
 
 			DrawFPS(10, 10);
