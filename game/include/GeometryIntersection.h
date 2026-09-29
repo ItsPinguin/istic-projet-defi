@@ -36,12 +36,12 @@ IntersectionData closestCollisionData(IntersectionData a, IntersectionData b);
 IntersectionData computeIntersectionVerticalSegment(MovingPoint ball, VerticalSegment segment);
 IntersectionData computeIntersectionHorizontalSegment(MovingPoint ball, HorizontalSegment segment);
 IntersectionData computeIntersectionRectangle(MovingPoint ball, RectangleV r);
-IntersectionData computeIntersectionCircularArc(MovingPoint ball, CircularArc arc); 
+IntersectionData computeIntersectionCircularArc(MovingPoint ball, CircularArc arc);
 
-// IntersectionData computeIntersectionVerticalSegmentCircle(MovingCircle ball, VerticalSegment segment); // A DECOMMENTER 
-// IntersectionData computeIntersectionHorizontalSegmentCircle(MovingCircle ball, HorizontalSegment segment); // A DECOMMENTER
-// IntersectionData computeIntersectionRectangleCircle(MovingCircle ball, RectangleV r); // A DECOMMENTER
-// IntersectionData computeIntersectionCircularArcCircle(MovingCircle ball, CircularArc arc); // A DECOMMENTER
+IntersectionData computeIntersectionVerticalSegmentCircle(MovingCircle ball, VerticalSegment segment);
+IntersectionData computeIntersectionHorizontalSegmentCircle(MovingCircle ball, HorizontalSegment segment);
+IntersectionData computeIntersectionRectangleCircle(MovingCircle ball, RectangleV r);
+IntersectionData computeIntersectionCircularArcCircle(MovingCircle ball, CircularArc arc);
 
 
 // Pour la gestion des angles

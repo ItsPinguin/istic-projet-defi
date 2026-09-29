@@ -85,6 +85,13 @@ VerticalSegment createVerticalSegmentVf(Vector2 start, float length)
 	return vs;
 }
 
+VerticalSegment offsetVerticalSegment(VerticalSegment segment, Vector2 offset)
+{
+	segment.start = Vector2Add(segment.start, offset);
+	return segment;
+}
+
+
 HorizontalSegment createHorizontalSegmentfff(float startX, float y, float length)
 {
 	HorizontalSegment hs = { { startX, y }, length };
@@ -95,6 +102,12 @@ HorizontalSegment createHorizontalSegmentVf(Vector2 start, float length)
 {
 	HorizontalSegment hs = { start, length };
 	return hs;
+}
+
+HorizontalSegment offsetHorizontalSegment(HorizontalSegment segment, Vector2 offset)
+{
+	segment.start = Vector2Add(segment.start, offset);
+	return segment;
 }
 
 

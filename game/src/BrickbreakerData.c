@@ -7,9 +7,9 @@ Ball createBall(Vector2 startPos)
 	Ball ball = {
 	.pos = {startPos.x,startPos.y},
 	.velocity = (Vector2){ 1., 1. },
-	.radius = 10.0,
+	.radius = 50.0,
 	.color = ORANGE,
-	.speed = 500,
+	.speed = 10,
 	.friction = 0.9,
 	};
 	ball.lastBounce = clock() - 1000000;

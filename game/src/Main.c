@@ -54,9 +54,9 @@ int main(void)
 
 
 	//Ball
-	Vector2 startPos = { 300,600 };
+	Vector2 startPos = { 500, 225 };
 	Ball ball = createBall(startPos);
-	ball.velocity = (Vector2){ -0.2, -0.4 };
+	ball.velocity = Vector2Normalize((Vector2) { -1, 0 });
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
 	Paddle paddle = (Paddle){
@@ -201,6 +201,12 @@ int main(void)
 		}
 		if (strcmp(menu,"J")==0)
 		{
+			if (IsKeyDown(KEY_S)) {
+				ball.speed = 500;
+			}
+			else {
+				ball.speed = 100;
+			}
 			/**/
 			rotation++;
 			//PAD MOVEMENT BY PLAYER
@@ -239,15 +245,16 @@ int main(void)
 		BeginDrawing();
 		{
 
-			screenShake.x = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
-			screenShake.y = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
+			//screenShake.x = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+			//screenShake.y = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
 			ClearBackground(RAYWHITE);
 			
 			//Ball
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
 			float actualRadius = ball.radius; // en pixels
 			DrawTextureEx(saucisson, Vector2Add((Vector2) { -actualRadius, -actualRadius }, Vector2Add(ball.pos, screenShake)), 0, actualRadius * 0.002, WHITE);
-
+			DrawLineV(ball.pos, Vector2Add(ball.pos, Vector2Scale(ball.velocity, ball.speed)), GREEN);
+			DrawCircleLinesV(ball.pos, ball.radius, GREEN);
 			/*Paddle (DO NOT REMOVE IT SIR*)/
 			DrawCircle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
 			DrawCircle(paddle.box.topLeft.x + paddle.box.dimension.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);

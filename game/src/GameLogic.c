@@ -33,7 +33,7 @@ MovingPoint ballAsMP(Ball b)
 
 MovingCircle ballAsMC(Ball b)
 {
-	MovingCircle mc; // TODO
+	MovingCircle mc = (MovingCircle){ b.pos, b.radius, b.velocity };
 	return mc;
 }
 
@@ -46,7 +46,7 @@ Ball moveBall(Ball b, Vector2 ballInputMovement, Paddle paddle, Brick brick)
 
 	if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
 	{
-		//ball.pos = inter.intersectionPoint;
+		updatedBall.pos = inter.intersectionPoint;
 		updatedBall.velocity = inter.reflectedDirection;
 		updatedBall.lastBounce = clock();
 	}
@@ -90,7 +90,7 @@ IntersectionData collidePaddle(Ball b, Paddle paddle)
 
 IntersectionData collideBrick(Ball b, Brick brick)
 {
-	IntersectionData interData = computeIntersectionRectangle(ballAsMP(b), brick.rect);
+	IntersectionData interData = computeIntersectionRectangleCircle(ballAsMC(b), brick.rect);
 
 	return interData;
 }

@@ -40,7 +40,6 @@ IntersectionData computeIntersectionVerticalSegment(MovingPoint ball, VerticalSe
 		interData.intersectionDistance = Vector2Length(Vector2Subtract(I, ball.position));
 		interData.reflectedDirection = ball.direction;
 		interData.reflectedDirection.x = -interData.reflectedDirection.x;
-		interData.intersectionDistance = D;
 		return interData;
 	}
 
@@ -66,7 +65,6 @@ IntersectionData computeIntersectionHorizontalSegment(MovingPoint ball, Horizont
 		interData.intersectionDistance = Vector2Length(Vector2Subtract(I, ball.position));
 		interData.reflectedDirection = ball.direction;
 		interData.reflectedDirection.y = -interData.reflectedDirection.y;
-		interData.intersectionDistance = D;
 		return interData;
 	}
 
@@ -129,18 +127,91 @@ IntersectionData computeIntersectionCircularArc(MovingPoint ball, CircularArc ar
 
 
 // -----------------
+MovingPoint movingCircleToMovingPoint(MovingCircle ball) {
+	MovingPoint mp = (MovingPoint){
+		.position = ball.position,
+		.direction = ball.direction,
+	};
+	return mp;
+}
+
+CircularArc circleOfRadius(Vector2 position, float radius) {
+	return (CircularArc){
+		.center = position,
+		.radius = radius,
+		.startAngleDegree = 0,
+		.endAngleDegree = 360
+	};
+}
 
 IntersectionData computeIntersectionVerticalSegmentCircle(MovingCircle ball, VerticalSegment segment) {
-	return createIntersectionData(); // TODO
+	MovingPoint mp = movingCircleToMovingPoint(ball);
+	IntersectionData ballsInter = closestCollisionData(
+		computeIntersectionCircularArc(
+			mp,
+			circleOfRadius(segment.start, ball.radius)
+		),
+		computeIntersectionCircularArc(
+			mp,
+			circleOfRadius((Vector2){ segment.start.x, segment.start.y + segment.length
+				}, ball.radius)
+		)
+	);
+	IntersectionData segmentInter = closestCollisionData(
+		computeIntersectionVerticalSegment(mp, 
+			offsetVerticalSegment(segment, (Vector2) { -ball.radius, 0 })),
+		computeIntersectionVerticalSegment(mp, 
+			offsetVerticalSegment(segment, (Vector2) { ball.radius, 0 }))
+	);
+	return closestCollisionData(ballsInter, segmentInter);
 }
 
 IntersectionData computeIntersectionHorizontalSegmentCircle(MovingCircle ball, HorizontalSegment segment) {
-	return createIntersectionData(); // TODO
+	MovingPoint mp = movingCircleToMovingPoint(ball);
+	IntersectionData ballsInter = closestCollisionData(
+		computeIntersectionCircularArc(
+			mp,
+			circleOfRadius(segment.start, ball.radius)
+		),
+		computeIntersectionCircularArc(
+			mp,
+			circleOfRadius((Vector2) {
+				segment.start.x, segment.start.y + segment.length
+			}, ball.radius)
+		)
+	);
+	IntersectionData segmentInter = closestCollisionData(
+		computeIntersectionHorizontalSegment(mp,
+			offsetHorizontalSegment(segment, (Vector2) { 0, -ball.radius })),
+		computeIntersectionHorizontalSegment(mp,
+			offsetHorizontalSegment(segment, (Vector2) { 0, ball.radius }))
+	);
+	return closestCollisionData(ballsInter, segmentInter);
 }
 
+// TODO WRONG INTERSECTION DISTANCE
 IntersectionData computeIntersectionRectangleCircle(MovingCircle ball, RectangleV r)
 {
-	return createIntersectionData(); // TODO
+	SegmentedRectangle segments = getSegments(r);
+	
+	/*IntersectionData interData = closestCollisionData(
+		computeIntersectionVerticalSegmentCircle(ball, segments.left),
+		computeIntersectionVerticalSegmentCircle(ball, segments.right)
+	);*/
+
+	IntersectionData interData = closestCollisionData(
+		computeIntersectionVerticalSegment(movingCircleToMovingPoint(ball), (offsetVerticalSegment(segments.left, (Vector2) { -ball.radius, 0 }))),
+		computeIntersectionVerticalSegment(movingCircleToMovingPoint(ball), (offsetVerticalSegment(segments.right, (Vector2) { ball.radius, 0 })))
+	);
+
+	interData = closestCollisionData(
+		interData,
+		closestCollisionData(
+			computeIntersectionHorizontalSegment(movingCircleToMovingPoint(ball), (offsetHorizontalSegment(segments.top, (Vector2) { 0, -ball.radius }))),
+			computeIntersectionHorizontalSegment(movingCircleToMovingPoint(ball), (offsetHorizontalSegment(segments.bottom, (Vector2) { 0, ball.radius })))
+			)
+	);
+	return interData;
 }
 
 IntersectionData computeIntersectionCircularArcCircle(MovingCircle ball, CircularArc arc)
