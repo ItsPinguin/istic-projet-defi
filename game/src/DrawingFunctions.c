@@ -9,9 +9,10 @@ void drawBall(Ball b) {
 	// TODO
 }
 
-void drawPaddle(Paddle p)
+void drawPaddle(Paddle paddle,Vector2 screenShake)
 {
-	// TODO
+	DrawTextureEx(paddle.texture, (Vector2) { paddle.box.topLeft.x + screenShake.x - paddle.circleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
+
 }
 
 void drawBrick(Brick b)
