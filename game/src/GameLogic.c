@@ -39,8 +39,20 @@ MovingCircle ballAsMC(Ball b)
 
 Ball moveBall(Ball b, Vector2 ballInputMovement, Paddle paddle, Brick brick)
 {
+
 	Ball updatedBall = b;
-	// TODO
+	float distanceAParcourir = updatedBall.speed * GetFrameTime();
+	IntersectionData inter = collide(updatedBall, paddle, brick);
+
+	if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
+	{
+		//ball.pos = inter.intersectionPoint;
+		updatedBall.velocity = inter.reflectedDirection;
+		updatedBall.lastBounce = clock();
+	}
+	else {
+		updatedBall.pos = Vector2Add(updatedBall.pos, Vector2Scale(updatedBall.velocity, distanceAParcourir));
+	}
 	return updatedBall;
 }
 

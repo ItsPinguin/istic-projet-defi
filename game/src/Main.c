@@ -234,18 +234,7 @@ int main(void)
 				SetSoundVolume(drift_mp3, fabs(padInputMovement));
 			}
 
-		float distanceAParcourir = ball.speed * GetFrameTime();
-		IntersectionData inter = collide(ball, paddle, brick);
-		
-		if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
-		{
-			//ball.pos = inter.intersectionPoint;
-			ball.velocity = inter.reflectedDirection;
-			ball.lastBounce = clock();
-		}
-		else {
-			ball.pos = Vector2Add(ball.pos, Vector2Scale(ball.velocity, distanceAParcourir));
-		}
+			ball = moveBall(ball, inputVelocity, paddle, brick);
 
 		}
 		BeginDrawing();

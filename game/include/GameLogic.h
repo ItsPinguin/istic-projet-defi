@@ -18,7 +18,7 @@ MovingPoint ballAsMP(Ball b); // A DECOMMENTER
 // MovingCircle ballAsMC(Ball b); // A DECOMMENTER 
 
 // Déplace une balle. Plus tard, cette fonction mettera aussi à jour les briques tapées par la balle. 
-// Ball moveBall(Ball b, Vector2 ballInputMovement, Paddle paddle, Brick brick); // A DECOMMENTER // SIGNATURE A CHANGER
+Ball moveBall(Ball b, Vector2 ballInputMovement, Paddle paddle, Brick brick); // SIGNATURE A CHANGER
 
 // Calcule la première intersection entre la balle et l'environnement
 IntersectionData collide(Ball b, Paddle paddle, Brick brick); // A DECOMMENTER // SIGNATURE A CHANGER
