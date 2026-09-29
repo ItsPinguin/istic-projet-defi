@@ -87,13 +87,13 @@ VerticalSegment createVerticalSegmentVf(Vector2 start, float length)
 
 HorizontalSegment createHorizontalSegmentfff(float startX, float y, float length)
 {
-	HorizontalSegment hs; // TODO
+	HorizontalSegment hs = { { startX, y }, length };
 	return hs;
 }
 
 HorizontalSegment createHorizontalSegmentVf(Vector2 start, float length)
 {
-	HorizontalSegment hs; // TODO
+	HorizontalSegment hs = { start, length };
 	return hs;
 }
 
@@ -101,10 +101,10 @@ HorizontalSegment createHorizontalSegmentVf(Vector2 start, float length)
 SegmentedRectangle getSegments(RectangleV r)
 {
 	SegmentedRectangle out = (SegmentedRectangle){
-	.left = (VerticalSegment){ .start = topLeft(r), r.dimension.y},
-	.right = (VerticalSegment){ .start = topRight(r), r.dimension.y},
-	.top = (HorizontalSegment){ .start = topLeft(r), r.dimension.x},
-	.bottom = (HorizontalSegment){ .start = bottomLeft(r), r.dimension.x}
+		.left = createVerticalSegmentVf(topLeft(r), r.dimension.y),
+		.right = createVerticalSegmentVf(topRight(r), r.dimension.y),
+		.top = createHorizontalSegmentVf(topLeft(r), r.dimension.x),
+		.bottom = createHorizontalSegmentVf(bottomLeft(r), r.dimension.x)
 	};
 	return out;
 }

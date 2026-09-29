@@ -10,9 +10,9 @@
 
 // ----------------
 
-void drawBall(Ball b); // A DECOMMENTER
-void drawPaddle(Paddle paddle, Vector2 screenShake); // A DECOMMENTER
-void drawBrick(Brick b); // A DECOMMENTER
+void drawBall(Ball b);
+void drawPaddle(Paddle paddle, Vector2 screenShake);
+void drawBrick(Brick b);
 
 // ----------------
 
