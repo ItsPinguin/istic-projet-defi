@@ -22,6 +22,7 @@ typedef struct {
 	float friction;
 	long lastBounce;
 	long lastDrift;
+	Texture2D texture;
 } Ball;
 
 

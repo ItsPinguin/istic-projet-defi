@@ -74,7 +74,7 @@ IntersectionData collideWall(Ball b, bool bottomWallOn)
 	inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(mp, walls.top));
 	if (bottomWallOn) {
 		inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(mp, walls.bottom));
-	}
+	} 
 
 	return inter;
 }
