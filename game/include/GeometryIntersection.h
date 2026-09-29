@@ -16,12 +16,12 @@ typedef struct {
 	float intersectionDistance; // Toujours >= 0
 	Vector2 intersectionPoint;
 	Vector2 reflectedDirection; // Nouvelle direction de la balle apr�s collision
-	// A DECOMMENTER
 	// Brick* hittenBrickOrNULL; // Brick touch�e ou NULL si l'intersection ne concerne pas une brique
 } IntersectionData;
 
 // Créer une donnée d'intersection représentant l'absence d'intersection.
 IntersectionData createIntersectionData();
+
 // Renvois l'intersection la plus proche. On supposera qu'en cas de hasIntersection, les deux intersectionDistance sont positives.
 IntersectionData closestCollisionData(IntersectionData a, IntersectionData b);
 

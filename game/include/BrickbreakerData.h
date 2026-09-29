@@ -10,9 +10,7 @@
  * Ce fichier contient les structures de données principales de notre jeu
  */
 
-// ----------------
-
-// Données d'une e
+// Ball
 typedef struct {
 	Vector2 pos ;
 	Vector2 velocity;
@@ -27,12 +25,10 @@ typedef struct {
 
 
 // Créer une balle avec les paramètres par défaut à la position indiquée.
-Ball createBall(Vector2 startPos); // A DECOMMENTER
+Ball createBall(Vector2 startPos);
 
 
-// ----------------
-
-// Données de la raquette (paddle)
+// Paddle
 typedef struct Paddle {
 	RectangleV box;
 	long lastInput;
@@ -56,7 +52,7 @@ typedef struct Paddle {
 
 // ----------------
 
-// Données d'une brique
+// Brick
 typedef struct {
 	RectangleV rect;
 	Color color;
@@ -80,8 +76,10 @@ typedef struct {
 
 // Creer un BrickContainer vide (size = 0)
 BrickContainer createBrickContainer();
+
 // Ajoute une brique a la fin d'un BrickContainer si possible
 void addBrick(BrickContainer* brickContainer, Brick b);
+
 // Supprime la brique situé à l'indice index 
 void removeBrick(BrickContainer* brickContainer, int index);
 
