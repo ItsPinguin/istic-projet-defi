@@ -10,9 +10,9 @@
 
 // ----------------
 
-void drawBall(Ball ball,Vector2 screenShake);
-void drawPaddle(Paddle paddle, Vector2 screenShake);
-void drawBrick(Brick brick, Vector2 screenShake);
+void drawBall(Ball ball,Vector2 screenShake);//, int rotation);
+void drawPaddle(Paddle paddle, Vector2 screenShake);//, int rotation);
+void drawBrick(Brick brick, Vector2 screenShake);//, int rotation);
 
 // ----------------
 

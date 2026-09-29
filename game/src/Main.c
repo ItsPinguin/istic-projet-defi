@@ -45,7 +45,7 @@ int main(void)
 	InitWindow(WIDTH, HEIGHT, "Projet 1 DEFI - Martine - Yann");
 	InitAudioDevice();      // Initialize audio device
 	SetTargetFPS(60);       // Set our game to run at 60 frames-per-second
-	
+	SetWindowIcon(LoadImage("assets/images/title.png"));
 	Vector2 screenShake = (Vector2){ 0., 0. };
 	long screenShakeDuration = 300;
 	// Menu possible : J-> Jeu, P-> Pause, T-> Texture Switcher
@@ -59,13 +59,7 @@ int main(void)
 	ball.velocity = (Vector2){ -0.2, -0.4 };
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
-	Paddle paddle = (Paddle){
-	.box = (RectangleV) { { 150,750 }, { 100,30 }},
-	.friction = 0.075,
-	.velocity = 0,
-	.speed = 400,
-	
-	};
+	Paddle paddle = createPaddle();
 	
 	Color padColor = BLACK;
 	Color padCircleColor = RED;
@@ -125,7 +119,7 @@ int main(void)
 	//--------------------------------------------------------------------------------------
 	while (!WindowShouldClose())    // Detect window close button or ESC key
 	{
-
+		rotation++;
 		if (IsKeyPressed('P')) {
 			if (strcmp(menu, "J") == 0) {
 				menu[0] = 'P';
@@ -245,11 +239,11 @@ int main(void)
 			
 			//Ball
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
-			drawBall(ball, screenShake);
+			drawBall(ball, screenShake);//, rotation);
 			//Paddle
-			drawPaddle(paddle, screenShake);
+			drawPaddle(paddle, screenShake);//, rotation);
 			//Bricks
-			drawBrick(brick,screenShake);
+			drawBrick(brick,screenShake);//, rotation);
 
 			DrawFPS(10, 10);
 			DrawText(TextFormat("ball.pos.y: %f",ball.pos.y), 10, 30, 10, BLACK);

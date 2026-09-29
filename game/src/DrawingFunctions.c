@@ -5,19 +5,17 @@
 
 #include "GeometryPrimitive.h"
 
-void drawBall(Ball b, Vector2 screenShake) {
-	DrawTextureEx(b.texture, Vector2Add((Vector2) { b.radius, -b.radius }, Vector2Add(b.pos, screenShake)), 0, b.radius * 0.004, WHITE);
+void drawBall(Ball b, Vector2 screenShake)
+{
+	DrawTextureEx(b.texture, Vector2Add((Vector2) { b.radius, -b.radius }, Vector2Add(b.pos, screenShake)),0, b.radius * 0.004, WHITE);
 
 }
 
 void drawPaddle(Paddle paddle,Vector2 screenShake)
 {
-/*Paddle (DO NOT REMOVE IT SIR*)/
-	DrawCircle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
-	DrawCircle(paddle.box.topLeft.x + paddle.box.dimension.x + screenShake.x, paddle.box.topLeft.y + paddle.circleRadius + screenShake.y, paddle.circleRadius, padCircleColor);
-	DrawRectangle(paddle.box.topLeft.x + screenShake.x, paddle.box.topLeft.y + screenShake.y, paddle.box.dimension.x, paddle.box.dimension.y, padColor);
-*/
-	DrawTextureEx(paddle.texture, (Vector2) { paddle.box.topLeft.x + screenShake.x - paddle.circleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
+	DrawCircleSector((Vector2) { paddle.arc.center.x + screenShake.x, paddle.arc.center.y + screenShake.y }, paddle.arc.radius, paddle.arc.startAngleDegree, paddle.arc.endAngleDegree, 1, paddle.color);
+	
+	//DrawTextureEx(paddle.texture, (Vector2) { paddle.box.topLeft.x + screenShake.x - paddle.circleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
 
 }
 

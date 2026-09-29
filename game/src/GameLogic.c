@@ -14,14 +14,14 @@ Paddle movePaddle(Paddle p, float paddleXMovement)
 	else {
 		updatedPaddle.velocity = paddleXMovement;
 	}
-	updatedPaddle.box.topLeft.x += p.velocity * GetFrameTime() * p.speed;
+	updatedPaddle.arc.center.x += p.velocity * GetFrameTime() * p.speed;
 
-	if (left(updatedPaddle.box) < 0) {
-			updatedPaddle.box.topLeft.x = 0;
+	if (p.arc.radius < 0) {
+			updatedPaddle.arc.center.x = 0;
 		}
-		else if (right(updatedPaddle.box) > GetScreenWidth()) {
-			updatedPaddle.box.topLeft.x = GetScreenWidth() - p.box.dimension.x;
-		}
+	else if (updatedPaddle.arc.center.x + p.arc.radius > GetScreenWidth()) {
+		updatedPaddle.arc.center.x = GetScreenWidth() - p.arc.radius;
+	}
 	return updatedPaddle;
 }
 
@@ -82,7 +82,7 @@ IntersectionData collideWall(Ball b, bool bottomWallOn)
 IntersectionData collidePaddle(Ball b, Paddle paddle)
 {
 	//IntersectionData interData = computeIntersectionHorizontalSegment(ballAsMP(b), getSegments(paddle.box).top);
-	IntersectionData interData = computeIntersectionRectangle(ballAsMP(b), paddle.box);
+	IntersectionData interData = computeIntersectionCircularArc(ballAsMP(b), paddle.arc);
 	//printf("%5.2f\n", paddle.box.topLeft.x);
 
 	return interData;
