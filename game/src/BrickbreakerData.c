@@ -7,9 +7,9 @@ Ball createBall(Vector2 startPos)
 	Ball ball = {
 	.pos = {startPos.x,startPos.y},
 	.velocity = (Vector2){ 1., 1. },
-	.radius = 50.0,
+	.radius = 25.0,
 	.color = ORANGE,
-	.speed = 10,
+	.speed = 100,
 	.friction = 0.9,
 	};
 	ball.lastBounce = clock() - 1000000;
@@ -136,8 +136,8 @@ Vector2 getPositionInArrayArrangement(Vector2 startPos, Vector2 brickSize, int l
 BrickContainer createLevel1()
 {
 	BrickContainer bc =	createBrickContainer();
-	Vector2 startPos2 = { 100, 200 };
-	Vector2 size = { 50,25 };
+	Vector2 startPos2 = { 100, 0 };
+	Vector2 size = { 100, 50 };
 	Vector2 pos;
 
 	for (int i = 0; i < NUMBER_OF_COLUMN; i++)

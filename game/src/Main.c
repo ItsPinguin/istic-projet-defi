@@ -54,7 +54,7 @@ int main(void)
 
 
 	//Ball
-	Vector2 startPos = { 500, 350 };
+	Vector2 startPos = { 300, 650 };
 	Ball ball = createBall(startPos);
 	ball.velocity = Vector2Normalize((Vector2) { -0.8, -0.2 });
 
@@ -238,7 +238,7 @@ int main(void)
 			{
 				SetSoundVolume(drift_mp3, fabs(padInputMovement));
 			}
-			moveBall(&ball, inputVelocity, paddle,brick);
+			moveBall(&ball, inputVelocity, paddle, &brickContainer);
 			
 				
 

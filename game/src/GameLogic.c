@@ -36,12 +36,12 @@ MovingCircle ballAsMC(Ball b)
 	return mc;
 }
 
-void moveBall(Ball* b, Vector2 ballInputMovement, Paddle paddle, Brick brick)
+void moveBall(Ball* b, Vector2 ballInputMovement, Paddle paddle, BrickContainer* brickContainer)
 {
 
 	
 	float distanceAParcourir = b->speed * GetFrameTime();
-	IntersectionData inter = collide(*b, paddle, brick);
+	IntersectionData inter = collide(*b, paddle, brickContainer);
 
 	if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
 	{
@@ -54,10 +54,10 @@ void moveBall(Ball* b, Vector2 ballInputMovement, Paddle paddle, Brick brick)
 	}
 }
 
-IntersectionData collide(Ball b, Paddle paddle, Brick brick)
+IntersectionData collide(Ball b, Paddle paddle, BrickContainer* brickContainer)
 {
 	IntersectionData interPaddle = collidePaddle(b, paddle);
-	IntersectionData interBrick = collideBrick(b, brick);	
+	IntersectionData interBrick = collideBricks(b, brickContainer);
 	IntersectionData interData = closestCollisionData(interPaddle, interBrick);
 	interData = closestCollisionData(interData, collideWall(b, true));
 
@@ -87,9 +87,20 @@ IntersectionData collidePaddle(Ball b, Paddle paddle)
 	return interData;
 }
 
-IntersectionData collideBrick(Ball b, Brick brick)
+IntersectionData collideBrick(Ball b, Brick* brick)
 {
-	IntersectionData interData = computeIntersectionRectangleCircle(ballAsMC(b), brick.rect);
+	IntersectionData interData = computeIntersectionRectangleCircle(ballAsMC(b), brick->rect);
+
+	return interData;
+}
+
+IntersectionData collideBricks(Ball b, BrickContainer* brickContainer) {
+	IntersectionData interData = createIntersectionData();
+
+	for (size_t i = 0; i < brickContainer->size; i++)
+	{
+		interData = closestCollisionData(interData, collideBrick(b, &brickContainer->bricks[i]));
+	}
 
 	return interData;
 }

@@ -19,10 +19,10 @@ MovingPoint ballAsMP(Ball b);
 // MovingCircle ballAsMC(Ball b); // A DECOMMENTER 
 
 // Déplace une balle. Plus tard, cette fonction mettera aussi à jour les briques tapées par la balle. 
-void moveBall(Ball *b, Vector2 ballInputMovement, Paddle paddle, Brick brick);
+void moveBall(Ball *b, Vector2 ballInputMovement, Paddle paddle, BrickContainer* brickContainer);
 
 // Calcule la première intersection entre la balle et l'environnement
-IntersectionData collide(Ball b, Paddle paddle, Brick brick);
+IntersectionData collide(Ball b, Paddle paddle, BrickContainer* brickContainer);
 
 // Calcule la première intersection entre la balle et les murs
 IntersectionData collideWall(Ball b, bool bottomWallOn);
@@ -31,7 +31,9 @@ IntersectionData collideWall(Ball b, bool bottomWallOn);
 IntersectionData collidePaddle(Ball b, Paddle paddle);
 
 // Calcule la première intersection entre la balle et une brique (si elle existe)
-IntersectionData collideBrick(Ball b, Brick brick);
+IntersectionData collideBrick(Ball b, Brick* brick);
+
+IntersectionData collideBricks(Ball b, BrickContainer* brickContainer);
 
 // Vérifie si le niveau est fini. Peut aussi redémarer le jeu.
 // void checkVictoryAndChangeLevel(GameData* game); // A DECOMMENTER 

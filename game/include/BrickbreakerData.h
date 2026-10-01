@@ -57,8 +57,8 @@ typedef struct {
 // ----------------
 
 // Nombre max de briques
-#define NUMBER_OF_COLUMN 10
-#define NUMBER_OF_LINE 4
+#define NUMBER_OF_COLUMN 4
+#define NUMBER_OF_LINE 10
 #define BRICK_MAX_NUMBER NUMBER_OF_COLUMN*NUMBER_OF_LINE
 
 /* Conteneur de brique 
