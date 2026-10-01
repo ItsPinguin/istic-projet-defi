@@ -39,11 +39,13 @@ Paddle createPaddle()
 // ----------------
 
 
-Brick createBrick(Vector2 topLeft, Vector2 size)
+Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits)
 {
 	Brick brick = {
 	.rect = (RectangleV) { topLeft,size },
-	.color = WHITE };
+	.color = color,
+	.remainingHits = remainingHits,
+	};
 	return brick;
 }
 
@@ -150,7 +152,7 @@ BrickContainer createLevel1()
 		for (int j = 0; j < NUMBER_OF_LINE; j++){
 			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
 
-			addBrick(&bc, createBrick(pos,size));
+			addBrick(&bc, createBrick(pos,size, BLUE, 1));
 		}
 	}
 	return bc;

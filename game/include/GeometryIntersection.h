@@ -16,7 +16,7 @@ typedef struct {
 	float intersectionDistance; // Toujours >= 0
 	Vector2 intersectionPoint;
 	Vector2 reflectedDirection; // Nouvelle direction de la balle apr�s collision
-	// Brick* hittenBrickOrNULL; // Brick touch�e ou NULL si l'intersection ne concerne pas une brique
+	Brick* hittenBrickOrNULL; // Brick touch�e ou NULL si l'intersection ne concerne pas une brique
 } IntersectionData;
 
 // Créer une donnée d'intersection représentant l'absence d'intersection.

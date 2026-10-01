@@ -49,6 +49,8 @@ Paddle createPaddle(); // A DECOMMENTER
 typedef struct {
 	RectangleV rect;
 	Color color;
+	int remainingHits;
+	long lastHit;
 } Brick;
 
 // Créer une brick avec les paramètres par défaut à la position indiquée et de taille indiquée.

@@ -47,7 +47,14 @@ void moveBall(GameData* game, Vector2 ballInputMovement)
 	{
 		game->ball.pos = inter.intersectionPoint;
 		game->ball.velocity = inter.reflectedDirection;
-		game->ball.lastBounce = clock();
+
+		if (inter.hittenBrickOrNULL) {
+			inter.hittenBrickOrNULL->remainingHits--;
+			inter.hittenBrickOrNULL->color = BLANK;
+			inter.hittenBrickOrNULL->lastHit = clock();
+			game->ball.lastBounce = clock();
+		}
+		
 	}
 	else {
 		game->ball.pos = Vector2Add(game->ball.pos, Vector2Scale(game->ball.velocity, distanceAParcourir));
@@ -89,7 +96,12 @@ IntersectionData collidePaddle(Ball b, Paddle paddle)
 
 IntersectionData collideBrick(Ball b, Brick* brick)
 {
+	if (brick->remainingHits <= 0) {
+		return createIntersectionData();
+	}
+	
 	IntersectionData interData = computeIntersectionRectangleCircle(ballAsMC(b), brick->rect);
+	interData.hittenBrickOrNULL = brick;
 
 	return interData;
 }

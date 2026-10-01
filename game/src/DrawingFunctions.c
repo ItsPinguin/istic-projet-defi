@@ -35,12 +35,12 @@ void drawPaddle(Paddle* paddle,Vector2 screenShake)
 
 void drawBrick(Brick* b,Vector2 screenShake)
 {
-	DrawRectangle(b->rect.topLeft.x + screenShake.x, b->rect.topLeft.y + screenShake.y, b->rect.dimension.x, b->rect.dimension.y, BLUE);
+	DrawRectangle(b->rect.topLeft.x + screenShake.x, b->rect.topLeft.y + screenShake.y, b->rect.dimension.x, b->rect.dimension.y, b->color);
 	DrawRectangleLinesEx((Rectangle) { 
 		b->rect.topLeft.x + screenShake.x, 
 		b->rect.topLeft.y + screenShake.y, 
 		b->rect.dimension.x, 
-		b->rect.dimension.y }, 1, BLACK);
+		b->rect.dimension.y }, 2, BLACK);
 }
 
 // ----------------
@@ -98,7 +98,7 @@ void drawGame(GameData* game)
 	game->screenShake.x = max((rand() / (double)0x7fff) * ((game-> ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 	game->screenShake.y = max((rand() / (double)0x7fff) * ((game->	ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 
+	drawBricks(&game->brickContainer, game->screenShake);
 	drawBall(&game->ball, game->screenShake, 0);
 	drawPaddle(&game->paddle, game->screenShake);
-	drawBricks(&game->brickContainer, game->screenShake);
 }
