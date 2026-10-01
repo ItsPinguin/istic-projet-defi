@@ -23,7 +23,7 @@ float bottom(RectangleV r)
 
 Vector2 topLeft(RectangleV r)
 {
-	return r.topLeft;
+	return (Vector2){ left(r), top(r) };
 }
 
 Vector2 topRight(RectangleV r)

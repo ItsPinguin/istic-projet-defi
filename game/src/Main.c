@@ -54,9 +54,9 @@ int main(void)
 
 
 	//Ball
-	Vector2 startPos = { 500, 225 };
+	Vector2 startPos = { 500, 350 };
 	Ball ball = createBall(startPos);
-	ball.velocity = Vector2Normalize((Vector2) { -1, 0 });
+	ball.velocity = Vector2Normalize((Vector2) { -0.8, -0.2 });
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
 	Paddle paddle = createPaddle();
