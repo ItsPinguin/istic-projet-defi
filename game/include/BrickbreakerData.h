@@ -1,4 +1,4 @@
-#pragma once
+                     #pragma once
 
 #include <raylib.h>
 #include <raymath.h>
@@ -118,10 +118,10 @@ typedef struct GameData {
 /* Level creation */
 
 // Donne la position du coin haut-gauche d'une brique placée sur une grille
-// Vector2 getPositionInArrayArrangement(Vector2 startPos, Vector2 brickSize, int line, int column); // A DECOMMENTER 
+Vector2 getPositionInArrayArrangement(Vector2 startPos, Vector2 brickSize, int line, int column); // A DECOMMENTER 
 
 // Creation des différents niveaux
-// BrickContainer createLevel1(); // A DECOMMENTER 
+BrickContainer createLevel1(); // A DECOMMENTER 
 // BrickContainer createLevel2(); // A DECOMMENTER 
 // BrickContainer createLevel(int level); // A DECOMMENTER 
 

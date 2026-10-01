@@ -10,7 +10,7 @@
 #include "DrawingFunctions.h"
 
 // Calcule la nouvelle version de la raquette après déplacement
-Paddle movePaddle(Paddle p, float paddleXMovement);
+void movePaddle(Paddle* p, float paddleXMovement);
 
 // Trandforme une balle en "MovingPoint"
 MovingPoint ballAsMP(Ball b);
@@ -19,7 +19,7 @@ MovingPoint ballAsMP(Ball b);
 // MovingCircle ballAsMC(Ball b); // A DECOMMENTER 
 
 // Déplace une balle. Plus tard, cette fonction mettera aussi à jour les briques tapées par la balle. 
-Ball moveBall(Ball b, Vector2 ballInputMovement, Paddle paddle, Brick brick);
+void moveBall(Ball *b, Vector2 ballInputMovement, Paddle paddle, Brick brick);
 
 // Calcule la première intersection entre la balle et l'environnement
 IntersectionData collide(Ball b, Paddle paddle, Brick brick);

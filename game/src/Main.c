@@ -63,8 +63,6 @@ int main(void)
 	
 	Color padColor = BLACK;
 	Color padCircleColor = RED;
-
-
 	//Brick
 	Brick brick = (Brick){
 		.rect = (RectangleV) { {100, 200}, {100, 50}},
@@ -110,13 +108,18 @@ int main(void)
 		for (int j = 0; j < 9; j++)
 		{
 			allButton[i][j] = (butt){screen.width * 0.231 + i * screen.width * 2.15 / 12 , screen.height * 0.223 + j * screen.height * 1.05 / 17, screen.width * 2 / 12,screen.height * 1.025 / 17,true,false};
-		}
-	}
+		}	}
+
 	allButton[curseur[0]][curseur[1]].isSelected = true;
 	//Paddle
 	paddle.circleRadius = paddle.box.dimension.y;
 	float padInputMovement = 0;
 	paddle.texture = kebab;
+	BrickContainer brickContainer = createLevel1();
+
+
+
+	
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
 	//--------------------------------------------------------------------------------------
@@ -220,7 +223,7 @@ int main(void)
 				padInputMovement = 0;
 				drift = 1;
 			}
-			paddle = movePaddle(paddle, padInputMovement);
+			movePaddle(&paddle, padInputMovement);
 			//COLLISION CHECK FOR PAD
 			if ((drift == 1) && paddle.velocity > 0.2 && clock() - ball.lastDrift > 350) 
 			{
@@ -236,15 +239,15 @@ int main(void)
 				SetSoundVolume(drift_mp3, fabs(padInputMovement));
 			}
 
-			ball = moveBall(ball, inputVelocity, paddle, brick);
+			moveBall(&ball, inputVelocity, paddle,brick);
 
 		}
 		BeginDrawing();
 		{
 
-			//screenShake.x = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
-			//screenShake.y = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
-			ClearBackground(RAYWHITE);
+			screenShake.x = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+			screenShake.y = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
+			ClearBackground(BLACK);
 			
 			//Ball
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
@@ -257,8 +260,7 @@ int main(void)
 			//Paddle
 			drawPaddle(paddle, screenShake);
 			//Bricks
-			drawBrick(brick,screenShake);
-
+			drawBricks(&brickContainer, screenShake);
 			DrawFPS(10, 10);
 			DrawText(TextFormat("ball.pos.y: %f",ball.pos.y), 10, 30, 10, BLACK);
 

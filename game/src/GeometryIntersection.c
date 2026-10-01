@@ -242,7 +242,42 @@ IntersectionData computeIntersectionRectangleCircle(MovingCircle ball, Rectangle
 
 IntersectionData computeIntersectionCircularArcCircle(MovingCircle ball, CircularArc arc)
 {
-	return createIntersectionData(); // TODO
+
+	arc.radius += ball.radius;
+	IntersectionData interData = createIntersectionData();
+
+	// projection du centre de l'arc sur la droite du movement
+	float d_proj = Vector2DotProduct(Vector2Subtract(arc.center, ball.position), ball.direction);
+	Vector2 projectionPoint = Vector2Add(ball.position, Vector2Scale(ball.direction, d_proj));
+
+	float distanceProjCenter = Vector2Distance(arc.center, projectionPoint);
+	if (d_proj < 0 || distanceProjCenter > arc.radius) {
+		return interData; // NO HIT
+	}
+
+	// Phytagore
+	float distanceProjHit = sqrtf(arc.radius * arc.radius - distanceProjCenter * distanceProjCenter);
+
+	// Distance entre balle et point d'intersection
+	float d_hit = d_proj - distanceProjHit / Vector2Length(ball.direction);
+	Vector2 intersectionPoint = Vector2Add(ball.position, Vector2Scale(ball.direction, d_hit));
+
+	// Vecteur normal à l'arc de cercle en le point d'intersection
+	Vector2 normal = Vector2Normalize(Vector2Subtract(intersectionPoint, arc.center));
+
+	float angleInterPoint = angleFromVector2(Vector2Subtract(intersectionPoint, arc.center));
+	if (!isAngleBetween(angleInterPoint, arc.startAngleDegree, arc.endAngleDegree)) {
+		return interData; // NO HIT
+	}
+
+	interData.hasIntersection = true;
+	interData.intersectionDistance = d_hit;
+	interData.intersectionPoint = intersectionPoint;
+	interData.reflectedDirection = normal;
+
+	return interData;
+
+
 }
 
 

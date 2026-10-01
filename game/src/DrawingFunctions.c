@@ -26,7 +26,7 @@ void drawBall(Ball b, Vector2 screenShake,int rotation)
 
 void drawPaddle(Paddle paddle,Vector2 screenShake)
 {
-	DrawCircleSector((Vector2) { paddle.arc.center.x + screenShake.x, paddle.arc.center.y + screenShake.y }, paddle.arc.radius, paddle.arc.startAngleDegree, paddle.arc.endAngleDegree+210, 100, paddle.color);
+	DrawCircleSector((Vector2) { paddle.arc.center.x + screenShake.x, paddle.arc.center.y + screenShake.y }, paddle.arc.radius, paddle.arc.startAngleDegree, paddle.arc.endAngleDegree, 100, paddle.color);
 	
 	//DrawTextureEx(paddle.texture, (Vector2) { paddle.box.topLeft.x + screenShake.x - paddle.circleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
 
@@ -35,14 +35,17 @@ void drawPaddle(Paddle paddle,Vector2 screenShake)
 void drawBrick(Brick b,Vector2 screenShake)
 {
 	DrawRectangle(b.rect.topLeft.x + screenShake.x, b.rect.topLeft.y + screenShake.y, b.rect.dimension.x, b.rect.dimension.y, BLUE);
-
 }
 
 // ----------------
 
-void drawBricks(BrickContainer* bc)
+void drawBricks(BrickContainer* bc, Vector2 screenShake)
 {
-	// TODO
+	for (int i = 0; i< bc->size; i++)
+	{
+		drawBrick(bc->bricks[i], screenShake);
+	}
+
 }
 
 void drawBalls(BallContainer* bc)

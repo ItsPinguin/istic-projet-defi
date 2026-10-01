@@ -41,7 +41,9 @@ Paddle createPaddle()
 
 Brick createBrick(Vector2 topLeft, Vector2 size)
 {
-	Brick brick; // TODO
+	Brick brick = {
+	.rect = (RectangleV) { topLeft,size },
+	.color = WHITE };
 	return brick;
 }
 
@@ -126,13 +128,26 @@ GameData createGame()
 
 Vector2 getPositionInArrayArrangement(Vector2 startPos, Vector2 brickSize, int line, int column)
 {
-	return startPos; // TODO
+
+	Vector2 temp = Vector2Add(startPos, Vector2Multiply(brickSize, (Vector2) { column, line}));
+	return temp;
 }
 
 BrickContainer createLevel1()
 {
 	BrickContainer bc =	createBrickContainer();
-	// TODO
+	Vector2 startPos2 = { 100, 200 };
+	Vector2 size = { 50,25 };
+	Vector2 pos;
+
+	for (int i = 0; i < 10; i++)
+	{
+		for (int j = 0; j < 4;j++) {
+			Vector2 pos = getPositionInArrayArrangement(startPos2, size, i, j);
+
+			addBrick(&bc, createBrick(pos,size));
+		}
+	}
 	return bc;
 }
 
