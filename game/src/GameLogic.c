@@ -14,14 +14,14 @@ Paddle movePaddle(Paddle p, float paddleXMovement)
 	else {
 		updatedPaddle.velocity = paddleXMovement;
 	}
-	updatedPaddle.box.topLeft.x += p.velocity * GetFrameTime() * p.speed;
+	updatedPaddle.arc.center.x += p.velocity * GetFrameTime() * p.speed;
 
-	if (left(updatedPaddle.box) < 0) {
-			updatedPaddle.box.topLeft.x = 0;
+	if (p.arc.radius < 0) {
+			updatedPaddle.arc.center.x = 0;
 		}
-		else if (right(updatedPaddle.box) > GetScreenWidth()) {
-			updatedPaddle.box.topLeft.x = GetScreenWidth() - p.box.dimension.x;
-		}
+	else if (updatedPaddle.arc.center.x + p.arc.radius > GetScreenWidth()) {
+		updatedPaddle.arc.center.x = GetScreenWidth() - p.arc.radius;
+	}
 	return updatedPaddle;
 }
 
@@ -33,14 +33,26 @@ MovingPoint ballAsMP(Ball b)
 
 MovingCircle ballAsMC(Ball b)
 {
-	MovingCircle mc; // TODO
+	MovingCircle mc = (MovingCircle){ b.pos, b.radius, b.velocity };
 	return mc;
 }
 
 Ball moveBall(Ball b, Vector2 ballInputMovement, Paddle paddle, Brick brick)
 {
+
 	Ball updatedBall = b;
-	// TODO
+	float distanceAParcourir = updatedBall.speed * GetFrameTime();
+	IntersectionData inter = collide(updatedBall, paddle, brick);
+
+	if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
+	{
+		updatedBall.pos = inter.intersectionPoint;
+		updatedBall.velocity = inter.reflectedDirection;
+		updatedBall.lastBounce = clock();
+	}
+	else {
+		updatedBall.pos = Vector2Add(updatedBall.pos, Vector2Scale(updatedBall.velocity, distanceAParcourir));
+	}
 	return updatedBall;
 }
 
@@ -62,7 +74,7 @@ IntersectionData collideWall(Ball b, bool bottomWallOn)
 	inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(mp, walls.top));
 	if (bottomWallOn) {
 		inter = closestCollisionData(inter, computeIntersectionHorizontalSegment(mp, walls.bottom));
-	}
+	} 
 
 	return inter;
 }
@@ -70,7 +82,7 @@ IntersectionData collideWall(Ball b, bool bottomWallOn)
 IntersectionData collidePaddle(Ball b, Paddle paddle)
 {
 	//IntersectionData interData = computeIntersectionHorizontalSegment(ballAsMP(b), getSegments(paddle.box).top);
-	IntersectionData interData = computeIntersectionRectangle(ballAsMP(b), paddle.box);
+	IntersectionData interData = computeIntersectionCircularArc(ballAsMP(b), paddle.arc);
 	//printf("%5.2f\n", paddle.box.topLeft.x);
 
 	return interData;
@@ -78,7 +90,7 @@ IntersectionData collidePaddle(Ball b, Paddle paddle)
 
 IntersectionData collideBrick(Ball b, Brick brick)
 {
-	IntersectionData interData = computeIntersectionRectangle(ballAsMP(b), brick.rect);
+	IntersectionData interData = computeIntersectionRectangleCircle(ballAsMC(b), brick.rect);
 
 	return interData;
 }

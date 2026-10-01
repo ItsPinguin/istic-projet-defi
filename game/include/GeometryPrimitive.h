@@ -39,17 +39,20 @@ typedef struct {
 	float length;
 } VerticalSegment;
 
-VerticalSegment createVerticalSegmentVf(Vector2 start, float length); // A DECOMMENTER
-VerticalSegment createVerticalSegmentfff(float x, float startY, float length); // A DECOMMENTER
+VerticalSegment createVerticalSegmentVf(Vector2 start, float length);
+VerticalSegment createVerticalSegmentfff(float x, float startY, float length);
+
+VerticalSegment offsetVerticalSegment(VerticalSegment segment, Vector2 offset);
 
 typedef struct {
 	Vector2 start; // point du segment avec l'abscisse (x) la plus petite
 	float length;
 } HorizontalSegment;
 
-//HorizontalSegment createHorizontalSegmentVf(Vector2 start, float length); // A DECOMMENTER
-//HorizontalSegment createHorizontalSegmentfff(float startX, float y, float length); // A DECOMMENTER
+HorizontalSegment createHorizontalSegmentVf(Vector2 start, float length);
+HorizontalSegment createHorizontalSegmentfff(float startX, float y, float length);
 
+HorizontalSegment offsetHorizontalSegment(HorizontalSegment segment, Vector2 offset);
 
 // Rectangle décomposé en segments
 

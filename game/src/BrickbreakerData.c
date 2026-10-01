@@ -7,9 +7,9 @@ Ball createBall(Vector2 startPos)
 	Ball ball = {
 	.pos = {startPos.x,startPos.y},
 	.velocity = (Vector2){ 1., 1. },
-	.radius = 10.0,
+	.radius = 50.0,
 	.color = ORANGE,
-	.speed = 500,
+	.speed = 10,
 	.friction = 0.9,
 	};
 	ball.lastBounce = clock() - 1000000;
@@ -24,7 +24,14 @@ Ball createBall(Vector2 startPos)
 
 Paddle createPaddle()
 {
-	Paddle paddle; // TODO
+	Paddle paddle = (Paddle){
+		.box = (RectangleV) { { 150,750 }, { 100,30 }},
+		.arc = (CircularArc) { { 150,750 },100,0,120 },
+		.friction = 0.075,
+		.velocity = 0,
+		.speed = 400,
+		.color = RED,
+	};
 	return paddle;
 }
 

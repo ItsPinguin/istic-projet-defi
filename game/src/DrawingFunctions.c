@@ -5,21 +5,26 @@
 
 #include "GeometryPrimitive.h"
 
-void drawBall(Ball b) {
-	// TODO
+void drawBall(Ball b, Vector2 screenShake)
+{
+	DrawTextureEx(b.texture, Vector2Add((Vector2) { b.radius, -b.radius }, Vector2Add(b.pos, screenShake)),0, b.radius * 0.004, WHITE);
+
 }
 
 
 
 void drawPaddle(Paddle p,Vector2 screenShake)
 {
-	DrawTextureEx(p.texture, (Vector2) { p.box.topLeft.x + screenShake.x - p.circleRadius * 2, p.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
+	DrawCircleSector((Vector2) { paddle.arc.center.x + screenShake.x, paddle.arc.center.y + screenShake.y }, paddle.arc.radius, paddle.arc.startAngleDegree, paddle.arc.endAngleDegree, 1, paddle.color);
+	
+	//DrawTextureEx(paddle.texture, (Vector2) { paddle.box.topLeft.x + screenShake.x - paddle.circleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
 
 }
 
-void drawBrick(Brick b)
+void drawBrick(Brick b,Vector2 screenShake)
 {
-	// TODO
+	DrawRectangle(b.rect.topLeft.x + screenShake.x, b.rect.topLeft.y + screenShake.y, b.rect.dimension.x, b.rect.dimension.y, BLUE);
+
 }
 
 // ----------------
