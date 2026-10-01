@@ -33,7 +33,11 @@ void drawPaddle(Paddle* paddle,Vector2 screenShake)
 void drawBrick(Brick* b,Vector2 screenShake)
 {
 	DrawRectangle(b->rect.topLeft.x + screenShake.x, b->rect.topLeft.y + screenShake.y, b->rect.dimension.x, b->rect.dimension.y, BLUE);
-	DrawRectangleLinesEx((Rectangle) { b->rect.topLeft.x, b->rect.topLeft.y, b->rect.dimension.x, b->rect.dimension.y }, 1, BLACK);
+	DrawRectangleLinesEx((Rectangle) { 
+		b->rect.topLeft.x + screenShake.x, 
+		b->rect.topLeft.y + screenShake.y, 
+		b->rect.dimension.x, 
+		b->rect.dimension.y }, 1, BLACK);
 }
 
 // ----------------
