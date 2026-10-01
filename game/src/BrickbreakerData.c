@@ -140,10 +140,10 @@ BrickContainer createLevel1()
 	Vector2 size = { 50,25 };
 	Vector2 pos;
 
-	for (int i = 0; i < 10; i++)
+	for (int i = 0; i < NUMBER_OF_COLUMN; i++)
 	{
-		for (int j = 0; j < 4;j++) {
-			Vector2 pos = getPositionInArrayArrangement(startPos2, size, i, j);
+		for (int j = 0; j < NUMBER_OF_LINE; j++){
+			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
 
 			addBrick(&bc, createBrick(pos,size));
 		}

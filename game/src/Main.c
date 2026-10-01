@@ -238,8 +238,9 @@ int main(void)
 			{
 				SetSoundVolume(drift_mp3, fabs(padInputMovement));
 			}
-
 			moveBall(&ball, inputVelocity, paddle,brick);
+			
+				
 
 		}
 		BeginDrawing();
