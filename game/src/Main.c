@@ -252,13 +252,12 @@ int main(void)
 			//Ball
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
 			
-
-			drawBall(ball, screenShake,rotation);
+			drawBall(&ball, screenShake,rotation);
 			
 			DrawLineV(ball.pos, Vector2Add(ball.pos, Vector2Scale(ball.velocity, ball.speed)), GREEN);
 			DrawCircleLinesV(ball.pos, ball.radius, GREEN);
 			//Paddle
-			drawPaddle(paddle, screenShake);
+			drawPaddle(&paddle, screenShake);
 			//Bricks
 			drawBricks(&brickContainer, screenShake);
 			DrawFPS(10, 10);
