@@ -52,22 +52,17 @@ int main(void)
 	char menu[] = "J"; 
 	//Pack de texture possible : N-> Nourriture, V-> Voiture
 
+	GameData game = createGame();
+
 
 	//Ball
 	Vector2 startPos = { 300, 650 };
-	Ball ball = createBall(startPos);
-	ball.velocity = Vector2Normalize((Vector2) { -0.8, -0.2 });
+	game.ball.velocity = Vector2Normalize((Vector2) { -0.8, -0.2 });
 
 	Vector2 inputVelocity = (Vector2){ 1., 1. };
-	Paddle paddle = createPaddle();
 	
 	Color padColor = BLACK;
 	Color padCircleColor = RED;
-	//Brick
-	Brick brick = (Brick){
-		.rect = (RectangleV) { {100, 200}, {100, 50}},
-		.color = BLUE
-	};
 
 	// SFX
 	Sound rebound_mp3 = LoadSound("assets/sounds/boom.mp3");
@@ -77,7 +72,7 @@ int main(void)
 	Image amiImage = LoadImage("assets/images/LACOURSE2.png");
 	Image kebabImage = LoadImage("assets/images/kebab.png");
 	Image* kebabImagePtr = &kebabImage;
-	ImageResize(kebabImagePtr, paddle.box.dimension.x, paddle.box.dimension.y);
+	ImageResize(kebabImagePtr, game.paddle.box.dimension.x, game.paddle.box.dimension.y);
 
 	Image inventoryImage = LoadImage("assets/images/inventory.png");
 	Image *inventoryImagePtr = &inventoryImage;
@@ -89,12 +84,12 @@ int main(void)
 	Texture2D inventory = LoadTextureFromImage(inventoryImage);
 	Image saucissonImage = LoadImage("assets/images/saucisson.png");
 	Image* saucissonImagePtr = &saucissonImage;
-	ImageResize(saucissonImagePtr, saucissonImage.width * ball.radius * 0.004, saucissonImage.height * ball.radius * 0.004);
+	ImageResize(saucissonImagePtr, saucissonImage.width * game.ball.radius * 0.004, saucissonImage.height * game.ball.radius * 0.004);
 	Texture2D saucisson = LoadTextureFromImage(saucissonImage);
 	UnloadImage(kebabImage);
 	UnloadImage(amiImage);
 
-	ball.texture = saucisson;
+	game.ball.texture = saucisson;
 	UnloadImage(saucissonImage);
 	UnloadImage(inventoryImage);
 	int rotation = 0;
@@ -112,13 +107,9 @@ int main(void)
 
 	allButton[curseur[0]][curseur[1]].isSelected = true;
 	//Paddle
-	paddle.circleRadius = paddle.box.dimension.y;
+	game.paddle.circleRadius = game.paddle.box.dimension.y;
 	float padInputMovement = 0;
-	paddle.texture = kebab;
-	BrickContainer brickContainer = createLevel1();
-
-
-
+	game.paddle.texture = kebab;
 	
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
@@ -193,19 +184,19 @@ int main(void)
 
 
 			if (curseur[0] == 0 && curseur[1] == 1 && IsKeyPressed('F')) {
-				paddle.texture = ami;
+				game.paddle.texture = ami;
 			}
 			if (curseur[0] == 1 && curseur[1] == 1 && IsKeyPressed('F')) {
-				paddle.texture = kebab;
+				game.paddle.texture = kebab;
 			}
 		}
 		if (strcmp(menu,"J")==0)
 		{
 			if (IsKeyDown(KEY_S)) {
-				ball.speed = 500;
+				game.ball.speed = 500;
 			}
 			else {
-				ball.speed = 100;
+				game.ball.speed = 100;
 			}
 			/**/
 			rotation++;
@@ -223,22 +214,22 @@ int main(void)
 				padInputMovement = 0;
 				drift = 1;
 			}
-			movePaddle(&paddle, padInputMovement);
+			movePaddle(&game.paddle, padInputMovement);
 			//COLLISION CHECK FOR PAD
-			if ((drift == 1) && paddle.velocity > 0.2 && clock() - ball.lastDrift > 350) 
+			if ((drift == 1) && game.paddle.velocity > 0.2 && clock() - game.ball.lastDrift > 350) 
 			{
 				if (IsSoundPlaying(drift_mp3))
 				{
 					PauseSound(drift_mp3);
 				}
 				PlaySound(drift_mp3);
-				ball.lastDrift = clock();
+				game.ball.lastDrift = clock();
 			}
 			if (IsSoundPlaying(drift_mp3) && fabs(padInputMovement) != 1.0)
 			{
 				SetSoundVolume(drift_mp3, fabs(padInputMovement));
 			}
-			moveBall(&ball, inputVelocity, paddle, &brickContainer);
+			moveBall(&game, inputVelocity);
 			
 				
 
@@ -246,23 +237,25 @@ int main(void)
 		BeginDrawing();
 		{
 
-			screenShake.x = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
-			screenShake.y = max((rand() / (double) 0x7fff) * ((ball.lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
+			screenShake.x = max((rand() / (double) 0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+			screenShake.y = max((rand() / (double) 0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
 			ClearBackground(BLACK);
 			
 			//Ball
-			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
+			float timeSinceLastBounce = clock() - game.ball.lastBounce + 1;
 			
-			drawBall(&ball, screenShake,rotation);
+			// drawBall(&game.ball, screenShake,rotation);
 			
-			DrawLineV(ball.pos, Vector2Add(ball.pos, Vector2Scale(ball.velocity, ball.speed)), GREEN);
-			DrawCircleLinesV(ball.pos, ball.radius, GREEN);
+			DrawLineV(game.ball.pos, Vector2Add(game.ball.pos, Vector2Scale(game.ball.velocity, game.ball.speed)), GREEN);
+			DrawCircleLinesV(game.ball.pos, game.ball.radius, GREEN);
 			//Paddle
-			drawPaddle(&paddle, screenShake);
+			// drawPaddle(&game.paddle, screenShake);
 			//Bricks
-			drawBricks(&brickContainer, screenShake);
+			// drawBricks(&game.brickContainer, screenShake);
+			drawGame(&game);
+
 			DrawFPS(10, 10);
-			DrawText(TextFormat("ball.pos.y: %f",ball.pos.y), 10, 30, 10, BLACK);
+			DrawText(TextFormat("ball.pos.y: %f", game.ball.pos.y), 10, 30, 10, BLACK);
 
 			DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
 			DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);

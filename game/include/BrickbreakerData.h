@@ -111,11 +111,14 @@ typedef struct {
 
 // Structure principale contenant quasiment toutes les données du jeu
 typedef struct GameData {
-	int remplaceMoi; // TODO
+	Ball ball;
+	BrickContainer brickContainer;
+	Paddle paddle;
+	Vector2 screenShake;
 } GameData;
 
 // Créer un nouveau jeu (niveau 0 et sans briques)
-// GameData createGame(); // A DECOMMENTER 
+GameData createGame();
 
 /* Level creation */
 

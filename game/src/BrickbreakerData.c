@@ -119,7 +119,12 @@ void removeDeadBalls(BallContainer* ballContainer)
 
 GameData createGame()
 {
-	GameData gd; // TODO
+	GameData gd = (GameData){
+		.ball = createBall((Vector2) { 150, 700 }),
+		.brickContainer = createLevel1(),
+		.paddle = createPaddle(),
+		.screenShake = (Vector2) { 0, 0 }
+	};
 	return gd;
 }
 

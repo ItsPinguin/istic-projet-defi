@@ -42,4 +42,4 @@ Color fadeToward(Color current, Color target, float fadeValue);
 
 // ----------------
 
-// void drawGame(GameData* game); // A DECOMMENTER
+void drawGame(GameData* game); // A DECOMMENTER

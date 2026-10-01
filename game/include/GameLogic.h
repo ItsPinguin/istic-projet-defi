@@ -19,10 +19,10 @@ MovingPoint ballAsMP(Ball b);
 // MovingCircle ballAsMC(Ball b); // A DECOMMENTER 
 
 // Déplace une balle. Plus tard, cette fonction mettera aussi à jour les briques tapées par la balle. 
-void moveBall(Ball *b, Vector2 ballInputMovement, Paddle paddle, BrickContainer* brickContainer);
+void moveBall(GameData* game, Vector2 ballInputMovement);
 
 // Calcule la première intersection entre la balle et l'environnement
-IntersectionData collide(Ball b, Paddle paddle, BrickContainer* brickContainer);
+IntersectionData collide(GameData* game);
 
 // Calcule la première intersection entre la balle et les murs
 IntersectionData collideWall(Ball b, bool bottomWallOn);
