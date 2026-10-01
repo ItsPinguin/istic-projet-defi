@@ -77,22 +77,25 @@ int main(void)
 	Sound closing = LoadSound("assets/sounds/closing.mp3");
 	Sound opening = LoadSound("assets/sounds/opening.mp3");
 	Image amiImage = LoadImage("assets/images/LACOURSE2.png");
-	Image saucissonImage = LoadImage("assets/images/saucisson.png");
 	Image kebabImage = LoadImage("assets/images/kebab.png");
 	Image* kebabImagePtr = &kebabImage;
 	ImageResize(kebabImagePtr, paddle.box.dimension.x, paddle.box.dimension.y);
 
 	Image inventoryImage = LoadImage("assets/images/inventory.png");
 	Image *inventoryImagePtr = &inventoryImage;
-
 	ImageRotate(inventoryImagePtr, 90);
 	ImageResize(inventoryImagePtr, screen.width*0.6, screen.height * 0.6);
+
 	Texture2D kebab = LoadTextureFromImage(kebabImage);
 	Texture2D ami = LoadTextureFromImage(amiImage);
 	Texture2D inventory = LoadTextureFromImage(inventoryImage);
+	Image saucissonImage = LoadImage("assets/images/saucisson.png");
+	Image* saucissonImagePtr = &saucissonImage;
+	ImageResize(saucissonImagePtr, saucissonImage.width * ball.radius * 0.004, saucissonImage.height * ball.radius * 0.004);
 	Texture2D saucisson = LoadTextureFromImage(saucissonImage);
 	UnloadImage(kebabImage);
 	UnloadImage(amiImage);
+
 	ball.texture = saucisson;
 	UnloadImage(saucissonImage);
 	UnloadImage(inventoryImage);
@@ -245,13 +248,16 @@ int main(void)
 			
 			//Ball
 			float timeSinceLastBounce = clock() - ball.lastBounce + 1;
-			drawBall(ball, screenShake);//, rotation);
+			
+
+			drawBall(ball, screenShake,rotation);
+			
 			DrawLineV(ball.pos, Vector2Add(ball.pos, Vector2Scale(ball.velocity, ball.speed)), GREEN);
 			DrawCircleLinesV(ball.pos, ball.radius, GREEN);
 			//Paddle
-			drawPaddle(paddle, screenShake);//, rotation);
+			drawPaddle(paddle, screenShake);
 			//Bricks
-			drawBrick(brick,screenShake);//, rotation);
+			drawBrick(brick,screenShake);
 
 			DrawFPS(10, 10);
 			DrawText(TextFormat("ball.pos.y: %f",ball.pos.y), 10, 30, 10, BLACK);

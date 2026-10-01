@@ -5,17 +5,28 @@
 
 #include "GeometryPrimitive.h"
 
-void drawBall(Ball b, Vector2 screenShake)
+void drawBall(Ball b, Vector2 screenShake,int rotation)
 {
-	DrawTextureEx(b.texture, Vector2Add((Vector2) { b.radius, -b.radius }, Vector2Add(b.pos, screenShake)),0, b.radius * 0.004, WHITE);
+	//DrawTextureEx(b.texture, Vector2Add((Vector2) { b.radius, -b.radius }, Vector2Add(b.pos, screenShake)),0, b.radius * 0.004, WHITE);
+	// Define the rectangle defining where and how big the texture is drawn
+	Rectangle destRec = (Rectangle){ b.pos.x,b.pos.y, b.texture.width,b.texture.height };
+
+	// Define the origin relative to the destination rectangle (center rotation)
+	Vector2 origin = { destRec.width / 2.0f, destRec.height / 2.0f };
+
+	// Define the source rectangle (the part of the texture to use)
+	Rectangle sourceRec = (Rectangle){ 0.0f, 0.0f, (float)b.texture.width, (float)b.texture.height };
+
+
+	DrawTexturePro(b.texture, sourceRec, destRec, origin, rotation, WHITE);
 
 }
 
 
 
-void drawPaddle(Paddle p,Vector2 screenShake)
+void drawPaddle(Paddle paddle,Vector2 screenShake)
 {
-	DrawCircleSector((Vector2) { paddle.arc.center.x + screenShake.x, paddle.arc.center.y + screenShake.y }, paddle.arc.radius, paddle.arc.startAngleDegree, paddle.arc.endAngleDegree, 1, paddle.color);
+	DrawCircleSector((Vector2) { paddle.arc.center.x + screenShake.x, paddle.arc.center.y + screenShake.y }, paddle.arc.radius, paddle.arc.startAngleDegree, paddle.arc.endAngleDegree+210, 100, paddle.color);
 	
 	//DrawTextureEx(paddle.texture, (Vector2) { paddle.box.topLeft.x + screenShake.x - paddle.circleRadius * 2, paddle.box.topLeft.y + screenShake.y }, 0, 2, WHITE);
 
