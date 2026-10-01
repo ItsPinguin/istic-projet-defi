@@ -81,7 +81,7 @@ void addBrick(BrickContainer* brickContainer, Brick b);
 void removeBrick(BrickContainer* brickContainer, int index);
 
 // Supprime toutes les briques transparentes
-void removeFadedBricks(BrickContainer* brickContainer);
+void removeDestroyedBricks(BrickContainer* brickContainer);
 
 // ----------------
 

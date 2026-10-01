@@ -35,21 +35,34 @@ void drawPaddle(Paddle* paddle,Vector2 screenShake)
 
 void drawBrick(Brick* b,Vector2 screenShake)
 {
-	DrawRectangle(b->rect.topLeft.x + screenShake.x, b->rect.topLeft.y + screenShake.y, b->rect.dimension.x, b->rect.dimension.y, b->color);
+	DrawRectangle(
+		b->rect.topLeft.x + screenShake.x, 
+		b->rect.topLeft.y + screenShake.y, 
+		b->rect.dimension.x, 
+		b->rect.dimension.y, 
+		b->color);
+
+
+	long timeSinceLastHit = clock() - b->lastHit;
+	bool shouldBlink = timeSinceLastHit < 600 && timeSinceLastHit % 200 < 100;
 	DrawRectangleLinesEx((Rectangle) { 
 		b->rect.topLeft.x + screenShake.x, 
 		b->rect.topLeft.y + screenShake.y, 
 		b->rect.dimension.x, 
-		b->rect.dimension.y }, 2, BLACK);
+		b->rect.dimension.y }, 
+		shouldBlink ? 4 : 2, 
+		shouldBlink ? WHITE : BLACK
+		);
 }
 
 // ----------------
 
 void drawBricks(BrickContainer* bc, Vector2 screenShake)
 {
+	fadeBricks(bc, 0.1);
 	for (int i = 0; i< bc->size; i++)
 	{
-		drawBrick(&bc->bricks[i], screenShake); // :3
+		drawBrick(&bc->bricks[i], screenShake);
 	}
 
 }
@@ -61,9 +74,22 @@ void drawBalls(BallContainer* bc)
 
 // ----------------
 
-Color targetBrickColor(int hitLeft)
+Color targetBrickColor(Brick* brick)
 {
-	return BLANK; // TODO
+	switch (brick->remainingHits) {
+	case 0:
+		return BLANK;
+	case 1:
+		return RED;
+	case 2:
+		return ORANGE;
+	case 3:
+		return YELLOW;
+	case 4:
+		return GREEN;
+	default:
+		return BLUE;
+	}
 }
 
 Color fadeToward(Color current, Color target, float fadeValue) {
@@ -77,7 +103,10 @@ Color fadeToward(Color current, Color target, float fadeValue) {
 
 void fadeBricks(BrickContainer* bc, float fadeValue)
 {
-	// TODO
+	for (size_t i = 0; i < bc->size; i++)
+	{
+		bc->bricks[i].color = fadeToward(bc->bricks[i].color, targetBrickColor(&bc->bricks[i]), fadeValue);
+	}
 }
 
 // ----------------

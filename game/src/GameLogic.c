@@ -133,6 +133,7 @@ void updateGame(GameData* game, float padInputMovement)
 {
 	moveBall(game);
 	movePaddle(&game->paddle, padInputMovement);
+	removeDestroyedBricks(&game->brickContainer);
 }
 
 
