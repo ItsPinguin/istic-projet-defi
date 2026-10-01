@@ -169,12 +169,10 @@ IntersectionData computeIntersectionVerticalSegmentCircle(MovingCircle ball, Ver
 IntersectionData computeIntersectionHorizontalSegmentCircle(MovingCircle ball, HorizontalSegment segment) {
 	MovingPoint mp = movingCircleToMovingPoint(ball);
 	IntersectionData ballsInter = closestCollisionData(
-		computeIntersectionCircularArc(
-			mp,
+		computeIntersectionCircularArc(mp,
 			circleOfRadius(segment.start, ball.radius)
 		),
-		computeIntersectionCircularArc(
-			mp,
+		computeIntersectionCircularArc(mp,
 			circleOfRadius((Vector2) {
 				segment.start.x, segment.start.y + segment.length
 			}, ball.radius)
@@ -194,10 +192,37 @@ IntersectionData computeIntersectionRectangleCircle(MovingCircle ball, Rectangle
 {
 	SegmentedRectangle segments = getSegments(r);
 	
-	/*IntersectionData interData = closestCollisionData(
-		computeIntersectionVerticalSegmentCircle(ball, segments.left),
-		computeIntersectionVerticalSegmentCircle(ball, segments.right)
-	);*/
+	IntersectionData interDataCorners1 = closestCollisionData(
+		computeIntersectionCircularArc(movingCircleToMovingPoint(ball), (CircularArc) {
+		.center = topLeft(r),
+			.radius = ball.radius,
+			.startAngleDegree = 180,
+			.endAngleDegree = 270
+	}),
+		computeIntersectionCircularArc(movingCircleToMovingPoint(ball), (CircularArc) {
+		.center = topRight(r),
+			.radius = ball.radius,
+			.startAngleDegree = 270,
+			.endAngleDegree = 360
+	})
+	);
+
+	IntersectionData interDataCorners2 = closestCollisionData(
+		computeIntersectionCircularArc(movingCircleToMovingPoint(ball), (CircularArc) {
+		.center = bottomLeft(r),
+			.radius = ball.radius,
+			.startAngleDegree = 90,
+			.endAngleDegree = 180
+	}),
+		computeIntersectionCircularArc(movingCircleToMovingPoint(ball), (CircularArc) {
+		.center = bottomRight(r),
+			.radius = ball.radius,
+			.startAngleDegree = 0,
+			.endAngleDegree = 90
+	})
+	);
+
+	IntersectionData interDataCorners = closestCollisionData(interDataCorners1, interDataCorners2);
 
 	IntersectionData interData = closestCollisionData(
 		computeIntersectionVerticalSegment(movingCircleToMovingPoint(ball), (offsetVerticalSegment(segments.left, (Vector2) { -ball.radius, 0 }))),
@@ -211,7 +236,8 @@ IntersectionData computeIntersectionRectangleCircle(MovingCircle ball, Rectangle
 			computeIntersectionHorizontalSegment(movingCircleToMovingPoint(ball), (offsetHorizontalSegment(segments.bottom, (Vector2) { 0, ball.radius })))
 			)
 	);
-	return interData;
+	//return interDataCorners;
+	return closestCollisionData(interData, interDataCorners);
 }
 
 IntersectionData computeIntersectionCircularArcCircle(MovingCircle ball, CircularArc arc)
