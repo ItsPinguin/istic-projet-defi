@@ -214,9 +214,7 @@ int main(void)
 				padInputMovement = 0;
 				drift = 1;
 			}
-			movePaddle(&game.paddle, padInputMovement);
-			//COLLISION CHECK FOR PAD
-			if ((drift == 1) && game.paddle.velocity > 0.2 && clock() - game.ball.lastDrift > 350) 
+			if ((drift == 1) && game.paddle.velocity > 0.2 && clock() - game.ball.lastDrift > 350)
 			{
 				if (IsSoundPlaying(drift_mp3))
 				{
@@ -229,7 +227,8 @@ int main(void)
 			{
 				SetSoundVolume(drift_mp3, fabs(padInputMovement));
 			}
-			moveBall(&game, inputVelocity);
+
+			updateGame(&game, padInputMovement);
 			
 				
 

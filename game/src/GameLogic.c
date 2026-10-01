@@ -36,10 +36,8 @@ MovingCircle ballAsMC(Ball b)
 	return mc;
 }
 
-void moveBall(GameData* game, Vector2 ballInputMovement)
-{
-
-	
+void moveBall(GameData* game)
+{	
 	float distanceAParcourir = game->ball.speed * GetFrameTime();
 	IntersectionData inter = collide(game);
 
@@ -131,9 +129,10 @@ void tryLaunchBall(GameData* game)
 	// TODO
 }
 
-void updateGame(GameData* game)
+void updateGame(GameData* game, float padInputMovement)
 {
-	// TODO
+	moveBall(game);
+	movePaddle(&game->paddle, padInputMovement);
 }
 
 
