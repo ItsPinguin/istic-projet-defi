@@ -11,7 +11,9 @@ void drawBall(Ball b, Vector2 screenShake)
 
 }
 
-void drawPaddle(Paddle paddle,Vector2 screenShake)
+
+
+void drawPaddle(Paddle p,Vector2 screenShake)
 {
 	DrawCircleSector((Vector2) { paddle.arc.center.x + screenShake.x, paddle.arc.center.y + screenShake.y }, paddle.arc.radius, paddle.arc.startAngleDegree, paddle.arc.endAngleDegree, 1, paddle.color);
 	
