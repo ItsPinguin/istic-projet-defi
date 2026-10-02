@@ -1,5 +1,7 @@
 #include "BrickbreakerData.h"
 #include "DrawingFunctions.h"
+#include <time.h>
+#include <stdlib.h>
 // ----------------
 
 Ball createBall(Vector2 startPos)
@@ -46,6 +48,7 @@ Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits)
 	.color = targetBrickColor(&brick),
 	.remainingHits = remainingHits,
 	.spawnTime = clock(),
+	.spawnSalt = (clock() + rand()) % 100,
 	};
 	return brick;
 }

@@ -52,6 +52,7 @@ typedef struct {
 	int remainingHits;
 	long lastHit;
 	long spawnTime;
+	long spawnSalt;
 } Brick;
 
 // Créer une brick avec les paramètres par défaut à la position indiquée et de taille indiquée.

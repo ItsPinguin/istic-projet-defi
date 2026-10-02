@@ -9,6 +9,11 @@
 #include "EasingFunctions.h"
 #include "GeometryPrimitive.h"
 
+// ----------------
+// Effects inspirations from `Juice it or lose it` --> https://www.youtube.com/watch?v=Fy0aCDmgnxg
+//
+// ----------------
+
 void drawBall(Ball* b, Vector2 screenShake,int rotation)
 {
 	//DrawTextureEx(b.texture, Vector2Add((Vector2) { b.radius, -b.radius }, Vector2Add(b.pos, screenShake)),0, b.radius * 0.004, WHITE);
@@ -38,9 +43,11 @@ void drawBrick(Brick* b,Vector2 screenShake)
 {
 	int x = b->rect.topLeft.x + screenShake.x;
 	int y = b->rect.topLeft.y + screenShake.y;
-	if (clock() - b->spawnTime < 1000)
+	if (clock() - b->spawnTime < 3000)
 	{
-		y += 100.0 * easeOutElastic((((float)(clock() - b->spawnTime)) / 1000.0)) - 100.0;
+		y += 500.0 * easeOutElastic(
+			((float)(clock() - b->spawnTime)) / (1000.0 * (b->spawnSalt / 60.0))
+		) - 500.0;
 		//y += 100.0 * easeInCubic(0.5) - 100.0;
 	}
 	DrawRectangle(
