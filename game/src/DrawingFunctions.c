@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "EasingFunctions.h"
 #include "GeometryPrimitive.h"
 
 void drawBall(Ball* b, Vector2 screenShake,int rotation)
@@ -35,9 +36,16 @@ void drawPaddle(Paddle* paddle,Vector2 screenShake)
 
 void drawBrick(Brick* b,Vector2 screenShake)
 {
+	int x = b->rect.topLeft.x + screenShake.x;
+	int y = b->rect.topLeft.y + screenShake.y;
+	if (clock() - b->spawnTime < 1000)
+	{
+		y += 100.0 * easeOutElastic((((float)(clock() - b->spawnTime)) / 1000.0)) - 100.0;
+		//y += 100.0 * easeInCubic(0.5) - 100.0;
+	}
 	DrawRectangle(
-		b->rect.topLeft.x + screenShake.x, 
-		b->rect.topLeft.y + screenShake.y, 
+		x, 
+		y, 
 		b->rect.dimension.x, 
 		b->rect.dimension.y, 
 		b->color);
@@ -46,8 +54,8 @@ void drawBrick(Brick* b,Vector2 screenShake)
 	long timeSinceLastHit = clock() - b->lastHit;
 	bool shouldBlink = timeSinceLastHit < 600 && timeSinceLastHit % 200 < 100;
 	DrawRectangleLinesEx((Rectangle) { 
-		b->rect.topLeft.x + screenShake.x, 
-		b->rect.topLeft.y + screenShake.y, 
+		x, 
+		y, 
 		b->rect.dimension.x, 
 		b->rect.dimension.y }, 
 		shouldBlink ? 4 : 2, 

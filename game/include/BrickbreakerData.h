@@ -51,10 +51,10 @@ typedef struct {
 	Color color;
 	int remainingHits;
 	long lastHit;
+	long spawnTime;
 } Brick;
 
 // Créer une brick avec les paramètres par défaut à la position indiquée et de taille indiquée.
-// Brick createBrick(Vector2 topLeft, Vector2 size); // A DECOMMENTER
 
 // ----------------
 
