@@ -1,5 +1,7 @@
 #include "BrickbreakerData.h"
 #include "DrawingFunctions.h"
+#include <time.h>
+#include <stdlib.h>
 // ----------------
 
 Ball createBall(Vector2 startPos)
@@ -39,11 +41,15 @@ Paddle createPaddle()
 // ----------------
 
 
-Brick createBrick(Vector2 topLeft, Vector2 size)
+Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits)
 {
 	Brick brick = {
 	.rect = (RectangleV) { topLeft,size },
-	.color = WHITE };
+	.color = targetBrickColor(&brick),
+	.remainingHits = remainingHits,
+	.spawnTime = clock(),
+	.spawnSalt = (clock() + rand()) % 100,
+	};
 	return brick;
 }
 
@@ -76,11 +82,11 @@ void removeBrick(BrickContainer* bc, int index)
 }
 
 
-void removeFadedBricks(BrickContainer* brickContainer)
+void removeDestroyedBricks(BrickContainer* brickContainer)
 {
 	int i = 0;
 	while (i < brickContainer->size) {
-		if (brickContainer->bricks[i].color.a == 0) {
+		if (brickContainer->bricks[i].remainingHits == 0 && clock() - brickContainer->bricks[i].lastHit > 2000) {
 			removeBrick(brickContainer, i);
 		}
 		else {
@@ -150,7 +156,7 @@ BrickContainer createLevel1()
 		for (int j = 0; j < NUMBER_OF_LINE; j++){
 			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
 
-			addBrick(&bc, createBrick(pos,size));
+			addBrick(&bc, createBrick(pos,size, BLUE, 4));
 		}
 	}
 	return bc;

@@ -6,7 +6,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#include "EasingFunctions.h"
 #include "GeometryPrimitive.h"
+
+// ----------------
+// Effects inspirations from `Juice it or lose it` --> https://www.youtube.com/watch?v=Fy0aCDmgnxg
+//
+// ----------------
 
 void drawBall(Ball* b, Vector2 screenShake,int rotation)
 {
@@ -35,21 +41,43 @@ void drawPaddle(Paddle* paddle,Vector2 screenShake)
 
 void drawBrick(Brick* b,Vector2 screenShake)
 {
-	DrawRectangle(b->rect.topLeft.x + screenShake.x, b->rect.topLeft.y + screenShake.y, b->rect.dimension.x, b->rect.dimension.y, BLUE);
-	DrawRectangleLinesEx((Rectangle) { 
-		b->rect.topLeft.x + screenShake.x, 
-		b->rect.topLeft.y + screenShake.y, 
+	int x = b->rect.topLeft.x + screenShake.x;
+	int y = b->rect.topLeft.y + screenShake.y;
+	if (clock() - b->spawnTime < 3000)
+	{
+		y += 500.0 * easeOutElastic(
+			((float)(clock() - b->spawnTime)) / (1000.0 * (b->spawnSalt / 60.0))
+		) - 500.0;
+		//y += 100.0 * easeInCubic(0.5) - 100.0;
+	}
+	DrawRectangle(
+		x, 
+		y, 
 		b->rect.dimension.x, 
-		b->rect.dimension.y }, 1, BLACK);
+		b->rect.dimension.y, 
+		b->color);
+
+
+	long timeSinceLastHit = clock() - b->lastHit;
+	bool shouldBlink = timeSinceLastHit < 600 && timeSinceLastHit % 200 < 100;
+	DrawRectangleLinesEx((Rectangle) { 
+		x, 
+		y, 
+		b->rect.dimension.x, 
+		b->rect.dimension.y }, 
+		shouldBlink ? 4 : 2, 
+		shouldBlink ? WHITE : BLACK
+		);
 }
 
 // ----------------
 
 void drawBricks(BrickContainer* bc, Vector2 screenShake)
 {
+	fadeBricks(bc, 0.1);
 	for (int i = 0; i< bc->size; i++)
 	{
-		drawBrick(&bc->bricks[i], screenShake); // :3
+		drawBrick(&bc->bricks[i], screenShake);
 	}
 
 }
@@ -61,9 +89,22 @@ void drawBalls(BallContainer* bc)
 
 // ----------------
 
-Color targetBrickColor(int hitLeft)
+Color targetBrickColor(Brick* brick)
 {
-	return BLANK; // TODO
+	switch (brick->remainingHits) {
+	case 0:
+		return BLANK;
+	case 1:
+		return RED;
+	case 2:
+		return ORANGE;
+	case 3:
+		return YELLOW;
+	case 4:
+		return GREEN;
+	default:
+		return BLUE;
+	}
 }
 
 Color fadeToward(Color current, Color target, float fadeValue) {
@@ -77,7 +118,10 @@ Color fadeToward(Color current, Color target, float fadeValue) {
 
 void fadeBricks(BrickContainer* bc, float fadeValue)
 {
-	// TODO
+	for (size_t i = 0; i < bc->size; i++)
+	{
+		bc->bricks[i].color = fadeToward(bc->bricks[i].color, targetBrickColor(&bc->bricks[i]), fadeValue);
+	}
 }
 
 // ----------------
@@ -98,7 +142,7 @@ void drawGame(GameData* game,int rotation)
 	game->screenShake.x = max((rand() / (double)0x7fff) * ((game-> ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 	game->screenShake.y = max((rand() / (double)0x7fff) * ((game->	ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 
-	drawBall(&game->ball, game->screenShake, rotation);
-	drawPaddle(&game->paddle, game->screenShake);
 	drawBricks(&game->brickContainer, game->screenShake);
+	drawBall(&game->ball, game->screenShake, 0,rotation);
+	drawPaddle(&game->paddle, game->screenShake);
 }

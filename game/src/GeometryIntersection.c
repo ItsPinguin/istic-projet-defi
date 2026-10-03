@@ -6,6 +6,7 @@
 IntersectionData createIntersectionData() {
 	IntersectionData interData = (IntersectionData){
 		.hasIntersection = false,
+		.hittenBrickOrNULL = NULL
 	};
 	return interData;
 }

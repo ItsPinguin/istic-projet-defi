@@ -19,13 +19,13 @@ void drawBricks(BrickContainer* bc, Vector2 screenShake);//, int rotation);
 
 // ----------------
 
-// void drawBricks(BrickContainer* bc); // A DECOMMENTER
+void drawBricks(BrickContainer* bc);
 // void drawBalls(BallContainer * bc); // A DECOMMENTER
 
 // ----------------
 
 // Calcule la couleur associé au nombre de coup restant pour détruire la brique
-// Color targetBrickColor(int hitLeft); // A DECOMMENTER
+Color targetBrickColor(Brick* brick);
 
 // Rapproche une couleur d'une autre. 
 // La couleur renvoyée correspond à un entre-deux entre current et target. 
@@ -33,7 +33,7 @@ void drawBricks(BrickContainer* bc, Vector2 screenShake);//, int rotation);
 Color fadeToward(Color current, Color target, float fadeValue);
 
 // Rapproche la couleur de chaque brique de la couleur correspondant à leur hitLeft
-// void fadeBricks(BrickContainer* bc, float fadeValue); // A DECOMMENTER
+void fadeBricks(BrickContainer* bc, float fadeValue); 
 
 // ----------------
 

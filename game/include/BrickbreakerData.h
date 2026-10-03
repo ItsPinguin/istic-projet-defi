@@ -49,10 +49,13 @@ Paddle createPaddle(); // A DECOMMENTER
 typedef struct {
 	RectangleV rect;
 	Color color;
+	int remainingHits;
+	long lastHit;
+	long spawnTime;
+	long spawnSalt;
 } Brick;
 
 // Créer une brick avec les paramètres par défaut à la position indiquée et de taille indiquée.
-// Brick createBrick(Vector2 topLeft, Vector2 size); // A DECOMMENTER
 
 // ----------------
 
@@ -79,7 +82,7 @@ void addBrick(BrickContainer* brickContainer, Brick b);
 void removeBrick(BrickContainer* brickContainer, int index);
 
 // Supprime toutes les briques transparentes
-void removeFadedBricks(BrickContainer* brickContainer);
+void removeDestroyedBricks(BrickContainer* brickContainer);
 
 // ----------------
 

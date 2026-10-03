@@ -214,9 +214,7 @@ int main(void)
 				padInputMovement = 0;
 				drift = 1;
 			}
-			movePaddle(&game.paddle, padInputMovement);
-			//COLLISION CHECK FOR PAD
-			if ((drift == 1) && game.paddle.velocity > 0.2 && clock() - game.ball.lastDrift > 350) 
+			if ((drift == 1) && game.paddle.velocity > 0.2 && clock() - game.ball.lastDrift > 350)
 			{
 				if (IsSoundPlaying(drift_mp3))
 				{
@@ -229,7 +227,8 @@ int main(void)
 			{
 				SetSoundVolume(drift_mp3, fabs(padInputMovement));
 			}
-			moveBall(&game, inputVelocity);
+
+			updateGame(&game, padInputMovement);
 			
 				
 
@@ -255,7 +254,7 @@ int main(void)
 			drawGame(&game,rotation);
 
 			DrawFPS(10, 10);
-			DrawText(TextFormat("ball.pos.y: %f", game.ball.pos.y), 10, 30, 10, BLACK);
+			DrawText(TextFormat("Brick count: %lu", game.brickContainer.size), 10, 30, 10, WHITE);
 
 			DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
 			DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);
