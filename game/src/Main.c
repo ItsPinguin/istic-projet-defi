@@ -252,7 +252,7 @@ int main(void)
 			// drawPaddle(&game.paddle, screenShake);
 			//Bricks
 			// drawBricks(&game.brickContainer, screenShake);
-			drawGame(&game);
+			drawGame(&game,rotation);
 
 			DrawFPS(10, 10);
 			DrawText(TextFormat("ball.pos.y: %f", game.ball.pos.y), 10, 30, 10, BLACK);

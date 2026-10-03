@@ -92,13 +92,13 @@ void drawRectangleWithText(const char* text, RectangleV rect, Color background) 
 // ----------------
 
 
-void drawGame(GameData* game)
+void drawGame(GameData* game,int rotation)
 {
 	int screenShakeDuration = 150;
 	game->screenShake.x = max((rand() / (double)0x7fff) * ((game-> ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 	game->screenShake.y = max((rand() / (double)0x7fff) * ((game->	ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 
-	drawBall(&game->ball, game->screenShake, 0);
+	drawBall(&game->ball, game->screenShake, rotation);
 	drawPaddle(&game->paddle, game->screenShake);
 	drawBricks(&game->brickContainer, game->screenShake);
 }
