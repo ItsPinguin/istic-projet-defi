@@ -1,12 +1,16 @@
 #include "AssetsManager.h"
 #include <stdio.h>
 
+
+
 const char* imageFilename[] = {
     
     "LACOURSE2",
     "kebab",
     "inventory",
-    "saucisson"
+    "saucisson",
+    "volant",
+    "poule2"
 };
 
 const char* soundFilename[] = {
@@ -62,8 +66,9 @@ void UnloadSounds(Sound* soundArray) {
         UnloadSound(soundArray[i]);
     }
 }
-
-
+void ResizeForBall(Image* imagePtr,float ballRadius) {
+    ImageResize(imagePtr, imagePtr->width * ballRadius * 0.004, imagePtr->height * ballRadius * 0.004);
+}
 
 
 

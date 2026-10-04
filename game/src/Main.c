@@ -68,23 +68,26 @@ int main(void)
 	Color padCircleColor = RED;
 
 	// SFX
+
 	Sound soundArray[NUMBER_OF_SOUNDS];
 	LoadSounds(soundArray, soundFilename);
 	Image imageArray[NUMBER_OF_IMAGES];
 	LoadImages(imageArray, imageFilename);
 
 	//Modifying Image (to change)
-	Image* kebabImagePtr = &imageArray[1];
-	ImageResize(kebabImagePtr, game.paddle.box.dimension.x, game.paddle.box.dimension.y);
-	Image* inventoryImagePtr = &imageArray[2];
-	ImageRotate(inventoryImagePtr, 90);
-	ImageResize(inventoryImagePtr, screen.width * 0.6, screen.height * 0.6);
-	Image* saucissonImagePtr = &imageArray[3];
-	ImageResize(saucissonImagePtr, imageArray[3].width* game.ball.radius * 0.004, imageArray[3].height* game.ball.radius * 0.004);
+	ImageResize(&imageArray[1], game.paddle.box.dimension.x, game.paddle.box.dimension.y);
+	ImageResize(&imageArray[5], game.paddle.box.dimension.x, game.paddle.box.dimension.y);
+	ImageRotate(&imageArray[2], 90);
+	ImageResize(&imageArray[2], screen.width * 0.6, screen.height * 0.6);
+	ResizeForBall(&imageArray[3], game.ball.radius);
+	ResizeForBall(&imageArray[4], game.ball.radius);
+	
 
 	Texture2D textureArray[NUMBER_OF_IMAGES];
 	LoadTextures(textureArray, imageArray);
-	game.ball.texture = textureArray[3];
+	UnloadImages(imageArray);
+
+	game.ball.texture = textureArray[4];
 	int rotation = 0;
 	int curseur[2] = { 0,0 };
 
@@ -102,9 +105,14 @@ int main(void)
 	//Paddle
 	game.paddle.circleRadius = game.paddle.box.dimension.y;
 	float padInputMovement = 0;
-	game.paddle.texture = textureArray[1];
+	game.paddle.texture = textureArray[5];
 	bool isScreenFading = false;
 	float screenFadingIncrement = 255;
+	AssetsPack voiturePack = {
+		.padTexture = textureArray[2],
+		.ballTexture = textureArray[4],
+		.reboundSound = soundArray[0]
+	};
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
 	//--------------------------------------------------------------------------------------
@@ -244,7 +252,6 @@ int main(void)
 				DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);
 
 				DrawTextureEx(textureArray[3], Vector2Rotate(screenDim, 0.2), 0, 0.6, WHITE);
-
 				if (strcmp(menu, "P") == 0){
 					DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
 					DrawTextureEx(textureArray[2], Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
@@ -274,15 +281,13 @@ int main(void)
 					}
 					DrawText("Start", buttonStartRect.x + WIDTH / 10.5, buttonStartRect.y + HEIGHT / 32, 30, WHITE);
 			}
-			if (isScreenFading && screenFadingIncrement > 0)
-			{
+			if (isScreenFading && screenFadingIncrement > 0){
 				screenFadingIncrement -= 3;
 				DrawRectangleRec(screen, (Color) { 255, 255, 255, screenFadingIncrement });
 				if (screenFadingIncrement < 3) {
 					isScreenFading = false;
 				}if (screenFadingIncrement < 200) {
-					for (int i = 0; i < game.brickContainer.size; i++)
-					{
+					for (int i = 0; i < game.brickContainer.size; i++){
 						game.brickContainer.bricks[i].spawnTime = clock();
 						game.brickContainer.bricks[i].spawnSalt = (clock() + rand()) % 100;
 					}
