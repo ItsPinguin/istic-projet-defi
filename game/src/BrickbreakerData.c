@@ -47,8 +47,8 @@ Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits)
 	.rect = (RectangleV) { topLeft,size },
 	.color = targetBrickColor(&brick),
 	.remainingHits = remainingHits,
-	.spawnTime = clock(),
-	.spawnSalt = (clock() + rand()) % 100,
+	//.spawnTime = clock(),
+	//.spawnSalt = (clock() + rand()) % 100,
 	};
 	return brick;
 }

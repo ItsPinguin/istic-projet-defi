@@ -118,7 +118,7 @@ Color fadeToward(Color current, Color target, float fadeValue) {
 
 void fadeBricks(BrickContainer* bc, float fadeValue)
 {
-	for (size_t i = 0; i < bc->size; i++)
+	for (int i = 0; i < bc->size; i++)
 	{
 		bc->bricks[i].color = fadeToward(bc->bricks[i].color, targetBrickColor(&bc->bricks[i]), fadeValue);
 	}
@@ -143,6 +143,6 @@ void drawGame(GameData* game,int rotation)
 	game->screenShake.y = max((rand() / (double)0x7fff) * ((game->	ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 
 	drawBricks(&game->brickContainer, game->screenShake);
-	drawBall(&game->ball, game->screenShake, 0,rotation);
+	drawBall(&game->ball, game->screenShake, rotation);
 	drawPaddle(&game->paddle, game->screenShake);
 }

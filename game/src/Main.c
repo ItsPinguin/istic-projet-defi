@@ -48,8 +48,11 @@ int main(void)
 	SetWindowIcon(LoadImage("assets/images/title.png"));
 	Vector2 screenShake = (Vector2){ 0., 0. };
 	long screenShakeDuration = 300;
-	// Menu possible : J-> Jeu, P-> Pause, T-> Texture Switcher
-	char menu[] = "J"; 
+
+
+
+	// Menu possible : J-> Jeu, P-> Pause, T-> Texture Switcher, S-> Start
+	char menu[] = "S"; 
 	//Pack de texture possible : N-> Nourriture, V-> Voiture
 
 	GameData game = createGame();
@@ -96,7 +99,8 @@ int main(void)
 	int curseur[2] = { 0,0 };
 
 	butt allButton[3][9];
-
+	Rectangle buttonStartRect = { WIDTH / 3, HEIGHT / 1.3, WIDTH / 3, HEIGHT / 10 };
+	//butt buttonStart = {}
 
 	for (int i = 0; i < 3; i++)
 	{
@@ -110,13 +114,13 @@ int main(void)
 	game.paddle.circleRadius = game.paddle.box.dimension.y;
 	float padInputMovement = 0;
 	game.paddle.texture = kebab;
-	
+	bool isScreenFading = false;
+	float screenFadingIncrement = 255;
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
 	//--------------------------------------------------------------------------------------
 	while (!WindowShouldClose())    // Detect window close button or ESC key
 	{
-		rotation++;
 		if (IsKeyPressed('P')) {
 			if (strcmp(menu, "J") == 0) {
 				menu[0] = 'P';
@@ -126,6 +130,11 @@ int main(void)
 				menu[0] = 'J';
 				PlaySound(closing);
 			}
+		}
+		if (strcmp(menu, "S") == 0) {
+			
+
+
 		}
 		if (strcmp(menu, "P") == 0)
 		{
@@ -229,57 +238,80 @@ int main(void)
 			}
 
 			updateGame(&game, padInputMovement);
-			
-				
+
 
 		}
 		BeginDrawing();
 		{
-
-			screenShake.x = max((rand() / (double) 0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
-			screenShake.y = max((rand() / (double) 0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double) screenShakeDuration), 0) * 20;
 			ClearBackground(BLACK);
-			
-			//Ball
-			float timeSinceLastBounce = clock() - game.ball.lastBounce + 1;
-			
-			// drawBall(&game.ball, screenShake,rotation);
-			
-			DrawLineV(game.ball.pos, Vector2Add(game.ball.pos, Vector2Scale(game.ball.velocity, game.ball.speed)), GREEN);
-			DrawCircleLinesV(game.ball.pos, game.ball.radius, GREEN);
-			//Paddle
-			// drawPaddle(&game.paddle, screenShake);
-			//Bricks
-			// drawBricks(&game.brickContainer, screenShake);
-			drawGame(&game,rotation);
 
-			DrawFPS(10, 10);
-			DrawText(TextFormat("Brick count: %lu", game.brickContainer.size), 10, 30, 10, WHITE);
+			if (strcmp(menu, "J") == 0 || strcmp(menu, "P") == 0) {
+				screenShake.x = max((rand() / (double)0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+				screenShake.y = max((rand() / (double)0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+				float timeSinceLastBounce = clock() - game.ball.lastBounce + 1;
 
-			DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
-			DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);
+				// drawBall(&game.ball, screenShake,rotation);
 
-			DrawTextureEx(inventory, Vector2Rotate(screenDim, 0.2), 0, 0.6, WHITE);
+				DrawLineV(game.ball.pos, Vector2Add(game.ball.pos, Vector2Scale(game.ball.velocity, game.ball.speed)), GREEN);
+				DrawCircleLinesV(game.ball.pos, game.ball.radius, GREEN);
+				//Paddle
+				// drawPaddle(&game.paddle, screenShake);
+				//Bricks
+				// drawBricks(&game.brickContainer, screenShake);
 
-			if (strcmp(menu, "P") == 0)
-			{
-				DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
-				DrawTextureEx(inventory, Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
-				DrawTextureEx(ami, (Vector2) { allButton[0][1].x, allButton[0][1].y }, 0, 1, WHITE);
-				DrawTextureEx(kebab, (Vector2) { allButton[1][1].x, allButton[1][1].y }, 0, 1, WHITE);
-				for (int i = 0; i < 3; i++)
+				drawGame(&game, rotation);
+				DrawFPS(10, 10);
+				DrawText(TextFormat("Brick count: %lu", game.brickContainer.size), 10, 30, 10, WHITE);
+				DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
+				DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);
+
+				DrawTextureEx(inventory, Vector2Rotate(screenDim, 0.2), 0, 0.6, WHITE);
+				if (strcmp(menu, "P") == 0)
 				{
-					for (int j = 0; j < 9; j++)
-						
-						if (allButton[i][j].isSelected){			//(CheckCollisionPointRec(GetMousePosition(), (Rectangle) { allButton[i][j].x, allButton[i][j].y, allButton[i][j].width, allButton[i][j].height })) {
-							DrawRectangleRec((Rectangle) { allButton[i][j].x, allButton[i][j].y, allButton[i][j].width, allButton[i][j].height }, (Color) {255,255,255,125});
-						}
+					DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
+					DrawTextureEx(inventory, Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
+					DrawTextureEx(ami, (Vector2) { allButton[0][1].x, allButton[0][1].y }, 0, 1, WHITE);
+					DrawTextureEx(kebab, (Vector2) { allButton[1][1].x, allButton[1][1].y }, 0, 1, WHITE);
+					for (int i = 0; i < 3; i++)
+					{
+						for (int j = 0; j < 9; j++)
+
+							if (allButton[i][j].isSelected) {			//(CheckCollisionPointRec(GetMousePosition(), (Rectangle) { allButton[i][j].x, allButton[i][j].y, allButton[i][j].width, allButton[i][j].height })) {
+								DrawRectangleRec((Rectangle) { allButton[i][j].x, allButton[i][j].y, allButton[i][j].width, allButton[i][j].height }, (Color) { 255, 255, 255, 125 });
+							}
+
+					}
 				}
-
-
-				//DrawRectangleRec((Rectangle) { allButton[curseur[0]][curseur[1]].x, allButton[curseur[0]][curseur[1]].y, allButton[curseur[0]][curseur[1]].width, allButton[curseur[0]][curseur[1]].height }, (Color) { 255, 255, 255, 125 });
 			}
-
+			else if (strcmp(menu, "S") == 0) {
+					ClearBackground(WHITE);
+					if (CheckCollisionPointRec(GetMousePosition(), buttonStartRect)){
+						DrawRectangleRec(buttonStartRect, LIME);
+						if (IsMouseButtonDown(0))
+						{
+							isScreenFading = true;
+							menu[0] = 'J';
+						}
+					}
+					else {
+						DrawRectangleRec(buttonStartRect, GREEN);
+					}
+					DrawText("Start", buttonStartRect.x + WIDTH / 10.5, buttonStartRect.y + HEIGHT / 32, 30, WHITE);
+			}
+			if (isScreenFading && screenFadingIncrement > 0)
+			{
+				screenFadingIncrement -= 3;
+				DrawRectangleRec(screen, (Color) { 255, 255, 255, screenFadingIncrement });
+				if (screenFadingIncrement < 3) {
+					isScreenFading = false;
+				}if (screenFadingIncrement < 200) {
+					for (int i = 0; i < game.brickContainer.size; i++)
+					{
+						game.brickContainer.bricks[i].spawnTime = clock();
+						game.brickContainer.bricks[i].spawnSalt = (clock() + rand()) % 100;
+					}
+				}
+			}
 		}
 		EndDrawing();
 	}
