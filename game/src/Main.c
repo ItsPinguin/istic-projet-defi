@@ -20,12 +20,12 @@
 #include <stdlib.h>
 #include <time.h>
 #include "ArduinoComP1DEFI.h"
-
 #include "BrickbreakerData.h"
 #include "DrawingFunctions.h"
 #include "GeometryIntersection.h"
 #include "GameLogic.h"
 #include "Button.h"
+#include "AssetsManager.h"
 
 //----------------------------------------------------------------------------------
 // Fonction main
@@ -46,7 +46,7 @@ int main(void)
 	InitAudioDevice();      // Initialize audio device
 	SetTargetFPS(60);       // Set our game to run at 60 frames-per-second
 	SetWindowIcon(LoadImage("assets/images/title.png"));
-	Vector2 screenShake = (Vector2){ 0., 0. };
+	Vector2 screenShake = (Vector2){ 0.f, 0.f };
 	long screenShakeDuration = 300;
 
 
@@ -60,48 +60,37 @@ int main(void)
 
 	//Ball
 	Vector2 startPos = { 300, 650 };
-	game.ball.velocity = Vector2Normalize((Vector2) { -0.8, -0.2 });
+	game.ball.velocity = Vector2Normalize((Vector2) { -0.8f, -0.2f });
 
-	Vector2 inputVelocity = (Vector2){ 1., 1. };
+	Vector2 inputVelocity = (Vector2){ 1.f, 1.f };
 	
 	Color padColor = BLACK;
 	Color padCircleColor = RED;
 
 	// SFX
-	Sound rebound_mp3 = LoadSound("assets/sounds/boom.mp3");
-	Sound drift_mp3 = LoadSound("assets/sounds/drift.mp3");
-	Sound closing = LoadSound("assets/sounds/closing.mp3");
-	Sound opening = LoadSound("assets/sounds/opening.mp3");
-	Image amiImage = LoadImage("assets/images/LACOURSE2.png");
-	Image kebabImage = LoadImage("assets/images/kebab.png");
-	Image* kebabImagePtr = &kebabImage;
+	Sound soundArray[NUMBER_OF_SOUNDS];
+	LoadSounds(soundArray, soundFilename);
+	Image imageArray[NUMBER_OF_IMAGES];
+	LoadImages(imageArray, imageFilename);
+
+	//Modifying Image (to change)
+	Image* kebabImagePtr = &imageArray[1];
 	ImageResize(kebabImagePtr, game.paddle.box.dimension.x, game.paddle.box.dimension.y);
-
-	Image inventoryImage = LoadImage("assets/images/inventory.png");
-	Image *inventoryImagePtr = &inventoryImage;
+	Image* inventoryImagePtr = &imageArray[2];
 	ImageRotate(inventoryImagePtr, 90);
-	ImageResize(inventoryImagePtr, screen.width*0.6, screen.height * 0.6);
+	ImageResize(inventoryImagePtr, screen.width * 0.6, screen.height * 0.6);
+	Image* saucissonImagePtr = &imageArray[3];
+	ImageResize(saucissonImagePtr, imageArray[3].width* game.ball.radius * 0.004, imageArray[3].height* game.ball.radius * 0.004);
 
-	Texture2D kebab = LoadTextureFromImage(kebabImage);
-	Texture2D ami = LoadTextureFromImage(amiImage);
-	Texture2D inventory = LoadTextureFromImage(inventoryImage);
-	Image saucissonImage = LoadImage("assets/images/saucisson.png");
-	Image* saucissonImagePtr = &saucissonImage;
-	ImageResize(saucissonImagePtr, saucissonImage.width * game.ball.radius * 0.004, saucissonImage.height * game.ball.radius * 0.004);
-	Texture2D saucisson = LoadTextureFromImage(saucissonImage);
-	UnloadImage(kebabImage);
-	UnloadImage(amiImage);
-
-	game.ball.texture = saucisson;
-	UnloadImage(saucissonImage);
-	UnloadImage(inventoryImage);
+	Texture2D textureArray[NUMBER_OF_IMAGES];
+	LoadTextures(textureArray, imageArray);
+	game.ball.texture = textureArray[3];
 	int rotation = 0;
 	int curseur[2] = { 0,0 };
 
 	butt allButton[3][9];
-	Rectangle buttonStartRect = { WIDTH / 3, HEIGHT / 1.3, WIDTH / 3, HEIGHT / 10 };
-	//butt buttonStart = {}
-
+	Rectangle buttonStartRect = { WIDTH / 3.f, HEIGHT / 1.3f, WIDTH / 3.f, HEIGHT / 10.f };
+	
 	for (int i = 0; i < 3; i++)
 	{
 		for (int j = 0; j < 9; j++)
@@ -113,7 +102,7 @@ int main(void)
 	//Paddle
 	game.paddle.circleRadius = game.paddle.box.dimension.y;
 	float padInputMovement = 0;
-	game.paddle.texture = kebab;
+	game.paddle.texture = textureArray[1];
 	bool isScreenFading = false;
 	float screenFadingIncrement = 255;
 	//--------------------------------------------------------------------------------------
@@ -124,11 +113,11 @@ int main(void)
 		if (IsKeyPressed('P')) {
 			if (strcmp(menu, "J") == 0) {
 				menu[0] = 'P';
-				PlaySound(opening);
+				PlaySound(soundArray[3]);
 			}
 			else {
 				menu[0] = 'J';
-				PlaySound(closing);
+				PlaySound(soundArray[2]);
 			}
 		}
 		if (strcmp(menu, "S") == 0) {
@@ -153,7 +142,6 @@ int main(void)
 						curseur[0] = 0;
 						curseur[1]++;
 						allButton[curseur[0]][curseur[1]].isSelected = true;
-
 					}
 				}
 				else {
@@ -161,14 +149,12 @@ int main(void)
 
 					curseur[0]++;
 					allButton[curseur[0]][curseur[1]].isSelected = true;
-
 				}
 			}
 			if (IsKeyPressed('C')) {
 				if (curseur[0] <= 0) {
 					if (curseur[1] <= 0)
 					{
-
 						allButton[curseur[0]][curseur[1]].isSelected = false;
 						curseur[0] = 2;
 						curseur[1] = 8;
@@ -176,7 +162,6 @@ int main(void)
 					}
 					else {
 						allButton[curseur[0]][curseur[1]].isSelected = false;
-
 						curseur[0] = 2;
 						curseur[1]--;
 						allButton[curseur[0]][curseur[1]].isSelected = true;
@@ -184,19 +169,15 @@ int main(void)
 				}
 				else {
 					allButton[curseur[0]][curseur[1]].isSelected = false;
-
 					curseur[0]--;
 					allButton[curseur[0]][curseur[1]].isSelected = true;
 				}
 			}
-			
-
-
 			if (curseur[0] == 0 && curseur[1] == 1 && IsKeyPressed('F')) {
-				game.paddle.texture = ami;
+				game.paddle.texture = textureArray[0];
 			}
 			if (curseur[0] == 1 && curseur[1] == 1 && IsKeyPressed('F')) {
-				game.paddle.texture = kebab;
+				game.paddle.texture = textureArray[1];
 			}
 		}
 		if (strcmp(menu,"J")==0)
@@ -225,21 +206,18 @@ int main(void)
 			}
 			if ((drift == 1) && game.paddle.velocity > 0.2 && clock() - game.ball.lastDrift > 350)
 			{
-				if (IsSoundPlaying(drift_mp3))
+				if (IsSoundPlaying(soundArray[1]))
 				{
-					PauseSound(drift_mp3);
+					PauseSound(soundArray[1]);
 				}
-				PlaySound(drift_mp3);
+				PlaySound(soundArray[1]);
 				game.ball.lastDrift = clock();
 			}
-			if (IsSoundPlaying(drift_mp3) && fabs(padInputMovement) != 1.0)
+			if (IsSoundPlaying(soundArray[1]) && fabs(padInputMovement) != 1.0)
 			{
-				SetSoundVolume(drift_mp3, fabs(padInputMovement));
+				SetSoundVolume(soundArray[1], fabs(padInputMovement));
 			}
-
 			updateGame(&game, padInputMovement);
-
-
 		}
 		BeginDrawing();
 		{
@@ -265,21 +243,19 @@ int main(void)
 				DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
 				DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);
 
-				DrawTextureEx(inventory, Vector2Rotate(screenDim, 0.2), 0, 0.6, WHITE);
-				if (strcmp(menu, "P") == 0)
-				{
-					DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
-					DrawTextureEx(inventory, Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
-					DrawTextureEx(ami, (Vector2) { allButton[0][1].x, allButton[0][1].y }, 0, 1, WHITE);
-					DrawTextureEx(kebab, (Vector2) { allButton[1][1].x, allButton[1][1].y }, 0, 1, WHITE);
-					for (int i = 0; i < 3; i++)
-					{
-						for (int j = 0; j < 9; j++)
+				DrawTextureEx(textureArray[3], Vector2Rotate(screenDim, 0.2), 0, 0.6, WHITE);
 
-							if (allButton[i][j].isSelected) {			//(CheckCollisionPointRec(GetMousePosition(), (Rectangle) { allButton[i][j].x, allButton[i][j].y, allButton[i][j].width, allButton[i][j].height })) {
+				if (strcmp(menu, "P") == 0){
+					DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
+					DrawTextureEx(textureArray[2], Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
+					DrawTextureEx(textureArray[0], (Vector2) { allButton[0][1].x, allButton[0][1].y }, 0, 1, WHITE);
+					DrawTextureEx(textureArray[1], (Vector2) { allButton[1][1].x, allButton[1][1].y }, 0, 1, WHITE);
+					for (int i = 0; i < 3; i++){
+						for (int j = 0; j < 9; j++) {
+							if (allButton[i][j].isSelected){
 								DrawRectangleRec((Rectangle) { allButton[i][j].x, allButton[i][j].y, allButton[i][j].width, allButton[i][j].height }, (Color) { 255, 255, 255, 125 });
 							}
-
+						}
 					}
 				}
 			}
@@ -315,12 +291,9 @@ int main(void)
 		}
 		EndDrawing();
 	}
-
+	UnloadTextures(textureArray);
+	UnloadSounds(soundArray);
 	CloseAudioDevice();
 	CloseWindow();
-	UnloadTexture(kebab);
-	UnloadTexture(ami);
-	UnloadTexture(inventory);
-	UnloadTexture(saucisson);
 	return 0;
 }
