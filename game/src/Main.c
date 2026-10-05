@@ -286,11 +286,6 @@ int main(void)
 				DrawRectangleRec(screen, (Color) { 255, 255, 255, screenFadingIncrement });
 				if (screenFadingIncrement < 3) {
 					isScreenFading = false;
-				}if (screenFadingIncrement < 200) {
-					for (int i = 0; i < game.brickContainer.size; i++){
-						game.brickContainer.bricks[i].spawnTime = clock();
-						game.brickContainer.bricks[i].spawnSalt = (clock() + rand()) % 100;
-					}
 				}
 			}
 		}
