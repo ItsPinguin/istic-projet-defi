@@ -36,7 +36,7 @@ void drawPaddle(Paddle* paddle,Vector2 screenShake)
 	DrawCircleSector((Vector2) { paddle->arc.center.x + screenShake.x, paddle->arc.center.y + screenShake.y }, paddle->arc.radius, paddle->arc.startAngleDegree, paddle->arc.endAngleDegree, 100, paddle->color);
 	//DrawTextureEx((Vector2) { paddle->arc.center.x + screenShake.x, paddle->arc.center.y + screenShake.y }, paddle->arc.radius, paddle->arc.startAngleDegree, paddle->arc.endAngleDegree, 100, paddle->color);
 
-	DrawTextureEx(paddle->texture, (Vector2) { paddle->arc.center.x+ paddle->arc.radius + screenShake.x, paddle->arc.center.y + screenShake.y }, 180, 2, WHITE);
+	//DrawTextureEx(paddle->texture, (Vector2) { paddle->arc.center.x+ paddle->arc.radius + screenShake.x, paddle->arc.center.y + screenShake.y }, 180, 2, WHITE);
 
 }
 

@@ -9,13 +9,13 @@ Ball createBall(Vector2 startPos)
 	Ball ball = {
 	.pos = {startPos.x,startPos.y},
 	.velocity = (Vector2){ 1., 1. },
-	.radius = 25.0,
+	.radius = 20.0,
 	.color = ORANGE,
 	.speed = 100,
 	.friction = 0.9,
+	.lastBounce = clock() - 1000000,
+	.lastDrift = clock() - 1000000,
 	};
-	ball.lastBounce = clock() - 1000000;
-	ball.lastDrift = clock() - 1000000;
 	return ball;
 }
 
@@ -28,7 +28,7 @@ Paddle createPaddle()
 {
 	Paddle paddle = (Paddle){
 		.box = (RectangleV) { { 150,750 }, { 100,30 }},
-		.arc = (CircularArc) { { 150,750 },100,210,330 },
+		.arc = (CircularArc) { { 150,750 },75,220,320 },
 		.friction = 0.075,
 		.velocity = 0,
 		.speed = 400,
@@ -51,6 +51,18 @@ Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits)
 	.spawnSalt = (clock() + rand()) % 100,
 	};
 	return brick;
+}
+GameData createGame()
+{
+	GameData gd = (GameData){
+		.ball = createBall((Vector2) { 150, 700 }),
+		.brickContainer = createLevel1(),
+		.paddle = createPaddle(),
+		.screenShake = (Vector2) { 0, 0 },
+		.level = 1,
+		.score = 0,
+	};
+	return gd;
 }
 
 
@@ -78,16 +90,20 @@ void removeBrick(BrickContainer* bc, int index)
 	if (0 <= index && index < bc->size) {
 		bc->bricks[index] = bc->bricks[bc->size - 1];
 		bc->size -= 1;
+
 	}
 }
 
 
-void removeDestroyedBricks(BrickContainer* brickContainer)
+void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game)
 {
 	int i = 0;
 	while (i < brickContainer->size) {
 		if (brickContainer->bricks[i].remainingHits == 0 && clock() - brickContainer->bricks[i].lastHit > 2000) {
 			removeBrick(brickContainer, i);
+			checkVictoryAndChangeLevel(game);
+;
+
 		}
 		else {
 			i++;
@@ -123,17 +139,6 @@ void removeDeadBalls(BallContainer* ballContainer)
 
 // ----------------
 
-GameData createGame()
-{
-	GameData gd = (GameData){
-		.ball = createBall((Vector2) { 150, 700 }),
-		.brickContainer = createLevel1(),
-		.paddle = createPaddle(),
-		.screenShake = (Vector2) { 0, 0 },
-		.level = 1,
-	};
-	return gd;
-}
 
 
 // ----------------
@@ -157,7 +162,7 @@ BrickContainer createLevel1()
 		for (int j = 0; j < NUMBER_OF_LINE; j++){
 			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
 
-			addBrick(&bc, createBrick(pos,size, BLUE, 4));
+			addBrick(&bc, createBrick(pos,size, BLUE, 1));
 		}
 	}
 	return bc;

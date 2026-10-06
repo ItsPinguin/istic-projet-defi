@@ -187,8 +187,6 @@ IntersectionData computeIntersectionHorizontalSegmentCircle(MovingCircle ball, H
 	);
 	return closestCollisionData(ballsInter, segmentInter);
 }
-
-// TODO WRONG INTERSECTION DISTANCE
 IntersectionData computeIntersectionRectangleCircle(MovingCircle ball, RectangleV r)
 {
 	SegmentedRectangle segments = getSegments(r);

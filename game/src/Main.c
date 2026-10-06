@@ -45,7 +45,6 @@ int main(void)
 	InitWindow(WIDTH, HEIGHT, "Projet 1 DEFI - Martine - Yann");
 	InitAudioDevice();      // Initialize audio device
 	SetTargetFPS(60);       // Set our game to run at 60 frames-per-second
-	SetWindowIcon(LoadImage("assets/images/title.png"));
 	Vector2 screenShake = (Vector2){ 0.f, 0.f };
 	long screenShakeDuration = 300;
 
@@ -85,6 +84,7 @@ int main(void)
 
 	Texture2D textureArray[NUMBER_OF_IMAGES];
 	LoadTextures(textureArray, imageArray);
+	SetWindowIcon(imageArray[6]);
 	UnloadImages(imageArray);
 
 	game.ball.texture = textureArray[4];
@@ -129,13 +129,18 @@ int main(void)
 			}
 		}
 		if (strcmp(menu, "S") == 0) {
-			
-
-
+			if (CheckCollisionPointRec(GetMousePosition(), buttonStartRect)) {
+				if (IsMouseButtonDown(0))
+				{
+					isScreenFading = true;
+					menu[0] = 'J';
+					game.brickContainer = createLevel1();
+				}
+			}
 		}
 		if (strcmp(menu, "P") == 0)
 		{
-			if (IsKeyPressed('V')) {
+			if (IsKeyPressed(KEY_SPACE)) {
 				if (curseur[0] >= 2) {
 					if (curseur[1] >= 8)
 					{
@@ -198,6 +203,7 @@ int main(void)
 			}
 			/**/
 			rotation++;
+			rotation++;
 			//PAD MOVEMENT BY PLAYER
 			bool left = IsKeyDown(KEY_LEFT);
 			bool right = IsKeyDown(KEY_RIGHT);
@@ -236,23 +242,17 @@ int main(void)
 				screenShake.y = max((rand() / (double)0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 				float timeSinceLastBounce = clock() - game.ball.lastBounce + 1;
 
-				// drawBall(&game.ball, screenShake,rotation);
-
 				DrawLineV(game.ball.pos, Vector2Add(game.ball.pos, Vector2Scale(game.ball.velocity, game.ball.speed)), GREEN);
 				DrawCircleLinesV(game.ball.pos, game.ball.radius, GREEN);
-				//Paddle
-				// drawPaddle(&game.paddle, screenShake);
-				//Bricks
-				// drawBricks(&game.brickContainer, screenShake);
 
 				drawGame(&game, rotation);
 				DrawFPS(10, 10);
 				DrawText(TextFormat("Brick count: %lu", game.brickContainer.size), 10, 30, 10, WHITE);
 				DrawText(TextFormat("Level: %lu", game.level), 10, 40, 10, WHITE);
-				DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
-				DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);
+				DrawText(TextFormat("Score: %lu", game.score), 10, 50, 10, WHITE);
+				DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, WHITE);
+				DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, WHITE);
 
-				DrawTextureEx(textureArray[3], Vector2Rotate(screenDim, 0.2), 0, 0.6, WHITE);
 				if (strcmp(menu, "P") == 0){
 					DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
 					DrawTextureEx(textureArray[2], Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
@@ -271,17 +271,11 @@ int main(void)
 					ClearBackground(WHITE);
 					if (CheckCollisionPointRec(GetMousePosition(), buttonStartRect)){
 						DrawRectangleRec(buttonStartRect, LIME);
-						if (IsMouseButtonDown(0))
-						{
-							isScreenFading = true;
-							menu[0] = 'J';
-							game.brickContainer = createLevel1();
-						}
 					}
 					else {
 						DrawRectangleRec(buttonStartRect, GREEN);
 					}
-					DrawText("Start", buttonStartRect.x + WIDTH / 10.5, buttonStartRect.y + HEIGHT / 32, 30, WHITE);
+					DrawText("Start", buttonStartRect.x + screen.width / 10.5, buttonStartRect.y + screen.height / 32, 30, WHITE);
 			}
 			if (isScreenFading && screenFadingIncrement > 0){
 				screenFadingIncrement -= 3;

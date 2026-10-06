@@ -49,6 +49,7 @@ void moveBall(GameData* game)
 			game->ball.velocity = inter.reflectedDirection;
 
 			if (inter.hittenBrickOrNULL) {
+				game->score++;
 				inter.hittenBrickOrNULL->remainingHits--;
 				inter.hittenBrickOrNULL->color = BLANK;
 				inter.hittenBrickOrNULL->lastHit = clock();
@@ -122,7 +123,10 @@ IntersectionData collideBricks(Ball b, BrickContainer* brickContainer) {
 }
 
 void checkVictoryAndChangeLevel(GameData* game) {
-	// TODO
+	if (game->brickContainer.size == 0) {
+		game->level++;
+		game->brickContainer = createLevel(game->level);
+	}
 }
 
 void moveBalls(GameData* game)
@@ -139,7 +143,9 @@ void updateGame(GameData* game, float padInputMovement)
 {
 	moveBall(game);
 	movePaddle(&game->paddle, padInputMovement);
-	removeDestroyedBricks(&game->brickContainer);
+	removeDestroyedBricks(&game->brickContainer,game);
+
+
 }
 
 

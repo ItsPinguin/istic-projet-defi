@@ -82,7 +82,6 @@ void addBrick(BrickContainer* brickContainer, Brick b);
 void removeBrick(BrickContainer* brickContainer, int index);
 
 // Supprime toutes les briques transparentes
-void removeDestroyedBricks(BrickContainer* brickContainer);
 
 // ----------------
 
@@ -119,7 +118,9 @@ typedef struct GameData {
 	Paddle paddle;
 	Vector2 screenShake;
 	int level;
+	int score;
 } GameData;
+void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game);
 
 // Créer un nouveau jeu (niveau 0 et sans briques)
 GameData createGame();

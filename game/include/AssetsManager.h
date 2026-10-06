@@ -8,7 +8,7 @@ typedef struct AssetsPack {
 	Sound reboundSound;
 }AssetsPack;
 
-#define NUMBER_OF_IMAGES 6
+#define NUMBER_OF_IMAGES 7
 #define NUMBER_OF_SOUNDS 4
 extern const char* imageFilename[];
 extern const char* soundFilename[];
