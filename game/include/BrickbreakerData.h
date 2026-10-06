@@ -118,6 +118,7 @@ typedef struct GameData {
 	BrickContainer brickContainer;
 	Paddle paddle;
 	Vector2 screenShake;
+	int level;
 } GameData;
 
 // Créer un nouveau jeu (niveau 0 et sans briques)
@@ -130,8 +131,8 @@ Vector2 getPositionInArrayArrangement(Vector2 startPos, Vector2 brickSize, int l
 
 // Creation des différents niveaux
 BrickContainer createLevel1(); // A DECOMMENTER 
-// BrickContainer createLevel2(); // A DECOMMENTER 
-// BrickContainer createLevel(int level); // A DECOMMENTER 
+BrickContainer createLevel2(); // A DECOMMENTER 
+BrickContainer createLevel(int level); // A DECOMMENTER 
 
 
 

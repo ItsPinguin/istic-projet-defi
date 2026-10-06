@@ -248,6 +248,7 @@ int main(void)
 				drawGame(&game, rotation);
 				DrawFPS(10, 10);
 				DrawText(TextFormat("Brick count: %lu", game.brickContainer.size), 10, 30, 10, WHITE);
+				DrawText(TextFormat("Level: %lu", game.level), 10, 40, 10, WHITE);
 				DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
 				DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);
 
