@@ -26,17 +26,32 @@
 #include "GameLogic.h"
 #include "Button.h"
 #include "AssetsManager.h"
+#define HEIGHT 800
+#define WIDTH 800
 
 //----------------------------------------------------------------------------------
 // Fonction main
 //----------------------------------------------------------------------------------
+Rectangle getRect(int i, int j) {
+	return (Rectangle){ 
+		WIDTH * 0.231 + i * WIDTH * 2.15 / 12 ,
+			HEIGHT * 0.223 + j * HEIGHT * 1.05 / 17,
+			WIDTH * 2 / 12,
+			HEIGHT * 1.025 / 17 };
+}
+
+Vector2 getPos(int i, int j) {
+	return (Vector2) {
+		WIDTH * 0.231 + i * WIDTH * 2.15 / 12,
+			HEIGHT * 0.223 + j * HEIGHT * 1.05 / 17
+	};
+}
+
 int main(void)
 {
 	//--------------------------------------------------------------------------------------
 	// Initialization (code exécuté une fois au début du programme)
 	//--------------------------------------------------------------------------------------
-	const int WIDTH = 600;
-	const int HEIGHT = 800;
 
 	Vector2 screenPos = { 0,0 };
 	Vector2 screenDim = { WIDTH, HEIGHT };
@@ -47,8 +62,6 @@ int main(void)
 	SetTargetFPS(60);       // Set our game to run at 60 frames-per-second
 	Vector2 screenShake = (Vector2){ 0.f, 0.f };
 	long screenShakeDuration = 300;
-
-
 
 	// Menu possible : J-> Jeu, P-> Pause, T-> Texture Switcher, S-> Start
 	char menu[] = "S"; 
@@ -91,17 +104,12 @@ int main(void)
 	int rotation = 0;
 	int curseur[2] = { 0,0 };
 
-	butt allButton[3][9];
+	int selectedSlot = 0;
+	int cursorSlot = 0;
+	long lastInputTime = clock();
 	Rectangle buttonStartRect = { WIDTH / 3.f, HEIGHT / 1.3f, WIDTH / 3.f, HEIGHT / 10.f };
-	
-	for (int i = 0; i < 3; i++)
-	{
-		for (int j = 0; j < 9; j++)
-		{
-			allButton[i][j] = (butt){screen.width * 0.231 + i * screen.width * 2.15 / 12 , screen.height * 0.223 + j * screen.height * 1.05 / 17, screen.width * 2 / 12,screen.height * 1.025 / 17,true,false};
-		}	}
 
-	allButton[curseur[0]][curseur[1]].isSelected = true;
+	selectedSlot = 0;
 	//Paddle
 	game.paddle.circleRadius = game.paddle.box.dimension.y;
 	float padInputMovement = 0;
@@ -140,58 +148,32 @@ int main(void)
 		}
 		if (strcmp(menu, "P") == 0)
 		{
-			if (IsKeyPressed(KEY_SPACE)) {
-				if (curseur[0] >= 2) {
-					if (curseur[1] >= 8)
-					{
-						allButton[curseur[0]][curseur[1]].isSelected = false;
-
-						curseur[0] = 0;
-						curseur[1] = 0;
-						allButton[curseur[0]][curseur[1]].isSelected = true;
-					}
-					else {
-						allButton[curseur[0]][curseur[1]].isSelected = false;
-						curseur[0] = 0;
-						curseur[1]++;
-						allButton[curseur[0]][curseur[1]].isSelected = true;
-					}
+			long shouldInput = clock() - lastInputTime > 150;
+			if (shouldInput) {
+				if (IsKeyDown(KEY_RIGHT) && shouldInput) {
+					cursorSlot = ++cursorSlot % (9 * 3);
+					lastInputTime = clock();
 				}
-				else {
-					allButton[curseur[0]][curseur[1]].isSelected = false;
-
-					curseur[0]++;
-					allButton[curseur[0]][curseur[1]].isSelected = true;
+				if (IsKeyDown(KEY_LEFT)) {
+					cursorSlot = (cursorSlot +26 ) % (9 * 3); //-1
+					lastInputTime = clock();
+				}
+				if (IsKeyDown(KEY_DOWN)) {
+					cursorSlot = (cursorSlot + 3) % (9 * 3);
+					lastInputTime = clock();
+				}
+				if (IsKeyDown(KEY_UP)) {
+					cursorSlot = (cursorSlot + 24) % (9 * 3); //<=> -3
+					lastInputTime = clock();
 				}
 			}
-			if (IsKeyPressed('C')) {
-				if (curseur[0] <= 0) {
-					if (curseur[1] <= 0)
-					{
-						allButton[curseur[0]][curseur[1]].isSelected = false;
-						curseur[0] = 2;
-						curseur[1] = 8;
-						allButton[curseur[0]][curseur[1]].isSelected = true;
-					}
-					else {
-						allButton[curseur[0]][curseur[1]].isSelected = false;
-						curseur[0] = 2;
-						curseur[1]--;
-						allButton[curseur[0]][curseur[1]].isSelected = true;
-					}
-				}
-				else {
-					allButton[curseur[0]][curseur[1]].isSelected = false;
-					curseur[0]--;
-					allButton[curseur[0]][curseur[1]].isSelected = true;
-				}
-			}
-			if (curseur[0] == 0 && curseur[1] == 1 && IsKeyPressed('F')) {
+			if (cursorSlot == 0 && IsKeyPressed(KEY_ENTER)) {
 				game.paddle.texture = textureArray[0];
 			}
-			if (curseur[0] == 1 && curseur[1] == 1 && IsKeyPressed('F')) {
+			if (cursorSlot == 1 && IsKeyPressed(KEY_ENTER)) {
 				game.paddle.texture = textureArray[1];
 			}
+		
 		}
 		if (strcmp(menu,"J")==0)
 		{
@@ -202,8 +184,7 @@ int main(void)
 				game.ball.speed = 100;
 			}
 			/**/
-			rotation++;
-			rotation++;
+			rotation += 2;
 			//PAD MOVEMENT BY PLAYER
 			bool left = IsKeyDown(KEY_LEFT);
 			bool right = IsKeyDown(KEY_RIGHT);
@@ -256,12 +237,12 @@ int main(void)
 				if (strcmp(menu, "P") == 0){
 					DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
 					DrawTextureEx(textureArray[2], Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
-					DrawTextureEx(textureArray[0], (Vector2) { allButton[0][1].x, allButton[0][1].y }, 0, 1, WHITE);
-					DrawTextureEx(textureArray[1], (Vector2) { allButton[1][1].x, allButton[1][1].y }, 0, 1, WHITE);
+					DrawTextureEx(textureArray[0], getPos(0, 0), 0, 1, WHITE);
+					DrawTextureEx(textureArray[1], getPos(1, 0), 0, 1, WHITE);
 					for (int i = 0; i < 3; i++){
 						for (int j = 0; j < 9; j++) {
-							if (allButton[i][j].isSelected){
-								DrawRectangleRec((Rectangle) { allButton[i][j].x, allButton[i][j].y, allButton[i][j].width, allButton[i][j].height }, (Color) { 255, 255, 255, 125 });
+							if (cursorSlot == i+ j * 3){
+								DrawRectangleRec(getRect(i, j), (Color) { 255, 255, 255, 125 });
 							}
 						}
 					}
