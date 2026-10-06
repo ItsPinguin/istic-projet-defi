@@ -39,23 +39,29 @@ MovingCircle ballAsMC(Ball b)
 void moveBall(GameData* game)
 {	
 	float distanceAParcourir = game->ball.speed * GetFrameTime();
-	IntersectionData inter = collide(game);
 
-	if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
-	{
-		game->ball.pos = inter.intersectionPoint;
-		game->ball.velocity = inter.reflectedDirection;
+	while (distanceAParcourir > 0) {
+		IntersectionData inter = collide(game);
 
-		if (inter.hittenBrickOrNULL) {
-			inter.hittenBrickOrNULL->remainingHits--;
-			inter.hittenBrickOrNULL->color = BLANK;
-			inter.hittenBrickOrNULL->lastHit = clock();
-			game->ball.lastBounce = clock();
+		if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
+		{
+			game->ball.pos = inter.intersectionPoint;
+			game->ball.velocity = inter.reflectedDirection;
+
+			if (inter.hittenBrickOrNULL) {
+				inter.hittenBrickOrNULL->remainingHits--;
+				inter.hittenBrickOrNULL->color = BLANK;
+				inter.hittenBrickOrNULL->lastHit = clock();
+				game->ball.lastBounce = clock();
+			}
+
+			distanceAParcourir -= inter.intersectionDistance;
+
 		}
-		
-	}
-	else {
-		game->ball.pos = Vector2Add(game->ball.pos, Vector2Scale(game->ball.velocity, distanceAParcourir));
+		else {
+			game->ball.pos = Vector2Add(game->ball.pos, Vector2Scale(game->ball.velocity, distanceAParcourir));
+			distanceAParcourir = 0;
+		}
 	}
 }
 
