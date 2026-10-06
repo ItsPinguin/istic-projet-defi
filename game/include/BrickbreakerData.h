@@ -130,8 +130,8 @@ Vector2 getPositionInArrayArrangement(Vector2 startPos, Vector2 brickSize, int l
 
 // Creation des différents niveaux
 BrickContainer createLevel1(); // A DECOMMENTER 
-// BrickContainer createLevel2(); // A DECOMMENTER 
-// BrickContainer createLevel(int level); // A DECOMMENTER 
+BrickContainer createLevel2(); // A DECOMMENTER 
+BrickContainer createLevel(int level); // A DECOMMENTER 
 
 
 

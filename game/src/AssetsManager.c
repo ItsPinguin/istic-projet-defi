@@ -61,7 +61,7 @@ void UnloadTextures(Texture2D* textureArray) {
     }
 }
 void UnloadSounds(Sound* soundArray) {
-    for (size_t i = 0; i < NUMBER_OF_IMAGES; i++)
+    for (size_t i = 0; i < NUMBER_OF_SOUNDS; i++)
     {
         UnloadSound(soundArray[i]);
     }

@@ -156,7 +156,7 @@ BrickContainer createLevel1()
 		for (int j = 0; j < NUMBER_OF_LINE; j++){
 			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
 
-			addBrick(&bc, createBrick(pos,size, BLUE, 4));
+			addBrick(&bc, createBrick(pos,size, BLUE, 1));
 		}
 	}
 	return bc;
@@ -165,13 +165,37 @@ BrickContainer createLevel1()
 BrickContainer createLevel2()
 {
 	BrickContainer bc = createBrickContainer();
-	// TODO
+	Vector2 startPos2 = { 100, 0 };
+	Vector2 size = { 100, 50 };
+	Vector2 pos;
+
+	for (int i = 0; i < NUMBER_OF_COLUMN; i++)
+	{
+		for (int j = 0; j < NUMBER_OF_LINE; j++) {
+			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
+
+			addBrick(&bc, createBrick(pos, size, BLUE, 2));
+		}
+	}
 	return bc;
 }
 
 BrickContainer createLevel(int level)
 {
-	return createLevel1(); // TODO
+	BrickContainer bc = createBrickContainer();
+	Vector2 startPos2 = { 100, 0 };
+	Vector2 size = { 100, 50 };
+	Vector2 pos;
+
+	for (int i = 0; i < NUMBER_OF_COLUMN; i++)
+	{
+		for (int j = 0; j < NUMBER_OF_LINE; j++) {
+			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
+
+			addBrick(&bc, createBrick(pos, size, BLUE, level));
+		}
+	}
+	return bc;
 }
 
 
