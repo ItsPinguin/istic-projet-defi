@@ -44,7 +44,7 @@ void drawBrick(Brick* b,Vector2 screenShake)
 {
 	int x = b->rect.topLeft.x + screenShake.x;
 	int y = b->rect.topLeft.y + screenShake.y;
-	long timeSinceSpawn = clock() - b->spawnTime - 2000; // - 300 to wait for fade in
+	long timeSinceSpawn = clock() - b->spawnTime - 350; // - 300 to wait for fade in
 	if (timeSinceSpawn < 3000)
 	{
 		y += 500.0 * easeOutElastic(

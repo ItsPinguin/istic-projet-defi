@@ -274,6 +274,7 @@ int main(void)
 						{
 							isScreenFading = true;
 							menu[0] = 'J';
+							game.brickContainer = createLevel1();
 						}
 					}
 					else {
