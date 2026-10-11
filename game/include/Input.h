@@ -15,14 +15,14 @@ typedef struct {
 } InputData;
 
 // Initialise les inputs
-// InputData createInputData(); // A DECOMMENTER
+InputData createInputData(); // A DECOMMENTER
 // Remet à 0 toutes les données demandant un appui constant de l'utilisateur
-// void clearInputData(InputData* previousInput); // A DECOMMENTER
+void clearInputData(InputData* previousInput); // A DECOMMENTER
 
 // Met à jours les input selon l'état du clavier et de la carte arduino
-// void updateInputData(InputData* previousInput); // A DECOMMENTER
+void updateInputData(InputData* previousInput); // A DECOMMENTER
 
 // Met à jours les input selon l'état du clavier
-// void updateInputDataWithKeyBoard(InputData* currentInput); // A DECOMMENTER
+void updateInputDataWithKeyBoard(InputData* currentInput,int drift); // A DECOMMENTER
 // Met à jours les input selon l'état de la carte arduino
 // void updateInputDataWithArduino(InputData* currentInput, SerialCom sCom); // A DECOMMENTER

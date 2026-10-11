@@ -3,12 +3,12 @@
 #include <raylib.h>
 #include <raymath.h>
 typedef struct AssetsPack {
-	Texture2D padTexture;
-	Texture2D ballTexture;
-	Sound reboundSound;
+	Texture2D* padTexture;
+	Texture2D* ballTexture;
+	Sound* reboundSound;
 }AssetsPack;
 
-#define NUMBER_OF_IMAGES 7
+#define NUMBER_OF_IMAGES 8
 #define NUMBER_OF_SOUNDS 4
 extern const char* imageFilename[];
 extern const char* soundFilename[];

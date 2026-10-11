@@ -13,7 +13,8 @@
 *     Nom prénom : de Chauvigny de Blot Yann
 *     Numéro binôme sur Moodle : 
 */
-
+#define HEIGHT 800
+#define WIDTH 600
 #include "raylib.h"
 #include "raymath.h"
 #include <stdio.h>
@@ -26,24 +27,24 @@
 #include "GameLogic.h"
 #include "Button.h"
 #include "AssetsManager.h"
-#define HEIGHT 800
-#define WIDTH 800
+#include "Input.h"
+
 
 //----------------------------------------------------------------------------------
 // Fonction main
 //----------------------------------------------------------------------------------
 Rectangle getRect(int i, int j) {
 	return (Rectangle){ 
-		WIDTH * 0.231 + i * WIDTH * 2.15 / 12 ,
-			HEIGHT * 0.223 + j * HEIGHT * 1.05 / 17,
+		WIDTH * (0.231 + i * 2.15 / 12 ) ,
+			HEIGHT * (0.223 + j * 1.05 / 17),
 			WIDTH * 2 / 12,
 			HEIGHT * 1.025 / 17 };
 }
 
 Vector2 getPos(int i, int j) {
 	return (Vector2) {
-		WIDTH * 0.231 + i * WIDTH * 2.15 / 12,
-			HEIGHT * 0.223 + j * HEIGHT * 1.05 / 17
+		WIDTH* (0.231 + i * 2.15 / 12),
+			HEIGHT* (0.223 + j * 1.05 / 17)
 	};
 }
 
@@ -71,7 +72,7 @@ int main(void)
 
 
 	//Ball
-	Vector2 startPos = { 300, 650 };
+	Vector2 startPos = { 300, 650};
 	game.ball.velocity = Vector2Normalize((Vector2) { -0.8f, -0.2f });
 
 	Vector2 inputVelocity = (Vector2){ 1.f, 1.f };
@@ -93,6 +94,7 @@ int main(void)
 	ImageResize(&imageArray[2], screen.width * 0.6, screen.height * 0.6);
 	ResizeForBall(&imageArray[3], game.ball.radius);
 	ResizeForBall(&imageArray[4], game.ball.radius);
+	ResizeForBall(&imageArray[7], game.ball.radius);
 	
 
 	Texture2D textureArray[NUMBER_OF_IMAGES];
@@ -100,7 +102,7 @@ int main(void)
 	SetWindowIcon(imageArray[6]);
 	UnloadImages(imageArray);
 
-	game.ball.texture = textureArray[4];
+	game.ball.texture = &textureArray[4];
 	int rotation = 0;
 	int curseur[2] = { 0,0 };
 
@@ -113,14 +115,20 @@ int main(void)
 	//Paddle
 	game.paddle.circleRadius = game.paddle.box.dimension.y;
 	float padInputMovement = 0;
-	game.paddle.texture = textureArray[5];
+	game.paddle.texture = &textureArray[5];
 	bool isScreenFading = false;
 	float screenFadingIncrement = 255;
 	AssetsPack voiturePack = {
-		.padTexture = textureArray[2],
-		.ballTexture = textureArray[4],
-		.reboundSound = soundArray[0]
+		.padTexture = &textureArray[2],
+		.ballTexture = &textureArray[7],
+		.reboundSound = &soundArray[0]
 	};
+	InputData inputData = createInputData();
+	
+	ChangeAssetsPack(&game, &voiturePack);
+	Rectangle returnArrowRect = { .x = WIDTH / 32, .y = HEIGHT / 42,.width = WIDTH / 16, .height = HEIGHT / 64 };
+	Triangle returnArrowTriangle = { (Vector2) { WIDTH / 32, HEIGHT / 16 }, (Vector2) { WIDTH / 32, 0 }, (Vector2) { WIDTH / 64, HEIGHT / 32 } };
+
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
 	//--------------------------------------------------------------------------------------
@@ -151,27 +159,27 @@ int main(void)
 			long shouldInput = clock() - lastInputTime > 150;
 			if (shouldInput) {
 				if (IsKeyDown(KEY_RIGHT) && shouldInput) {
-					cursorSlot = ++cursorSlot % (9 * 3);
+					cursorSlot = ++cursorSlot % (27);
 					lastInputTime = clock();
 				}
 				if (IsKeyDown(KEY_LEFT)) {
-					cursorSlot = (cursorSlot +26 ) % (9 * 3); //-1
+					cursorSlot = (cursorSlot +26 ) % (27); //-1
 					lastInputTime = clock();
 				}
 				if (IsKeyDown(KEY_DOWN)) {
-					cursorSlot = (cursorSlot + 3) % (9 * 3);
+					cursorSlot = (cursorSlot + 3) % (27);
 					lastInputTime = clock();
 				}
 				if (IsKeyDown(KEY_UP)) {
-					cursorSlot = (cursorSlot + 24) % (9 * 3); //<=> -3
+					cursorSlot = (cursorSlot + 24) % (27); //<=> -3
 					lastInputTime = clock();
 				}
 			}
 			if (cursorSlot == 0 && IsKeyPressed(KEY_ENTER)) {
-				game.paddle.texture = textureArray[0];
+				game.paddle.texture = &textureArray[0];
 			}
 			if (cursorSlot == 1 && IsKeyPressed(KEY_ENTER)) {
-				game.paddle.texture = textureArray[1];
+				game.paddle.texture = &textureArray[1];
 			}
 		
 		}
@@ -183,22 +191,11 @@ int main(void)
 			else {
 				game.ball.speed = 100;
 			}
-			/**/
 			rotation += 2;
 			//PAD MOVEMENT BY PLAYER
-			bool left = IsKeyDown(KEY_LEFT);
-			bool right = IsKeyDown(KEY_RIGHT);
 			int drift = 0;
-			if (left && !right) {
-				padInputMovement = -1;
-			}
-			else if (right && !left) {
-				padInputMovement = 1;
-			}
-			else {
-				padInputMovement = 0;
-				drift = 1;
-			}
+
+			updateInputDataWithKeyBoard(&inputData, &drift);
 			if ((drift == 1) && game.paddle.velocity > 0.2 && clock() - game.ball.lastDrift > 350)
 			{
 				if (IsSoundPlaying(soundArray[1]))
@@ -208,11 +205,11 @@ int main(void)
 				PlaySound(soundArray[1]);
 				game.ball.lastDrift = clock();
 			}
-			if (IsSoundPlaying(soundArray[1]) && fabs(padInputMovement) != 1.0)
+			if (IsSoundPlaying(soundArray[1]) && fabs(inputData.paddleXMovement) != 1.0)
 			{
-				SetSoundVolume(soundArray[1], fabs(padInputMovement));
+				SetSoundVolume(soundArray[1], fabs(inputData.paddleXMovement));
 			}
-			updateGame(&game, padInputMovement);
+			updateGame(&game, inputData.paddleXMovement);
 		}
 		BeginDrawing();
 		{
@@ -222,18 +219,19 @@ int main(void)
 				screenShake.x = max((rand() / (double)0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 				screenShake.y = max((rand() / (double)0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 				float timeSinceLastBounce = clock() - game.ball.lastBounce + 1;
-
-				DrawLineV(game.ball.pos, Vector2Add(game.ball.pos, Vector2Scale(game.ball.velocity, game.ball.speed)), GREEN);
-				DrawCircleLinesV(game.ball.pos, game.ball.radius, GREEN);
-
+				
+				DrawArrow(&returnArrowTriangle, &returnArrowRect);
 				drawGame(&game, rotation);
-				DrawFPS(10, 10);
+				
+				DrawFPS(WIDTH-30, 10);
 				DrawText(TextFormat("Brick count: %lu", game.brickContainer.size), 10, 30, 10, WHITE);
 				DrawText(TextFormat("Level: %lu", game.level), 10, 40, 10, WHITE);
 				DrawText(TextFormat("Score: %lu", game.score), 10, 50, 10, WHITE);
 				DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, WHITE);
 				DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, WHITE);
-
+				
+				DrawLineV(game.ball.pos, Vector2Add(game.ball.pos, Vector2Scale(game.ball.velocity, game.ball.speed)), GREEN);
+				DrawCircleLinesV(game.ball.pos, game.ball.radius, GREEN);
 				if (strcmp(menu, "P") == 0){
 					DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
 					DrawTextureEx(textureArray[2], Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
@@ -248,6 +246,7 @@ int main(void)
 					}
 				}
 			}
+
 			else if (strcmp(menu, "S") == 0) {
 					ClearBackground(WHITE);
 					if (CheckCollisionPointRec(GetMousePosition(), buttonStartRect)){
@@ -264,7 +263,9 @@ int main(void)
 				if (screenFadingIncrement < 3) {
 					isScreenFading = false;
 				}
+
 			}
+
 		}
 		EndDrawing();
 	}

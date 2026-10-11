@@ -4,13 +4,17 @@
 
 InputData createInputData()
 {
-	InputData res; // TODO
+	InputData res = {
+		.paddleXMovement = 0.0,
+		.ballMovement = (Vector2){0,0},
+	};
 	return res;
 }
 
 void clearInputData(InputData* previousInput)
 {
-	// TODO
+	previousInput->paddleXMovement = 0;
+	previousInput->ballMovement = (Vector2) { 0,0 };
 }
 
 void updateInputData(InputData* previousInput)
@@ -19,11 +23,23 @@ void updateInputData(InputData* previousInput)
 }
 
 
-void updateInputDataWithKeyBoard(InputData* currentInput)
+void updateInputDataWithKeyBoard(InputData* currentInput, int* drift)
 {
-	// TODO
+	bool left = IsKeyDown(KEY_LEFT);
+	bool right = IsKeyDown(KEY_RIGHT);
+	if (left && !right) {
+		currentInput->paddleXMovement = -1;
+	}
+	else if (right && !left) {
+		currentInput->paddleXMovement = 1;
+	}
+	else {
+		currentInput->paddleXMovement = 0;
+		drift = 1;
+	}
 }
 
+	
 void updateInputDataWithArduino(InputData* currentInput, SerialCom sCom)
 {
 	// TODO

@@ -43,3 +43,4 @@ void fadeBricks(BrickContainer* bc, float fadeValue);
 // ----------------
 
 void drawGame(GameData* game,int rotation); // A DECOMMENTER
+void DrawArrow(Triangle* tri, Rectangle* rect);

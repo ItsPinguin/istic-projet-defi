@@ -3,7 +3,8 @@
 #include <time.h>
 
 #include "GameLogic.h" 
-
+#define HEIGHT 800
+#define WIDTH 600
 void movePaddle(Paddle* p, float paddleXMovement)
 {
 
@@ -79,7 +80,7 @@ IntersectionData collide(GameData* game)
 IntersectionData collideWall(Ball b, bool bottomWallOn)
 {
 	MovingCircle mc = ballAsMC(b);
-	SegmentedRectangle walls = getSegments((RectangleV) { {0, 0}, { 600, 800} });
+	SegmentedRectangle walls = getSegments((RectangleV) { {0, 0}, { WIDTH, HEIGHT} });
 	IntersectionData inter = computeIntersectionVerticalSegmentCircle(mc, walls.left);
 	inter = closestCollisionData(inter, computeIntersectionVerticalSegmentCircle(mc, walls.right));
 	inter = closestCollisionData(inter, computeIntersectionHorizontalSegmentCircle(mc, walls.top));

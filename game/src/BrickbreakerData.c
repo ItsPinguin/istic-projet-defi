@@ -204,7 +204,11 @@ BrickContainer createLevel(int level)
 	return bc;
 }
 
-
+void ChangeAssetsPack(GameData* gd, AssetsPack* ap) {
+	gd->paddle.texture = ap->padTexture;
+	gd->ball.texture = ap->ballTexture;
+	gd->pack = *ap;
+}
 
 
 
