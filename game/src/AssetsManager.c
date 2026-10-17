@@ -6,8 +6,11 @@ const char* imageFilename[] = {
     "kebab",
     "inventory",
     "saucisson",
+    "volant2",
+    "poule2",
+    "title",
     "volant",
-    "poule2"
+
 };
 
 const char* soundFilename[] = {

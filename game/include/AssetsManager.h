@@ -20,9 +20,9 @@ typedef struct AssetsRepository {
 AssetsRepository createAssetsRepository(int ballRadius);
 
 typedef struct AssetsPack {
-	Texture2D padTexture;
-	Texture2D ballTexture;
-	Sound reboundSound;
+	Texture2D* padTexture;
+	Texture2D* ballTexture;
+	Sound* reboundSound;
 }AssetsPack;
 
 extern const char* imageFilename[];

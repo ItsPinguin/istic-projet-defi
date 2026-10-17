@@ -2,7 +2,7 @@
 
 #include <raylib.h>
 #include <raymath.h>
-
+#include "AssetsManager.h"
 #include "GeometryPrimitive.h"
 #include "Input.h"
 #include "AssetsManager.h"
@@ -21,7 +21,7 @@ typedef struct {
 	float friction;
 	long lastBounce;
 	long lastDrift;
-	Texture2D texture;
+	Texture2D* texture;
 } Ball;
 
 
@@ -37,7 +37,7 @@ typedef struct Paddle {
 	float friction;
 	float velocity;
 	float speed;
-	Texture2D texture;
+	Texture2D* texture;
 	Color color;
 	float circleRadius;
 } Paddle;
@@ -83,7 +83,6 @@ void addBrick(BrickContainer* brickContainer, Brick b);
 void removeBrick(BrickContainer* brickContainer, int index);
 
 // Supprime toutes les briques transparentes
-void removeDestroyedBricks(BrickContainer* brickContainer);
 
 // ----------------
 
@@ -128,7 +127,10 @@ typedef struct GameData {
 	int level;
 	AssetsRepository assetsRepository;
 	DrawingData drawingData;
+	int score;
+	AssetsPack pack;
 } GameData;
+void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game);
 
 // Créer un nouveau jeu (niveau 0 et sans briques)
 GameData createGame();
@@ -145,3 +147,10 @@ BrickContainer createLevel(int level); // A DECOMMENTER
 
 
 
+void ChangeAssetsPack(GameData* gd, AssetsPack* ap);
+
+typedef struct Triangle {
+	Vector2 v1;
+	Vector2 v2;
+	Vector2 v3;
+}Triangle;

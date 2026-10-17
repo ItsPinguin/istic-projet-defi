@@ -3,7 +3,8 @@
 #include <time.h>
 
 #include "GameLogic.h" 
-
+#define HEIGHT 800
+#define WIDTH 600
 void movePaddle(Paddle* p, float paddleXMovement)
 {
 
@@ -49,6 +50,7 @@ void moveBall(GameData* game)
 			game->ball.velocity = inter.reflectedDirection;
 
 			if (inter.hittenBrickOrNULL) {
+				game->score++;
 				inter.hittenBrickOrNULL->remainingHits--;
 				inter.hittenBrickOrNULL->color = BLANK;
 				inter.hittenBrickOrNULL->lastHit = clock();
@@ -78,7 +80,7 @@ IntersectionData collide(GameData* game)
 IntersectionData collideWall(Ball b, bool bottomWallOn)
 {
 	MovingCircle mc = ballAsMC(b);
-	SegmentedRectangle walls = getSegments((RectangleV) { {0, 0}, { 600, 800} });
+	SegmentedRectangle walls = getSegments((RectangleV) { {0, 0}, { WIDTH, HEIGHT} });
 	IntersectionData inter = computeIntersectionVerticalSegmentCircle(mc, walls.left);
 	inter = closestCollisionData(inter, computeIntersectionVerticalSegmentCircle(mc, walls.right));
 	inter = closestCollisionData(inter, computeIntersectionHorizontalSegmentCircle(mc, walls.top));
@@ -122,7 +124,10 @@ IntersectionData collideBricks(Ball b, BrickContainer* brickContainer) {
 }
 
 void checkVictoryAndChangeLevel(GameData* game) {
-	// TODO
+	if (game->brickContainer.size == 0) {
+		game->level++;
+		game->brickContainer = createLevel(game->level);
+	}
 }
 
 void moveBalls(GameData* game)
@@ -139,7 +144,9 @@ void updateGame(GameData* game, float padInputMovement)
 {
 	moveBall(game);
 	movePaddle(&game->paddle, padInputMovement);
-	removeDestroyedBricks(&game->brickContainer);
+	removeDestroyedBricks(&game->brickContainer,game);
+
+
 }
 
 

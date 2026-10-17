@@ -1,0 +1,5 @@
+idée :
+-Pad implementation
+-Settings/debug menu (hitbox, pad or circular arc
+-Pack mc  : pad -> diamant, brick -> Minecraft block (more damage = different stages of breaking), ball -> arrow aiming in the direction its going
+-Power-up : more damage (if you hit one you do damage to the adjacent brick)
