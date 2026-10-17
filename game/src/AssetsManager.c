@@ -10,7 +10,6 @@ const char* imageFilename[] = {
     "poule2",
     "title",
     "volant",
-
 };
 
 const char* soundFilename[] = {
@@ -25,13 +24,20 @@ const char* shaderFilename[] = {
     "blur"
 };
 
-AssetsRepository createAssetsRepository(int ballRadius) {
+AssetsRepository createAssetsRepository(float ballRadius, Vector2 screen, Vector2 paddleBox) {
 	AssetsRepository repo;
 	LoadSounds(&repo, soundFilename);
 	LoadImages(&repo, imageFilename);
+    SetWindowIcon(repo.images[6]);
 
+    ImageResize(&repo.images[1], paddleBox.x, paddleBox.y);
+    ImageResize(&repo.images[5], paddleBox.x, paddleBox.y);
+    ImageRotate(&repo.images[2], 90);
+    ImageResize(&repo.images[2], screen.x * 0.6, screen.y * 0.6);
 
+    ResizeForBall(&repo.images[3], ballRadius);
     ResizeForBall(&repo.images[4], ballRadius);
+    //ResizeForBall(&repo.images[7], ballRadius);
 
     LoadTextures(&repo, repo.images);
 	LoadShaders(&repo, shaderFilename);

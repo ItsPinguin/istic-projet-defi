@@ -99,7 +99,6 @@ int main(void)
 
 	Texture2D textureArray[NUMBER_OF_IMAGES];
 	LoadTextures(textureArray, imageArray);
-	SetWindowIcon(imageArray[6]);
 	UnloadImages(imageArray);
 
 	game.ball.texture = textureArray[4];*/
@@ -119,9 +118,9 @@ int main(void)
 	bool isScreenFading = false;
 	float screenFadingIncrement = 255;
 	AssetsPack voiturePack = {
-		.padTexture = &textureArray[2],
-		.ballTexture = &textureArray[7],
-		.reboundSound = &soundArray[0]
+		.padTexture = &game.assetsRepository.textures[2],
+		.ballTexture = &game.assetsRepository.textures[7],
+		.reboundSound = &game.assetsRepository.sounds[0]
 	};
 	InputData inputData = createInputData();
 	
@@ -179,10 +178,10 @@ int main(void)
 				}
 			}
 			if (cursorSlot == 0 && IsKeyPressed(KEY_ENTER)) {
-				game.paddle.texture = game.assetsRepository.textures[0];
+				game.paddle.texture = &game.assetsRepository.textures[0];
 			}
 			if (cursorSlot == 1 && IsKeyPressed(KEY_ENTER)) {
-				game.paddle.texture = game.assetsRepository.textures[1];
+				game.paddle.texture = &game.assetsRepository.textures[1];
 			}
 		
 		}

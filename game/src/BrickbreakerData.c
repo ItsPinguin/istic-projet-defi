@@ -53,20 +53,6 @@ Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits)
 	};
 	return brick;
 }
-GameData createGame()
-{
-	GameData gd = (GameData){
-		.ball = createBall((Vector2) { 150, 700 }),
-		.brickContainer = createLevel1(),
-		.paddle = createPaddle(),
-		.screenShake = (Vector2) { 0, 0 },
-		.level = 1,
-		.score = 0,
-	};
-	return gd;
-}
-
-
 
 // ----------------
 
@@ -150,9 +136,12 @@ GameData createGame()
 		.level = 1,
 		.drawingData = createDrawingData(600, 800),
 	};
-	gd.assetsRepository = createAssetsRepository(gd.ball.radius);
-	gd.ball.texture = gd.assetsRepository.textures[4];
-	gd.paddle.texture = gd.assetsRepository.textures[5];
+	gd.assetsRepository = createAssetsRepository(
+		gd.ball.radius, 
+		(Vector2) {gd.drawingData.target.texture.width, gd.drawingData.target.texture.height}, 
+		(Vector2) {gd.paddle.box.dimension.x, gd.paddle.box.dimension.y});
+	gd.ball.texture = &gd.assetsRepository.textures[4];
+	gd.paddle.texture = &gd.assetsRepository.textures[5];
 
 	return gd;
 }

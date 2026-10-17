@@ -17,7 +17,7 @@ typedef struct AssetsRepository {
 
 
 
-AssetsRepository createAssetsRepository(int ballRadius);
+AssetsRepository createAssetsRepository(float ballRadius, Vector2 screen, Vector2 paddleBox);
 
 typedef struct AssetsPack {
 	Texture2D* padTexture;
