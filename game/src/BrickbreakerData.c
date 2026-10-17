@@ -1,5 +1,6 @@
 #include "BrickbreakerData.h"
 #include "DrawingFunctions.h"
+#include "AssetsManager.h"
 #include <time.h>
 #include <stdlib.h>
 // ----------------
@@ -131,8 +132,22 @@ GameData createGame()
 		.paddle = createPaddle(),
 		.screenShake = (Vector2) { 0, 0 },
 		.level = 1,
+		.drawingData = createDrawingData(600, 800),
 	};
+	gd.assetsRepository = createAssetsRepository(gd.ball.radius);
+	gd.ball.texture = gd.assetsRepository.textures[4];
+	gd.paddle.texture = gd.assetsRepository.textures[5];
+
 	return gd;
+}
+
+DrawingData createDrawingData(int width, int height)
+{
+	DrawingData dd = (DrawingData){
+		.target = LoadRenderTexture(width, height),
+		.bloom = LoadRenderTexture(width, height),
+	};
+	return dd;
 }
 
 

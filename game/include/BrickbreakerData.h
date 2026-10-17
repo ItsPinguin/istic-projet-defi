@@ -5,6 +5,7 @@
 
 #include "GeometryPrimitive.h"
 #include "Input.h"
+#include "AssetsManager.h"
 
 /*
  * Ce fichier contient les structures de données principales de notre jeu
@@ -111,6 +112,12 @@ typedef struct {
 // ----------------
 // ----------------
 
+typedef struct DrawingData {
+	RenderTexture2D target;
+	RenderTexture2D bloom;
+} DrawingData;
+
+DrawingData createDrawingData(int width, int height);
 
 // Structure principale contenant quasiment toutes les données du jeu
 typedef struct GameData {
@@ -119,6 +126,8 @@ typedef struct GameData {
 	Paddle paddle;
 	Vector2 screenShake;
 	int level;
+	AssetsRepository assetsRepository;
+	DrawingData drawingData;
 } GameData;
 
 // Créer un nouveau jeu (niveau 0 et sans briques)
