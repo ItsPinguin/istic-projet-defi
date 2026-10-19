@@ -129,6 +129,7 @@ typedef struct GameData {
 	DrawingData drawingData;
 	int score;
 	AssetsPack pack;
+	InputData inputData;
 } GameData;
 void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game);
 

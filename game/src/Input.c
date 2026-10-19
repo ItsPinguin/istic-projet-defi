@@ -17,9 +17,10 @@ void clearInputData(InputData* previousInput)
 	previousInput->ballMovement = (Vector2) { 0,0 };
 }
 
-void updateInputData(InputData* previousInput)
+void updateInputData(InputData* previousInput, int* drift)
 {
-	// TODO
+	clearInputData(&*previousInput);
+	updateInputDataWithKeyBoard(&*previousInput, drift);
 }
 
 
