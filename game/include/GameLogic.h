@@ -36,7 +36,7 @@ IntersectionData collideBrick(Ball b, Brick* brick);
 IntersectionData collideBricks(Ball b, BrickContainer* brickContainer);
 
 // Vérifie si le niveau est fini. Peut aussi redémarer le jeu.
-void checkVictoryAndChangeLevel(GameData* game); // A DECOMMENTER 
+void checkVictoryAndChangeLevel(GameData* game);
 
 // Déplace plusieurs balles
 // void moveBalls(GameData* game); // A DECOMMENTER 

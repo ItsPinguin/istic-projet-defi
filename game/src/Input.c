@@ -7,6 +7,7 @@ InputData createInputData()
 	InputData res = {
 		.paddleXMovement = 0.0,
 		.ballMovement = (Vector2){0,0},
+		.bottomWall = false,
 	};
 	return res;
 }
@@ -37,6 +38,13 @@ void updateInputDataWithKeyBoard(InputData* currentInput, int* drift)
 	else {
 		currentInput->paddleXMovement = 0;
 		drift = 1;
+	}
+
+	if (IsKeyPressed(KEY_B)) {
+		currentInput->bottomWall = !currentInput->bottomWall;
+	}
+	if (IsKeyPressed(KEY_R)) {
+		currentInput->shouldRestart = true;
 	}
 }
 

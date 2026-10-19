@@ -33,6 +33,8 @@
 //----------------------------------------------------------------------------------
 // Fonction main
 //----------------------------------------------------------------------------------
+
+// TODO MOVE AWAY
 Rectangle getRect(int i, int j) {
 	return (Rectangle){ 
 		WIDTH * (0.231 + i * 2.15 / 12 ) ,
@@ -41,6 +43,7 @@ Rectangle getRect(int i, int j) {
 			HEIGHT * 1.025 / 17 };
 }
 
+// TODO MOVE AWAY
 Vector2 getPos(int i, int j) {
 	return (Vector2) {
 		WIDTH* (0.231 + i * 2.15 / 12),
@@ -80,28 +83,6 @@ int main(void)
 	Color padColor = BLACK;
 	Color padCircleColor = RED;
 
-	// SFX
-
-	/*Sound soundArray[NUMBER_OF_SOUNDS];
-	LoadSounds(soundArray, soundFilename);
-	Image imageArray[NUMBER_OF_IMAGES];
-	LoadImages(imageArray, imageFilename);
-
-	//Modifying Image (to change)
-	ImageResize(&imageArray[1], game.paddle.box.dimension.x, game.paddle.box.dimension.y);
-	ImageResize(&imageArray[5], game.paddle.box.dimension.x, game.paddle.box.dimension.y);
-	ImageRotate(&imageArray[2], 90);
-	ImageResize(&imageArray[2], screen.width * 0.6, screen.height * 0.6);
-	ResizeForBall(&imageArray[3], game.ball.radius);
-	ResizeForBall(&imageArray[4], game.ball.radius);
-	ResizeForBall(&imageArray[7], game.ball.radius);
-	
-
-	Texture2D textureArray[NUMBER_OF_IMAGES];
-	LoadTextures(textureArray, imageArray);
-	UnloadImages(imageArray);
-
-	game.ball.texture = textureArray[4];*/
 	int rotation = 0;
 	int curseur[2] = { 0,0 };
 
@@ -220,10 +201,6 @@ int main(void)
 			drawGame(&game, rotation);
 
 			if (strcmp(menu, "J") == 0 || strcmp(menu, "P") == 0) {
-				screenShake.x = max((rand() / (double)0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
-				screenShake.y = max((rand() / (double)0x7fff) * ((game.ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
-				float timeSinceLastBounce = clock() - game.ball.lastBounce + 1;
-				
 				DrawArrow(&returnArrowTriangle, &returnArrowRect);
 				drawGame(&game, rotation);
 				
@@ -239,7 +216,9 @@ int main(void)
 				DrawFPS(10, 10);
 				DrawText(TextFormat("Brick count: %lu", game.brickContainer.size), 10, 30, 10, WHITE);
 				DrawText(TextFormat("Level: %lu", game.level), 10, 40, 10, WHITE);
-				DrawText(TextFormat("soft : %s", "Martine"), 50, HEIGHT - 70, 10, BLACK);
+				DrawText(TextFormat("Cheat: %d", game.inputData.bottomWall), 10, 50, 10, WHITE);
+				DrawText(TextFormat("Restart: %d", game.inputData.shouldRestart), 10, 60, 10, WHITE);
+				DrawText(TextFormat("soft : %s", "Martin"), 50, HEIGHT - 70, 10, BLACK);
 				DrawText(TextFormat("hard: %s", "Yann"), 50, HEIGHT - 50, 10, BLACK);
 
 				DrawTextureEx(game.assetsRepository.textures[3], Vector2Rotate(screenDim, 0.2), 0, 0.6, WHITE);

@@ -87,14 +87,12 @@ void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game)
 	while (i < brickContainer->size) {
 		if (brickContainer->bricks[i].remainingHits == 0 && clock() - brickContainer->bricks[i].lastHit > 2000) {
 			removeBrick(brickContainer, i);
-			checkVictoryAndChangeLevel(game);
-;
-
 		}
 		else {
 			i++;
 		}
 	}
+	checkVictoryAndChangeLevel(game);
 }
 
 

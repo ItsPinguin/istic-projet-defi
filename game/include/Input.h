@@ -12,6 +12,8 @@ typedef struct {
 	float paddleXMovement;	// fleche gauche / fleche droite
 	// Cheat
 	Vector2 ballMovement;	// zqsd
+	bool bottomWall;		// touche 'b'
+	bool shouldRestart;		// touche 'r'
 } InputData;
 
 // Initialise les inputs
