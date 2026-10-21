@@ -84,27 +84,9 @@ int main(void)
 
 	// SFX
 
-	Sound soundArray[NUMBER_OF_SOUNDS];
-	LoadSounds(soundArray, soundFilename);
-	Image imageArray[NUMBER_OF_IMAGES];
-	LoadImages(imageArray, imageFilename);
+	
 
-	//Modifying Image (to change)
-	ImageResize(&imageArray[1], game.paddle.box.dimension.x, game.paddle.box.dimension.y);
-	ImageResize(&imageArray[5], game.paddle.box.dimension.x, game.paddle.box.dimension.y);
-	ImageRotate(&imageArray[2], 90);
-	ImageResize(&imageArray[2], screen.width * 0.6, screen.height * 0.6);
-	ResizeForBall(&imageArray[3], game.ball.radius);
-	ResizeForBall(&imageArray[4], game.ball.radius);
-	ResizeForBall(&imageArray[7], game.ball.radius);
-	ImageResize(&imageArray[8], WIDTH / 16, WIDTH / 16);
-
-	Texture2D textureArray[NUMBER_OF_IMAGES];
-	LoadTextures(textureArray, imageArray);
-	SetWindowIcon(imageArray[6]);
-	UnloadImages(imageArray);
-
-	game.ball.texture = &textureArray[4];
+	game.ball.texture = &game.assetsRepository.textures[4];
 	int curseur[2] = { 0,0 };
 
 	int selectedSlot = 0;
@@ -114,7 +96,7 @@ int main(void)
 	//Paddle
 	game.paddle.circleRadius = game.paddle.box.dimension.y;
 	float padInputMovement = 0;
-	//game.paddle.texture = textureArray[5];
+	//game.paddle.texture = game.assetsRepository.textures[5];
 	bool isScreenFading = false;
 	float screenFadingIncrement = 255;
 	AssetsPack voiturePack = {
@@ -131,7 +113,7 @@ int main(void)
 
 	RenderTexture2D target = LoadRenderTexture(screen.width, screen.height);
 	Shader shader = LoadShader(0, "assets/shaders/bloom.fs");
-	Button buttonSettings = CreateButtonWithTexture(WIDTH * (15.0 / 16.0), 0, WIDTH / 16.0, WIDTH / 16.0, &textureArray[8]);
+	Button buttonSettings = CreateButtonWithTexture(WIDTH * (15.0 / 16.0), 0, WIDTH / 16.0, WIDTH / 16.0, &game.assetsRepository.textures[8]);
 	Button buttonStart = CreateButtonWithText(WIDTH / 3.f, HEIGHT / 1.3f, WIDTH / 3.f, HEIGHT / 10.f, LIME, (ButtonText) { screen.width / 10.5, screen.height / 32, 30, WHITE, "Start" });
 
 
@@ -245,8 +227,7 @@ int main(void)
 				drawGame(&game);
 				
 				DrawFPS(WIDTH-30, 10);
-				DrawLineV(game.ball.pos, Vector2Add(game.ball.pos, Vector2Scale(game.ball.velocity, game.ball.speed)), GREEN);
-				DrawCircleLinesV(game.ball.pos, game.ball.radius, GREEN);
+
 
 
 				//BeginShaderMode(shader);
@@ -298,7 +279,7 @@ int main(void)
 		}
 		EndDrawing();
 	}
-//	UnloadTextures(textureArray);
+//	UnloadTextures(game.assetsRepository.textures);
 	//UnloadSounds(soundArray);
 	UnloadAllAssets(&game.assetsRepository);
 	CloseAudioDevice();

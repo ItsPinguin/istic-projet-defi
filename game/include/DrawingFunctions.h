@@ -14,7 +14,7 @@
 
 void drawBall(Ball* ball,Vector2 screenShake);//, int rotation);
 void drawPaddle(Paddle* paddle, Vector2 screenShake);//, int rotation);
-void drawBrick(Brick* brick, Vector2 screenShake);//, int rotation);
+void drawBrick(DrawingData* drawingData, Brick* b, Vector2 screenShake);//, int rotation);
 
 void drawBricks(BrickContainer* bc, Vector2 screenShake);//, int rotation);
 

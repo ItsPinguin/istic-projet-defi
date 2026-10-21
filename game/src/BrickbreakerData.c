@@ -133,6 +133,7 @@ GameData createGame()
 		.level = 1,
 		.drawingData = createDrawingData(600, 800),
 		.inputData = createInputData(),
+		.menu = "C",
 	};
 	gd.assetsRepository = createAssetsRepository(
 		gd.ball.radius, 

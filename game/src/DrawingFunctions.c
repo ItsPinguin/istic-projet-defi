@@ -172,7 +172,7 @@ void drawGame(GameData* game)
 
 	BeginDrawing();
 
-	drawBall(&game->ball, game->screenShake, rotation);
+	drawBall(&game->ball, game->screenShake);
 	drawPaddle(&game->paddle, game->screenShake);
 
 	BeginTextureMode(game->drawingData.target);

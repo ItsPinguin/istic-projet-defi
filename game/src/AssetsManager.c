@@ -1,4 +1,5 @@
 #include "AssetsManager.h"
+#include "GameLogic.h"
 #include <stdio.h>
 
 const char* imageFilename[] = {
@@ -39,6 +40,9 @@ AssetsRepository createAssetsRepository(float ballRadius, Vector2 screen, Vector
 
     ResizeForBall(&repo.images[3], ballRadius);
     ResizeForBall(&repo.images[4], ballRadius);
+    ResizeForBall(&repo.images[7], ballRadius);
+    ImageResize(&repo.images[8], WIDTH / 16, WIDTH / 16);
+
     //ResizeForBall(&repo.images[7], ballRadius);
 
     LoadTextures(&repo, repo.images);

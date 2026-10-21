@@ -131,7 +131,7 @@ typedef struct GameData {
 	int score;
 	AssetsPack pack;
 	InputData inputData;
-	char menu
+	char menu;
 } GameData;
 void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game);
 
