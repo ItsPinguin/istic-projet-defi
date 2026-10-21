@@ -52,20 +52,6 @@ Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits)
 	};
 	return brick;
 }
-GameData createGame()
-{
-	GameData gd = (GameData){
-		.ball = createBall((Vector2) { 150, 700 }),
-		.brickContainer = createLevel1(),
-		.paddle = createPaddle(),
-		.screenShake = (Vector2) { 0, 0 },
-		.level = 1,
-		.score = 0,
-	};
-	return gd;
-}
-
-
 
 // ----------------
 
@@ -101,14 +87,12 @@ void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game)
 	while (i < brickContainer->size) {
 		if (brickContainer->bricks[i].remainingHits == 0 && clock() - brickContainer->bricks[i].lastHit > 2000) {
 			removeBrick(brickContainer, i);
-			checkVictoryAndChangeLevel(game);
-;
-
 		}
 		else {
 			i++;
 		}
 	}
+	checkVictoryAndChangeLevel(game);
 }
 
 
@@ -139,6 +123,35 @@ void removeDeadBalls(BallContainer* ballContainer)
 
 // ----------------
 
+GameData createGame()
+{
+	GameData gd = (GameData){
+		.ball = createBall((Vector2) { 150, 700 }),
+		.brickContainer = createLevel1(),
+		.paddle = createPaddle(),
+		.screenShake = (Vector2) { 0, 0 },
+		.level = 1,
+		.drawingData = createDrawingData(600, 800),
+		.inputData = createInputData(),
+	};
+	gd.assetsRepository = createAssetsRepository(
+		gd.ball.radius, 
+		(Vector2) {gd.drawingData.target.texture.width, gd.drawingData.target.texture.height}, 
+		(Vector2) {gd.paddle.box.dimension.x, gd.paddle.box.dimension.y});
+	gd.ball.texture = &gd.assetsRepository.textures[4];
+	gd.paddle.texture = &gd.assetsRepository.textures[5];
+
+	return gd;
+}
+
+DrawingData createDrawingData(int width, int height)
+{
+	DrawingData dd = (DrawingData){
+		.target = LoadRenderTexture(width, height),
+		.bloom = LoadRenderTexture(width, height),
+	};
+	return dd;
+}
 
 
 // ----------------

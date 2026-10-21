@@ -33,6 +33,8 @@
 //----------------------------------------------------------------------------------
 // Fonction main
 //----------------------------------------------------------------------------------
+
+// TODO MOVE AWAY
 Rectangle getRect(int i, int j) {
 	return (Rectangle){ 
 		WIDTH * (0.231 + i * 2.15 / 12 ) ,
@@ -41,6 +43,7 @@ Rectangle getRect(int i, int j) {
 			HEIGHT * 1.025 / 17 };
 }
 
+// TODO MOVE AWAY
 Vector2 getPos(int i, int j) {
 	return (Vector2) {
 		WIDTH* (0.231 + i * 2.15 / 12),
@@ -111,13 +114,13 @@ int main(void)
 	//Paddle
 	game.paddle.circleRadius = game.paddle.box.dimension.y;
 	float padInputMovement = 0;
-	game.paddle.texture = &textureArray[5];
+	//game.paddle.texture = textureArray[5];
 	bool isScreenFading = false;
 	float screenFadingIncrement = 255;
 	AssetsPack voiturePack = {
-		.padTexture = &textureArray[2],
-		.ballTexture = &textureArray[7],
-		.reboundSound = &soundArray[0]
+		.padTexture = &game.assetsRepository.textures[2],
+		.ballTexture = &game.assetsRepository.textures[7],
+		.reboundSound = &game.assetsRepository.sounds[0]
 	};
 	InputData inputData = createInputData();
 	
@@ -126,11 +129,13 @@ int main(void)
 	Triangle returnArrowTriangle = { (Vector2) { WIDTH / 32, HEIGHT / 16 }, (Vector2) { WIDTH / 32, 0 }, (Vector2) { WIDTH / 64, HEIGHT / 32 } };
 	bool isHitboxShown = true;
 
+	RenderTexture2D target = LoadRenderTexture(screen.width, screen.height);
+	Shader shader = LoadShader(0, "assets/shaders/bloom.fs");
 	Button buttonSettings = CreateButtonWithTexture(WIDTH * (15.0 / 16.0), 0, WIDTH / 16.0, WIDTH / 16.0, &textureArray[8]);
-	Button buttonStart = CreateButtonWithText(WIDTH / 3.f, HEIGHT / 1.3f, WIDTH / 3.f, HEIGHT / 10.f, LIME, (ButtonText) { screen.width / 10.5, screen.height / 32, 30,WHITE, "Start" });
+	Button buttonStart = CreateButtonWithText(WIDTH / 3.f, HEIGHT / 1.3f, WIDTH / 3.f, HEIGHT / 10.f, LIME, (ButtonText) { screen.width / 10.5, screen.height / 32, 30, WHITE, "Start" });
 
-	
-	Button buttonSettingHitboxShow = CreateButtonSettings(1, "Hitbox",isHitboxShown);
+
+	Button buttonSettingHitboxShow = CreateButtonSettings(1, "Hitbox", isHitboxShown);
 	buttonSettingHitboxShow.parameter = isHitboxShown;
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
@@ -145,11 +150,11 @@ int main(void)
 		if (IsKeyPressed('P')) {
 			if (strcmp(menu, "J") == 0) {
 				menu[0] = 'P';
-				PlaySound(soundArray[3]);
+				PlaySound(game.assetsRepository.sounds[3]);
 			}
 			else {
 				menu[0] = 'J';
-				PlaySound(soundArray[2]);
+				PlaySound(game.assetsRepository.sounds[2]);
 			}
 		}
 		if (strcmp(menu, "C") == 0) {
@@ -186,10 +191,10 @@ int main(void)
 				}
 			}
 			if (cursorSlot == 0 && IsKeyPressed(KEY_ENTER)) {
-				game.paddle.texture = &textureArray[0];
+				game.paddle.texture = &game.assetsRepository.textures[0];
 			}
 			if (cursorSlot == 1 && IsKeyPressed(KEY_ENTER)) {
-				game.paddle.texture = &textureArray[1];
+				game.paddle.texture = &game.assetsRepository.textures[1];
 			}
 		
 		}
@@ -208,19 +213,20 @@ int main(void)
 			updateInputDataWithKeyBoard(&inputData, &drift);
 			if ((drift == 1) && game.paddle.velocity > 0.2 && clock() - game.ball.lastDrift > 350)
 			{
-				if (IsSoundPlaying(soundArray[1]))
+				if (IsSoundPlaying(game.assetsRepository.sounds[1]))
 				{
-					PauseSound(soundArray[1]);
+					PauseSound(game.assetsRepository.sounds[1]);
 				}
-				PlaySound(soundArray[1]);
+				PlaySound(game.assetsRepository.sounds[1]);
 				game.ball.lastDrift = clock();
 			}
-			if (IsSoundPlaying(soundArray[1]) && fabs(inputData.paddleXMovement) != 1.0)
+			if (IsSoundPlaying(game.assetsRepository.sounds[1]) && fabs(padInputMovement) != 1.0)
 			{
-				SetSoundVolume(soundArray[1], fabs(inputData.paddleXMovement));
+				SetSoundVolume(game.assetsRepository.sounds[1], fabs(padInputMovement));
 			}
 			updateGame(&game, inputData.paddleXMovement);
 		}
+
 		BeginDrawing();
 		{
 			ClearBackground(BLACK);
@@ -239,6 +245,15 @@ int main(void)
 				drawGame(&game);
 				
 				DrawFPS(WIDTH-30, 10);
+				DrawLineV(game.ball.pos, Vector2Add(game.ball.pos, Vector2Scale(game.ball.velocity, game.ball.speed)), GREEN);
+				DrawCircleLinesV(game.ball.pos, game.ball.radius, GREEN);
+
+
+				//BeginShaderMode(shader);
+					DrawTextureRec(target.texture, (Rectangle) { 0, 0, (float)target.texture.width, (float)-target.texture.height }, (Vector2) { 0, 0 }, WHITE);
+				//EndShaderMode();
+
+				DrawFPS(10, 10);
 				DrawText(TextFormat("Brick count: %lu", game.brickContainer.size), 10, 30, 10, WHITE);
 				DrawText(TextFormat("Level: %lu", game.level), 10, 40, 10, WHITE);
 				DrawText(TextFormat("Score: %lu", game.score), 10, 50, 10, WHITE);
@@ -253,9 +268,9 @@ int main(void)
 				drawButtonRotating(&buttonSettings);
 				if (strcmp(menu, "P") == 0){
 					DrawRectangleRec(screen, (Color) { 130, 130, 130, 155 });
-					DrawTextureEx(textureArray[2], Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
-					DrawTextureEx(textureArray[0], getPos(0, 0), 0, 1, WHITE);
-					DrawTextureEx(textureArray[1], getPos(1, 0), 0, 1, WHITE);
+					DrawTextureEx(game.assetsRepository.textures[2], Vector2Scale(screenDim, 0.2), 0, 1, WHITE);
+					DrawTextureEx(game.assetsRepository.textures[0], getPos(0, 0), 0, 1, WHITE);
+					DrawTextureEx(game.assetsRepository.textures[1], getPos(1, 0), 0, 1, WHITE);
 					for (int i = 0; i < 3; i++){
 						for (int j = 0; j < 9; j++) {
 							if (cursorSlot == i+ j * 3){
@@ -283,8 +298,9 @@ int main(void)
 		}
 		EndDrawing();
 	}
-	UnloadTextures(textureArray);
-	UnloadSounds(soundArray);
+//	UnloadTextures(textureArray);
+	//UnloadSounds(soundArray);
+	UnloadAllAssets(&game.assetsRepository);
 	CloseAudioDevice();
 	CloseWindow();
 	return 0;

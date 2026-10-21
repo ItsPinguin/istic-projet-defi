@@ -71,7 +71,7 @@ IntersectionData collide(GameData* game)
 	IntersectionData interPaddle = collidePaddle(game->ball, game->paddle);
 	IntersectionData interBrick = collideBricks(game->ball, &game->brickContainer);
 	IntersectionData interData = closestCollisionData(interPaddle, interBrick);
-	interData = closestCollisionData(interData, collideWall(game->ball, true));
+	interData = closestCollisionData(interData, collideWall(game->ball, game->inputData.bottomWall));
 
 	return interData;
 }
@@ -123,7 +123,11 @@ IntersectionData collideBricks(Ball b, BrickContainer* brickContainer) {
 }
 
 void checkVictoryAndChangeLevel(GameData* game) {
-	if (game->brickContainer.size == 0) {
+	if (game->inputData.shouldRestart) {
+		game->brickContainer = createLevel(game->level);
+		game->inputData.shouldRestart = false;
+	}
+	if (game->brickContainer.size == 0 || game->inputData.shouldRestart) {
 		game->level++;
 		game->brickContainer = createLevel(game->level);
 	}
@@ -139,13 +143,12 @@ void tryLaunchBall(GameData* game)
 	// TODO
 }
 
-void updateGame(GameData* game, float padInputMovement)
+void updateGame(GameData* game)
 {
+	updateInputData(&game->inputData, &game->ball.lastDrift);
 	moveBall(game);
-	movePaddle(&game->paddle, padInputMovement);
+	movePaddle(&game->paddle, game->inputData.paddleXMovement);
 	removeDestroyedBricks(&game->brickContainer,game);
-
-
 }
 
 

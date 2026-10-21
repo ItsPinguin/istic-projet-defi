@@ -9,6 +9,7 @@
 
 #include "EasingFunctions.h"
 #include "GeometryPrimitive.h"
+#include "AssetsManager.h"
 
 // ----------------
 // Effects inspirations from `Juice it or lose it` --> https://www.youtube.com/watch?v=Fy0aCDmgnxg
@@ -41,7 +42,7 @@ void drawPaddle(Paddle* paddle,Vector2 screenShake)
 
 }
 
-void drawBrick(Brick* b,Vector2 screenShake)
+void drawBrick(DrawingData* drawingData, Brick* b,Vector2 screenShake)
 {
 	int x = b->rect.topLeft.x + screenShake.x;
 	int y = b->rect.topLeft.y + screenShake.y;
@@ -53,6 +54,7 @@ void drawBrick(Brick* b,Vector2 screenShake)
 		) - 500.0;
 		//y += 100.0 * easeInCubic(0.5) - 100.0;
 	}
+	BeginTextureMode(drawingData->target);
 	DrawRectangle(
 		x, 
 		y, 
@@ -63,6 +65,9 @@ void drawBrick(Brick* b,Vector2 screenShake)
 
 	long timeSinceLastHit = clock() - b->lastHit;
 	bool shouldBlink = timeSinceLastHit < 600 && timeSinceLastHit % 200 < 100;
+	EndTextureMode();
+
+	BeginTextureMode(drawingData->bloom);
 	DrawRectangleLinesEx((Rectangle) { 
 		x, 
 		y, 
@@ -71,16 +76,17 @@ void drawBrick(Brick* b,Vector2 screenShake)
 		shouldBlink ? 4 : 2, 
 		shouldBlink ? WHITE : BLACK
 		);
+	EndTextureMode();
 }
 
 // ----------------
 
-void drawBricks(BrickContainer* bc, Vector2 screenShake)
+void drawBricks(DrawingData* drawingData, BrickContainer* bc, Vector2 screenShake)
 {
 	fadeBricks(bc, 0.1);
 	for (int i = 0; i< bc->size; i++)
 	{
-		drawBrick(&bc->bricks[i], screenShake);
+		drawBrick(drawingData, &bc->bricks[i], screenShake);
 	}
 
 }
@@ -144,10 +150,39 @@ void drawGame(GameData* game)
 	int screenShakeDuration = 150;
 	game->screenShake.x = max((rand() / (double)0x7fff) * ((game-> ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 	game->screenShake.y = max((rand() / (double)0x7fff) * ((game->	ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+	drawBricks(&game->drawingData, &game->brickContainer, game->screenShake);
 
-	drawBricks(&game->brickContainer, game->screenShake);
-	drawBall(&game->ball, game->screenShake);
+	DrawTextureRec(
+		game->drawingData.target.texture,
+		(Rectangle) {
+		0, 0,
+			(float)game->drawingData.target.texture.width,
+			(float)-game->drawingData.target.texture.height
+	}, (Vector2) { 0, 0 }, WHITE);
+
+	BeginShaderMode(game->assetsRepository.shaders[0]);
+		DrawTextureRec(
+			game->drawingData.bloom.texture, 
+			(Rectangle) { 0, 0, 
+				(float)game->drawingData.bloom.texture.width, 
+				(float)-game->drawingData.bloom.texture.height 
+		}, (Vector2) { 0, 0 }, WHITE);
+	EndShaderMode();
+
+
+	BeginDrawing();
+
+	drawBall(&game->ball, game->screenShake, rotation);
 	drawPaddle(&game->paddle, game->screenShake);
+
+	BeginTextureMode(game->drawingData.target);
+	ClearBackground(BLANK);
+	EndTextureMode();
+
+
+	BeginTextureMode(game->drawingData.bloom);
+	ClearBackground(BLANK);
+	EndTextureMode();
 }
 
 
