@@ -13,6 +13,7 @@ const char* imageFilename[] = {
     "poule2",
     "title",
     "volant",
+    "settings",
 
 };
 

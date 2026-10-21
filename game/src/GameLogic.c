@@ -3,8 +3,7 @@
 #include <time.h>
 
 #include "GameLogic.h" 
-#define HEIGHT 800
-#define WIDTH 600
+
 void movePaddle(Paddle* p, float paddleXMovement)
 {
 

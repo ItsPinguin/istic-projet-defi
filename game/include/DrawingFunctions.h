@@ -6,12 +6,13 @@
 //#include <raymath.h>
 
 #include "BrickbreakerData.h"
+#include "Button.h"
 
 
 // ----------------
 
 
-void drawBall(Ball* ball,Vector2 screenShake,int rotation);//, int rotation);
+void drawBall(Ball* ball,Vector2 screenShake);//, int rotation);
 void drawPaddle(Paddle* paddle, Vector2 screenShake);//, int rotation);
 void drawBrick(Brick* brick, Vector2 screenShake);//, int rotation);
 
@@ -42,5 +43,7 @@ void fadeBricks(BrickContainer* bc, float fadeValue);
 
 // ----------------
 
-void drawGame(GameData* game,int rotation); // A DECOMMENTER
-void DrawArrow(Triangle* tri, Rectangle* rect);
+void drawGame(GameData* game); // A DECOMMENTER
+void drawRotatingTexture(Texture2D* texture, Vector2 pos, int rotation);
+void drawButton(Button* button);
+void drawButtonRotating(Button* button);

@@ -21,6 +21,7 @@ typedef struct {
 	long lastBounce;
 	long lastDrift;
 	Texture2D* texture;
+	int rotation;
 } Ball;
 
 
@@ -120,6 +121,7 @@ typedef struct GameData {
 	int level;
 	int score;
 	AssetsPack pack;
+	char menu;
 } GameData;
 void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game);
 
@@ -145,3 +147,4 @@ typedef struct Triangle {
 	Vector2 v2;
 	Vector2 v3;
 }Triangle;
+void manageArrow(Triangle* tri, Rectangle* rect, char* menu);

@@ -5,6 +5,7 @@
 #include <time.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "Button.h"
 
 #include "EasingFunctions.h"
 #include "GeometryPrimitive.h"
@@ -14,7 +15,7 @@
 //
 // ----------------
 
-void drawBall(Ball* b, Vector2 screenShake,int rotation)
+void drawBall(Ball* b, Vector2 screenShake)
 {
 	//DrawTextureEx(b.texture, Vector2Add((Vector2) { b.radius, -b.radius }, Vector2Add(b.pos, screenShake)),0, b.radius * 0.004, WHITE);
 	// Define the rectangle defining where and how big the texture is drawn
@@ -27,7 +28,7 @@ void drawBall(Ball* b, Vector2 screenShake,int rotation)
 	Rectangle sourceRec = (Rectangle){ 0.0f, 0.0f, (float)b->texture->width, (float)b->texture->height };
 
 
-	DrawTexturePro(*(b->texture), sourceRec, destRec, origin, rotation, WHITE);
+	DrawTexturePro(*(b->texture), sourceRec, destRec, origin, b->rotation, WHITE);
 
 }
 
@@ -138,25 +139,62 @@ void drawRectangleWithText(const char* text, RectangleV rect, Color background) 
 // ----------------
 
 
-void drawGame(GameData* game,int rotation)
+void drawGame(GameData* game)
 {
 	int screenShakeDuration = 150;
 	game->screenShake.x = max((rand() / (double)0x7fff) * ((game-> ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 	game->screenShake.y = max((rand() / (double)0x7fff) * ((game->	ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
 
 	drawBricks(&game->brickContainer, game->screenShake);
-	drawBall(&game->ball, game->screenShake, rotation);
+	drawBall(&game->ball, game->screenShake);
 	drawPaddle(&game->paddle, game->screenShake);
 }
-void DrawArrow(Triangle* tri, Rectangle* rect) {
-	if (CheckCollisionPointTriangle(GetMousePosition(), tri->v1, tri->v2, tri->v3) || CheckCollisionPointRec(GetMousePosition(), *rect)) {
-		DrawRectangleRec(*rect, BLUE);
-		DrawTriangle(tri->v1, tri->v2, tri->v3, BLUE);
-	}
-	else {
-		DrawTriangle(tri->v1, tri->v2, tri->v3, RED);
-		DrawRectangleRec(*rect, RED);
 
-	}
 
+void drawRotatingTexture(Texture2D* texture, Vector2 pos,int rotation) {
+	Rectangle destRec = (Rectangle){ pos.x +texture->width / 2.0f,pos.y + texture->height/2.0f ,texture->width,texture->height };
+
+	// Define the origin relative to the destination rectangle (center rotation)
+	Vector2 origin = { destRec.width / 2.0f, destRec.height/2.0f };
+
+	// Define the s,ource rectangle (the part of the texture to use)
+	Rectangle sourceRec = (Rectangle){ 0.0f, 0.0f, (float)texture->width, (float)texture->height };
+
+
+	DrawTexturePro(*texture, sourceRec, destRec, origin, rotation, WHITE);
 }
+
+void drawButton(Button* button) {
+	if (button->isRendered) {
+		if (button->texture == 0) {
+			if (button->parameter == 2) {
+				if (CheckCollisionPointRec(GetMousePosition(),button->rect)){
+					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, (Color) { button->color.g + 100, button->color.g + 10,button->color.b + 10,button->color.a-100});
+				}
+				else { 
+					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, button->color); 
+				}
+			}
+			else {
+				if (button->parameter == true) {
+					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, LIME);
+				}else if (button->parameter == false) {
+					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, RED);
+				}
+			}
+			if (button->textInfo.text != 0) {
+				DrawText(button->textInfo.text, button->rect.x + button->textInfo.offsetX, button->rect.y + button->textInfo.offsetY, button->textInfo.fontSize, button->textInfo.textColor);
+			}
+		}
+		else {
+			DrawTexture(*button->texture, button->rect.x, button->rect.y ,RAYWHITE);
+		}
+	}
+}
+void drawButtonRotating(Button* button) {
+	if (CheckCollisionPointRec(GetMousePosition(), button->rect)) {
+		button->rotation += 2;
+	}drawRotatingTexture(button->texture, (Vector2) { button->rect.x, button->rect.y }, button->rotation);
+}
+
+

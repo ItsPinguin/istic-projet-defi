@@ -212,4 +212,17 @@ void ChangeAssetsPack(GameData* gd, AssetsPack* ap) {
 
 
 
+void manageArrow(Triangle* tri, Rectangle* rect,char* menu) {
+	if (CheckCollisionPointTriangle(GetMousePosition(), tri->v1, tri->v2, tri->v3) || CheckCollisionPointRec(GetMousePosition(), *rect)) {
+		DrawRectangleRec(*rect, BLUE);
+		DrawTriangle(tri->v1, tri->v2, tri->v3, BLUE);
+		if (IsMouseButtonDown(0)){
+			menu[0] = 'C';
+		}
+	}
+	else {
+		DrawTriangle(tri->v1, tri->v2, tri->v3, RED);
+		DrawRectangleRec(*rect, RED);
 
+	}
+}
