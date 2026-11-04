@@ -36,8 +36,7 @@ void drawBall(Ball* b, Vector2 screenShake)
 void drawPaddle(Paddle* paddle,Vector2 screenShake)
 {
 	DrawCircleSector((Vector2) { paddle->arc.center.x + screenShake.x, paddle->arc.center.y + screenShake.y }, paddle->arc.radius, paddle->arc.startAngleDegree, paddle->arc.endAngleDegree, 100, paddle->color);
-	//DrawTextureEx((Vector2) { paddle->arc.center.x + screenShake.x, paddle->arc.center.y + screenShake.y }, paddle->arc.radius, paddle->arc.startAngleDegree, paddle->arc.endAngleDegree, 100, paddle->color);
-
+	drawRotatingTexture(paddle->texture, (Vector2) { paddle->arc.center.x -2*paddle->circleRadius+ screenShake.x, paddle->arc.center.y - 2*paddle->circleRadius + screenShake.y }, 180);
 	//DrawTextureEx(paddle->texture, (Vector2) { paddle->arc.center.x+ paddle->arc.radius + screenShake.x, paddle->arc.center.y + screenShake.y }, 180, 2, WHITE);
 
 }
@@ -91,9 +90,12 @@ void drawBricks(DrawingData* drawingData, BrickContainer* bc, Vector2 screenShak
 
 }
 
-void drawBalls(BallContainer* bc)
+void drawBalls(BallContainer* bc, Vector2 screenShake)
 {
-	// TODO
+	for (int i = 0; i < bc->size; i++)
+	{
+		drawBall(&bc->balls[i], screenShake);
+	}
 }
 
 // ----------------
@@ -148,8 +150,11 @@ void drawRectangleWithText(const char* text, RectangleV rect, Color background) 
 void drawGame(GameData* game)
 {
 	int screenShakeDuration = 150;
-	game->screenShake.x = max((rand() / (double)0x7fff) * ((game-> ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
-	game->screenShake.y = max((rand() / (double)0x7fff) * ((game->	ball.lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+	for (int i = 0; i < game->ballContainer.size; i++)
+	{
+		game->screenShake.x = max((rand() / (double)0x7fff) * ((game->ballContainer.balls[i].lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+		game->screenShake.y = max((rand() / (double)0x7fff) * ((game->ballContainer.balls[i].lastBounce - clock() + screenShakeDuration) / (double)screenShakeDuration), 0) * 20;
+	}
 	drawBricks(&game->drawingData, &game->brickContainer, game->screenShake);
 
 	DrawTextureRec(
@@ -172,9 +177,9 @@ void drawGame(GameData* game)
 
 	BeginDrawing();
 
-	drawBall(&game->ball, game->screenShake);
-	drawPaddle(&game->paddle, game->screenShake);
+	drawBalls(&game->ballContainer.balls, game->screenShake);
 
+	drawPaddle(&game->paddle, game->screenShake);
 	BeginTextureMode(game->drawingData.target);
 	ClearBackground(BLANK);
 	EndTextureMode();
@@ -183,6 +188,8 @@ void drawGame(GameData* game)
 	BeginTextureMode(game->drawingData.bloom);
 	ClearBackground(BLANK);
 	EndTextureMode();
+	DrawFPS(10, 90);
+
 }
 
 
@@ -203,17 +210,19 @@ void drawButton(Button* button) {
 	if (button->isRendered) {
 		if (button->texture == 0) {
 			if (button->parameter == 2) {
-				if (CheckCollisionPointRec(GetMousePosition(),button->rect)){
-					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, (Color) { button->color.g + 100, button->color.g + 10,button->color.b + 10,button->color.a-100});
+				if (CheckCollisionPointRec(GetMousePosition(), button->rect)) {
+					SetMouseCursor(MOUSE_CURSOR_POINTING_HAND);
+					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, (Color) { button->color.g + 100, button->color.g + 10, button->color.b + 10, button->color.a - 100 });
 				}
-				else { 
-					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, button->color); 
+				else {
+					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, button->color);
 				}
 			}
 			else {
-				if (button->parameter == true) {
+				if (*(button->parameter) == 1) {
 					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, LIME);
-				}else if (button->parameter == false) {
+				}
+				else if (*(button->parameter) == 0) {
 					DrawRectangleRec((Rectangle) { button->rect.x, button->rect.y, button->rect.width, button->rect.height }, RED);
 				}
 			}
@@ -222,13 +231,16 @@ void drawButton(Button* button) {
 			}
 		}
 		else {
-			DrawTexture(*button->texture, button->rect.x, button->rect.y ,RAYWHITE);
+			DrawTexture(*button->texture, button->rect.x, button->rect.y, RAYWHITE);
 		}
 	}
 }
 void drawButtonRotating(Button* button) {
 	if (CheckCollisionPointRec(GetMousePosition(), button->rect)) {
+		SetMouseCursor(MOUSE_CURSOR_POINTING_HAND);
+
 		button->rotation += 2;
+
 	}drawRotatingTexture(button->texture, (Vector2) { button->rect.x, button->rect.y }, button->rotation);
 }
 

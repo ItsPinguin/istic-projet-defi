@@ -7,7 +7,7 @@
 void movePaddle(Paddle* p, float paddleXMovement)
 {
 
-	if (paddleXMovement == 0) {
+	if (paddleXMovement == 0 && p->isDriftOn==1) {
 		p->lastInput = clock();
 		p->velocity = p->velocity * (1 - p->friction);
 	}
@@ -16,11 +16,11 @@ void movePaddle(Paddle* p, float paddleXMovement)
 	}
 	p->arc.center.x += p->velocity * GetFrameTime() * p->speed;
 
-	if (p->arc.center.x- p->arc.radius < 0) {
-		p->arc.center.x = p->arc.radius;
+	if (p->arc.center.x- p->arc.radius*sin(p->arc.startAngleDegree-180) < 0) {
+		p->arc.center.x = p->arc.radius * sin(p->arc.startAngleDegree - 180);
 		}
-	else if (p->arc.center.x + p->arc.radius > GetScreenWidth()) {
-		p->arc.center.x = GetScreenWidth() - p->arc.radius;
+	else if (p->arc.center.x + p->arc.radius * sin(360- p->arc.endAngleDegree ) > GetScreenWidth()) {
+		p->arc.center.x = GetScreenWidth() - p->arc.radius * sin(360 - p->arc.endAngleDegree);
 	}
 }
 
@@ -36,54 +36,52 @@ MovingCircle ballAsMC(Ball b)
 	return mc;
 }
 
-void moveBall(GameData* game)
+void moveBall(GameData* game, int i)
 {	
-	float distanceAParcourir = game->ball.speed * GetFrameTime();
+	float distanceAParcourir = game->ballContainer.balls[i].speed * GetFrameTime();
 
 	while (distanceAParcourir > 0) {
-		IntersectionData inter = collide(game);
+		IntersectionData inter = collide(game, i);
 
 		if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
 		{
-			game->ball.pos = inter.intersectionPoint;
-			game->ball.velocity = inter.reflectedDirection;
+			game->ballContainer.balls[i].pos = inter.intersectionPoint;
+			game->ballContainer.balls[i].velocity = inter.reflectedDirection;
 
 			if (inter.hittenBrickOrNULL) {
 				game->score++;
 				inter.hittenBrickOrNULL->remainingHits--;
 				inter.hittenBrickOrNULL->color = BLANK;
 				inter.hittenBrickOrNULL->lastHit = clock();
-				game->ball.lastBounce = clock();
+				game->ballContainer.balls[i].lastBounce = clock();
 			}
-
 			distanceAParcourir -= inter.intersectionDistance;
-
 		}
 		else {
-			game->ball.pos = Vector2Add(game->ball.pos, Vector2Scale(game->ball.velocity, distanceAParcourir));
+			game->ballContainer.balls[i].pos = Vector2Add(game->ballContainer.balls[i].pos, Vector2Scale(game->ballContainer.balls[i].velocity, distanceAParcourir));
 			distanceAParcourir = 0;
 		}
 	}
 }
 
-IntersectionData collide(GameData* game)
+IntersectionData collide(GameData* game,int i)
 {
-	IntersectionData interPaddle = collidePaddle(game->ball, game->paddle);
-	IntersectionData interBrick = collideBricks(game->ball, &game->brickContainer);
+	IntersectionData interPaddle = collidePaddle(game->ballContainer.balls[i], game->paddle);
+	IntersectionData interBrick = collideBricks(game->ballContainer.balls[i], &game->brickContainer);
 	IntersectionData interData = closestCollisionData(interPaddle, interBrick);
-	interData = closestCollisionData(interData, collideWall(game->ball, game->inputData.bottomWall));
+	interData = closestCollisionData(interData, collideWall(game->ballContainer.balls[i], game->inputData.bottomWall));
 
 	return interData;
 }
 
-IntersectionData collideWall(Ball b, bool bottomWallOn)
+IntersectionData collideWall(Ball b, int bottomWallOn)
 {
 	MovingCircle mc = ballAsMC(b);
 	SegmentedRectangle walls = getSegments((RectangleV) { {0, 0}, { WIDTH, HEIGHT} });
 	IntersectionData inter = computeIntersectionVerticalSegmentCircle(mc, walls.left);
 	inter = closestCollisionData(inter, computeIntersectionVerticalSegmentCircle(mc, walls.right));
 	inter = closestCollisionData(inter, computeIntersectionHorizontalSegmentCircle(mc, walls.top));
-	if (bottomWallOn) {
+	if (bottomWallOn == 1) {
 		inter = closestCollisionData(inter, computeIntersectionHorizontalSegmentCircle(mc, walls.bottom));
 	} 
 
@@ -135,7 +133,10 @@ void checkVictoryAndChangeLevel(GameData* game) {
 
 void moveBalls(GameData* game)
 {
-	// TODO
+	for (int i = 0; i < game->ballContainer.size; i++)
+	{
+		moveBall(game,i );
+	}
 }
 
 void tryLaunchBall(GameData* game)
@@ -145,8 +146,8 @@ void tryLaunchBall(GameData* game)
 
 void updateGame(GameData* game)
 {
-	updateInputData(&game->inputData, &game->ball.lastDrift);
-	moveBall(game);
+	updateInputData(&game->inputData, &game->paddle.lastDrift);
+	moveBalls(game);
 	movePaddle(&game->paddle, game->inputData.paddleXMovement);
 	removeDestroyedBricks(&game->brickContainer,game);
 }

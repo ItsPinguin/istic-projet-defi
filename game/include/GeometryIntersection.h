@@ -25,8 +25,8 @@ IntersectionData createIntersectionData();
 // Renvois l'intersection la plus proche. On supposera qu'en cas de hasIntersection, les deux intersectionDistance sont positives.
 IntersectionData closestCollisionData(IntersectionData a, IntersectionData b);
 
-
-
+MovingPoint movingCircleToMovingPoint(MovingCircle ball);
+CircularArc circleOfRadius(Vector2 position, float radius);
 /*
  * Calcul d'intersection
  * 

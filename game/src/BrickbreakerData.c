@@ -4,7 +4,7 @@
 #include <stdlib.h>
 // ----------------
 
-Ball createBall(Vector2 startPos)
+Ball createBall(Vector2 startPos, AssetsPack* ap)
 {
 	Ball ball = {
 	.pos = {startPos.x,startPos.y},
@@ -14,8 +14,11 @@ Ball createBall(Vector2 startPos)
 	.speed = 100,
 	.friction = 0.9,
 	.lastBounce = clock() - 1000000,
-	.lastDrift = clock() - 1000000,
+
 	};
+	if (ap != 0) {
+		ball.texture = ap->ballTexture;
+	}
 	return ball;
 }
 
@@ -33,6 +36,8 @@ Paddle createPaddle()
 		.velocity = 0,
 		.speed = 400,
 		.color = RED,
+		.isDriftOn = 1,
+		.lastDrift = clock() - 1000000,
 	};
 	return paddle;
 }
@@ -100,23 +105,40 @@ void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game)
 
 BallContainer createBallContainer()
 {
-	BallContainer bc; // TODO
+	BallContainer bc = {
+		.size = 0,
+	};
 	return bc;
 }
 
 void addBall(BallContainer* ballContainer, Ball b)
-{
-	// TODO
+{	
+	if (ballContainer->size < BRICK_MAX_NUMBER) {
+		ballContainer->balls[ballContainer->size] = b;
+		ballContainer->size += 1;
+	}
 }
 
 void removeBall(BallContainer* ballContainer, int index)
 {
-	// TODO
+	if (0 <= index && index < ballContainer->size) {
+		ballContainer->balls[index] = ballContainer->balls[ballContainer->size - 1];
+		ballContainer->size -= 1;
+
+	}
 }
 
 void removeDeadBalls(BallContainer* ballContainer)
 {
-	// TODO
+	int i = 0;	
+	while (i < ballContainer->size) {
+		if (ballContainer->balls[i].pos.y <= 0) {
+			removeBall(ballContainer, i);
+		}
+		else {
+			i++;
+		}
+	}
 }
 
 
@@ -126,7 +148,7 @@ void removeDeadBalls(BallContainer* ballContainer)
 GameData createGame()
 {
 	GameData gd = (GameData){
-		.ball = createBall((Vector2) { 150, 700 }),
+		.ballContainer = createBallContainer(),
 		.brickContainer = createLevel1(),
 		.paddle = createPaddle(),
 		.screenShake = (Vector2) { 0, 0 },
@@ -134,12 +156,16 @@ GameData createGame()
 		.drawingData = createDrawingData(600, 800),
 		.inputData = createInputData(),
 		.menu = "C",
-	};
+		};
+	gd.ballContainer.balls[0].velocity = Vector2Normalize((Vector2) { -1.f, -0.2f });
+	addBall(&gd.ballContainer, createBall((Vector2) { 750, 150 },0));
+
 	gd.assetsRepository = createAssetsRepository(
-		gd.ball.radius, 
+		gd.ballContainer.balls[0].radius,	
 		(Vector2) {gd.drawingData.target.texture.width, gd.drawingData.target.texture.height}, 
-		(Vector2) {gd.paddle.box.dimension.x, gd.paddle.box.dimension.y});
-	gd.ball.texture = &gd.assetsRepository.textures[4];
+		(Vector2) {gd.paddle.box.dimension.x, gd.paddle.box.dimension.y}
+	);
+	gd.ballContainer.balls[0].texture = &gd.assetsRepository.textures[4];
 	gd.paddle.texture = &gd.assetsRepository.textures[5];
 
 	return gd;
@@ -159,7 +185,6 @@ DrawingData createDrawingData(int width, int height)
 
 Vector2 getPositionInArrayArrangement(Vector2 startPos, Vector2 brickSize, int line, int column)
 {
-
 	Vector2 temp = Vector2Add(startPos, Vector2Multiply(brickSize, (Vector2) { column, line}));
 	return temp;
 }
@@ -169,7 +194,6 @@ BrickContainer createLevel1()
 	BrickContainer bc =	createBrickContainer();
 	Vector2 startPos2 = { 100, 0 };
 	Vector2 size = { 100, 50 };
-	Vector2 pos;
 
 	for (int i = 0; i < NUMBER_OF_COLUMN; i++)
 	{
@@ -187,13 +211,10 @@ BrickContainer createLevel2()
 	BrickContainer bc = createBrickContainer();
 	Vector2 startPos2 = { 100, 0 };
 	Vector2 size = { 100, 50 };
-	Vector2 pos;
-
 	for (int i = 0; i < NUMBER_OF_COLUMN; i++)
 	{
 		for (int j = 0; j < NUMBER_OF_LINE; j++) {
 			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
-
 			addBrick(&bc, createBrick(pos, size, BLUE, 2));
 		}
 	}
@@ -205,14 +226,13 @@ BrickContainer createLevel(int level)
 	BrickContainer bc = createBrickContainer();
 	Vector2 startPos2 = { 100, 0 };
 	Vector2 size = { 100, 50 };
-	Vector2 pos;
 
 	for (int i = 0; i < NUMBER_OF_COLUMN; i++)
 	{
 		for (int j = 0; j < NUMBER_OF_LINE; j++) {
 			Vector2 pos = getPositionInArrayArrangement(startPos2, size, j, i);
-
 			addBrick(&bc, createBrick(pos, size, BLUE, level));
+			
 		}
 	}
 	return bc;
@@ -220,23 +240,25 @@ BrickContainer createLevel(int level)
 
 void ChangeAssetsPack(GameData* gd, AssetsPack* ap) {
 	gd->paddle.texture = ap->padTexture;
-	gd->ball.texture = ap->ballTexture;
+	for (int i = 0; i < gd->ballContainer.size; i++)
+	{
+		gd->ballContainer.balls[i].texture = ap->ballTexture;
+	}
 	gd->pack = *ap;
 }
 
 
 
-void manageArrow(Triangle* tri, Rectangle* rect,char* menu) {
+void manageArrow(Triangle* tri, Rectangle* rect,char* menu,char* lastMenu) {
 	if (CheckCollisionPointTriangle(GetMousePosition(), tri->v1, tri->v2, tri->v3) || CheckCollisionPointRec(GetMousePosition(), *rect)) {
 		DrawRectangleRec(*rect, BLUE);
 		DrawTriangle(tri->v1, tri->v2, tri->v3, BLUE);
 		if (IsMouseButtonDown(0)){
-			menu[0] = 'C';
+			menu[0] = *(lastMenu);
 		}
 	}
 	else {
 		DrawTriangle(tri->v1, tri->v2, tri->v3, RED);
 		DrawRectangleRec(*rect, RED);
-
 	}
 }
