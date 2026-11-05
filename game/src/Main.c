@@ -117,7 +117,9 @@ int main(void)
 	Button buttonSettingDriftOn = CreateButtonSettings(2, "Drift", &game.paddle.isDriftOn);
 	Button buttonSettingBottomWallOn = CreateButtonSettings(3, "Bottom wall", &game.inputData.bottomWall);
 	//addBall(&game.ballContainer, createBall((Vector2) { 160, 700 }, &voiturePack));
-	
+
+	#define NUMBER_OF_BUTTON_SETTINGS 3
+	Button* buttonSettingArray[NUMBER_OF_BUTTON_SETTINGS] = { &buttonSettingHitboxShow ,&buttonSettingDriftOn ,&buttonSettingBottomWallOn };
 	//--------------------------------------------------------------------------------------
 	// Game loop principale (code exécuté à chaque frame (60 fois par secondes))
 	//--------------------------------------------------------------------------------------
@@ -217,13 +219,10 @@ int main(void)
 				ChangeMenuWithButton(buttonSettings.rect, &menu, 'S');
 
 				manageArrow(&returnArrowTriangle, &returnArrowRect, &menu, &game.lastMenu);
-				ChangeSettingsWithButton(&buttonSettingHitboxShow);
-				ChangeSettingsWithButton(&buttonSettingDriftOn);
-				ChangeSettingsWithButton(&buttonSettingBottomWallOn);
-				drawButton(&buttonSettingHitboxShow);
-				drawButton(&buttonSettingDriftOn);
-				drawButton(&buttonSettingBottomWallOn);
-				
+				for (int i = 0; i < NUMBER_OF_BUTTON_SETTINGS-1; i++){
+					ChangeSettingsWithButton(buttonSettingArray[i]);
+					drawButton(buttonSettingArray[i]);
+				}				
 			}
 			if (strcmp(menu, "J") == 0 || strcmp(menu, "P") == 0) {
 				for (int i = 0; i < game.ballContainer.size; i++)
