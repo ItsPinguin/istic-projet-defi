@@ -15,6 +15,7 @@
 */
 #define HEIGHT 800
 #define WIDTH 600
+#define PORT "COM4"
 #include "raylib.h"
 #include "raymath.h"
 #include <stdio.h>
@@ -72,6 +73,8 @@ int main(void)
 	//Pack de texture possible : N-> Nourriture, V-> Voiture
 
 	GameData game = createGame();
+
+	game.sCom = startArduinoConnection(PORT, 9600);
 
 
 	//Ball
@@ -282,6 +285,7 @@ int main(void)
 //	UnloadTextures(game.assetsRepository.textures);
 	//UnloadSounds(soundArray);
 	UnloadAllAssets(&game.assetsRepository);
+	closeArduinoConnection(game.sCom);
 	CloseAudioDevice();
 	CloseWindow();
 	return 0;

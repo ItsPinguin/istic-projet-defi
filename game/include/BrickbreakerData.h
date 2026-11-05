@@ -132,6 +132,7 @@ typedef struct GameData {
 	AssetsPack pack;
 	InputData inputData;
 	char menu;
+	SerialCom sCom;
 } GameData;
 void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game);
 

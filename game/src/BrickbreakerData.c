@@ -29,9 +29,9 @@ Paddle createPaddle()
 	Paddle paddle = (Paddle){
 		.box = (RectangleV) { { 150,750 }, { 100,30 }},
 		.arc = (CircularArc) { { 150,750 },75,220,320 },
-		.friction = 0.075,
+		.friction = 0.275,
 		.velocity = 0,
-		.speed = 400,
+		.speed = 600,
 		.color = RED,
 	};
 	return paddle;

@@ -1,6 +1,9 @@
 #pragma once
 
 #include "Input.h"
+#include <stdio.h>
+#include "libserialport.h"
+#include "ArduinoComP1DEFI.h"
 
 InputData createInputData()
 {
@@ -18,10 +21,12 @@ void clearInputData(InputData* previousInput)
 	previousInput->ballMovement = (Vector2) { 0,0 };
 }
 
-void updateInputData(InputData* previousInput, int* drift)
+void updateInputData(InputData* previousInput, int* drift, SerialCom sCom)
 {
 	clearInputData(&*previousInput);
 	updateInputDataWithKeyBoard(&*previousInput, drift);
+	updateInputDataWithArduino(&*previousInput, sCom);
+	previousInput->paddleXMovement = fmax(fmin(previousInput->paddleXMovement, 1.0), -1.0);
 }
 
 
@@ -30,14 +35,14 @@ void updateInputDataWithKeyBoard(InputData* currentInput, int* drift)
 	bool left = IsKeyDown(KEY_LEFT);
 	bool right = IsKeyDown(KEY_RIGHT);
 	if (left && !right) {
-		currentInput->paddleXMovement = -1;
+		currentInput->paddleXMovement += -1;
 	}
 	else if (right && !left) {
-		currentInput->paddleXMovement = 1;
+		currentInput->paddleXMovement += 1;
 	}
 	else {
 		currentInput->paddleXMovement = 0;
-		drift = 1;
+		*drift = 1;
 	}
 
 	if (IsKeyPressed(KEY_B)) {
@@ -51,7 +56,12 @@ void updateInputDataWithKeyBoard(InputData* currentInput, int* drift)
 	
 void updateInputDataWithArduino(InputData* currentInput, SerialCom sCom)
 {
-	// TODO
+	char* message = arduinoReceiveLatestNewMsg(sCom, '<', '>');
+	if (!message) return;
+	int data_x;
+	int data_y;
+	int status = sscanf(message, "<%d,%d>", &data_x, &data_y);
+	currentInput->paddleXMovement += data_x / 512.0 - 1.0;
 }
 
 

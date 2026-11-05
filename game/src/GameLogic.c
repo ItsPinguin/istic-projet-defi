@@ -7,13 +7,14 @@
 void movePaddle(Paddle* p, float paddleXMovement)
 {
 
-	if (paddleXMovement == 0) {
+	if (-0.05 < paddleXMovement && paddleXMovement < 0.05) {
 		p->lastInput = clock();
 		p->velocity = p->velocity * (1 - p->friction);
 	}
 	else {
 		p->velocity = paddleXMovement;
 	}
+
 	p->arc.center.x += p->velocity * GetFrameTime() * p->speed;
 
 	if (p->arc.center.x- p->arc.radius < 0) {
@@ -145,7 +146,7 @@ void tryLaunchBall(GameData* game)
 
 void updateGame(GameData* game)
 {
-	updateInputData(&game->inputData, &game->ball.lastDrift);
+	updateInputData(&game->inputData, &game->ball.lastDrift, game->sCom);
 	moveBall(game);
 	movePaddle(&game->paddle, game->inputData.paddleXMovement);
 	removeDestroyedBricks(&game->brickContainer,game);
