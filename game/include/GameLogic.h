@@ -17,16 +17,16 @@ void movePaddle(Paddle* p, float paddleXMovement);
 MovingPoint ballAsMP(Ball b);
 
 // // Trandforme une balle en "MovingCircle"
-// MovingCircle ballAsMC(Ball b); // A DECOMMENTER 
+MovingCircle ballAsMC(Ball b); // A DECOMMENTER 
 
 // Déplace une balle. Plus tard, cette fonction mettera aussi à jour les briques tapées par la balle. 
-void moveBall(GameData* game);
+void moveBall(GameData* game, int i);
 
 // Calcule la première intersection entre la balle et l'environnement
-IntersectionData collide(GameData* game);
+IntersectionData collide(GameData* game, int i);
 
 // Calcule la première intersection entre la balle et les murs
-IntersectionData collideWall(Ball b, bool bottomWallOn);
+IntersectionData collideWall(Ball b, int bottomWallOn);
 
 // Calcule la première intersection entre la balle et la raquette (si elle existe)
 IntersectionData collidePaddle(Ball b, Paddle paddle);
@@ -40,9 +40,9 @@ IntersectionData collideBricks(Ball b, BrickContainer* brickContainer);
 void checkVictoryAndChangeLevel(GameData* game);
 
 // Déplace plusieurs balles
-// void moveBalls(GameData* game); // A DECOMMENTER 
+void moveBalls(GameData* game); // A DECOMMENTER 
 // Essaye de lancer une nouvelle balle à partir de la position de la raquette.
 // void tryLaunchBall(GameData* game);  // A DECOMMENTER 
 
 // Gère tout les aspects perméttant de mettre à jour la logique du jeu
-void updateGame(GameData* game, float padInputMovement);
+void updateGame(GameData* game);

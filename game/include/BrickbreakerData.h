@@ -20,14 +20,14 @@ typedef struct {
 	float speed;
 	float friction;
 	long lastBounce;
-	long lastDrift;
+
 	Texture2D* texture;
 	int rotation;
 } Ball;
 
 
 // Créer une balle avec les paramètres par défaut à la position indiquée.
-Ball createBall(Vector2 startPos);
+Ball createBall(Vector2 startPos, AssetsPack* ap);
 
 
 // Paddle
@@ -41,6 +41,8 @@ typedef struct Paddle {
 	Texture2D* texture;
 	Color color;
 	float circleRadius;
+	int isDriftOn;
+	long lastDrift;
 } Paddle;
 // Créer une raqutte avec les paramètres par défaut.
 Paddle createPaddle(); // A DECOMMENTER
@@ -60,7 +62,7 @@ typedef struct {
 // Créer une brick avec les paramètres par défaut à la position indiquée et de taille indiquée.
 
 // ----------------
-
+Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits);
 // Nombre max de briques
 #define NUMBER_OF_COLUMN 4
 #define NUMBER_OF_LINE 10
@@ -99,14 +101,14 @@ typedef struct {
 } BallContainer;
 
 // Créer un BallContainer vide
-// BallContainer createBallContainer(); // A DECOMMENTER 
+BallContainer createBallContainer(); // A DECOMMENTER 
 // Ajoute une Ball dans un BallContainer
-// void addBall(BallContainer* ballContainer, Ball b); // A DECOMMENTER 
+void addBall(BallContainer* ballContainer, Ball b); // A DECOMMENTER 
 // Supprime la Ball situé à l'indice donné
-// void removeBall(BallContainer* ballContainer, int index); // A DECOMMENTER 
+void removeBall(BallContainer* ballContainer, int index); // A DECOMMENTER 
 
 // Supprime les balles marquées 'toRemove'
-// void removeDeadBalls(BallContainer* ballContainer); // A DECOMMENTER 
+void removeDeadBalls(BallContainer* ballContainer); // A DECOMMENTER 
 
 
 // ----------------
@@ -121,7 +123,7 @@ DrawingData createDrawingData(int width, int height);
 
 // Structure principale contenant quasiment toutes les données du jeu
 typedef struct GameData {
-	Ball ball;
+	BallContainer ballContainer;
 	BrickContainer brickContainer;
 	Paddle paddle;
 	Vector2 screenShake;
@@ -132,6 +134,7 @@ typedef struct GameData {
 	AssetsPack pack;
 	InputData inputData;
 	char menu;
+	char lastMenu;
 	SerialCom sCom;
 } GameData;
 void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game);
@@ -158,4 +161,4 @@ typedef struct Triangle {
 	Vector2 v2;
 	Vector2 v3;
 }Triangle;
-void manageArrow(Triangle* tri, Rectangle* rect, char* menu);
+void manageArrow(Triangle* tri, Rectangle* rect, char* menu, char* lastMenu);

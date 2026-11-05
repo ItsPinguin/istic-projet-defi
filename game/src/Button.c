@@ -17,6 +17,8 @@ Button CreateButtonWithText(float x, float y, float width, float height, Color c
 
 void ChangeMenuWithButton(Rectangle buttonRect, char* menu, char newMenu) {
 	if (CheckCollisionPointRec(GetMousePosition(), buttonRect)) {
+		SetMouseCursor(MOUSE_CURSOR_POINTING_HAND);
+
 		if (IsMouseButtonPressed(0))
 		{
 			menu[0] = newMenu;
@@ -25,14 +27,14 @@ void ChangeMenuWithButton(Rectangle buttonRect, char* menu, char newMenu) {
 }
 void ChangeSettingsWithButton(Button* button) {
 	if (CheckCollisionPointRec(GetMousePosition(), button->rect)) {
-		if (IsMouseButtonPressed(0)){
-			
-			button->parameter = !button->parameter;
+		SetMouseCursor(MOUSE_CURSOR_POINTING_HAND);
+		if (IsMouseButtonPressed(0)) {
+			*(button->parameter) = !(*button->parameter);
 		}
-	}
+	}	
 }
 
-Button CreateButtonSettings(int id, char name[10], bool parameter) {
+Button CreateButtonSettings(int id, char name[100], int* parameter) {
 
 	Button temp = CreateButtonWithText((WIDTH * (9.f / 10.f)) - 10.f,  WIDTH / 7.5 * id , WIDTH / 10.f, WIDTH / 10.f, GREEN, (ButtonText) { -WIDTH * (9.f / 10.f) +20, 15, 30, BLACK, 0});
 	strncpy(temp.textInfo.text, name, sizeof(temp.textInfo.text) - 1);

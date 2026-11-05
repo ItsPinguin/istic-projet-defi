@@ -14,14 +14,11 @@
 
 void drawBall(Ball* ball,Vector2 screenShake);//, int rotation);
 void drawPaddle(Paddle* paddle, Vector2 screenShake);//, int rotation);
-void drawBrick(DrawingData* drawingData, Brick* b, Vector2 screenShake);//, int rotation);
-
-void drawBricks(BrickContainer* bc, Vector2 screenShake);//, int rotation);
-
+void drawBrick(DrawingData* drawingData, Brick* b, Vector2 screenShake);//, int rotation);	
 // ----------------
 
-void drawBricks(BrickContainer* bc);
-// void drawBalls(BallContainer * bc); // A DECOMMENTER
+void drawBricks(DrawingData* drawingData, BrickContainer* bc, Vector2 screenShake);
+void drawBalls(BallContainer* bc, Vector2 screenShake);
 
 // ----------------
 
