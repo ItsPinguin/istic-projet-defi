@@ -12,7 +12,7 @@
 #include "ArduinoComP1DEFI.h"
 
 
-#ifdef __WIN64__
+#if defined _WIN32 || defined __WIN64__
 #include "libserialport.h"
 
 

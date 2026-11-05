@@ -22,9 +22,9 @@ InputData createInputData();
 void clearInputData(InputData* previousInput);
 
 // Met à jours les input selon l'état du clavier et de la carte arduino
-void updateInputData(InputData* previousInput, int* drift);
+void updateInputData(InputData* previousInput, int* drift, SerialCom sCom);
 
 // Met à jours les input selon l'état du clavier
 void updateInputDataWithKeyBoard(InputData* currentInput,int* drift);
 // Met à jours les input selon l'état de la carte arduino
-// void updateInputDataWithArduino(InputData* currentInput, SerialCom sCom); // A DECOMMENTER
+void updateInputDataWithArduino(InputData* currentInput, SerialCom sCom); // A DECOMMENTER
