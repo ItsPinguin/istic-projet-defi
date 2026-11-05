@@ -216,21 +216,10 @@ int main(void)
 				ChangeMenuWithButton(buttonSettings.rect, &menu, 'S');
 
 				manageArrow(&returnArrowTriangle, &returnArrowRect, &menu, &game.lastMenu);
-			for (int i = 0; i < NUMBER_OF_BUTTON_SETTINGS-1; i++)
-			{
-				ChangeSettingsWithButton(buttonSettingArray[i]);
-				drawButton(buttonSettingArray[i]);
-
-			}
-				ChangeSettingsWithButton(&buttonSettingHitboxShow);
-				drawButton(&buttonSettingHitboxShow);
-
-				ChangeSettingsWithButton(&buttonSettingDriftOn);
-				drawButton(&buttonSettingDriftOn);
-
-				ChangeSettingsWithButton(&buttonSettingBottomWallOn);
-				drawButton(&buttonSettingBottomWallOn);
-				
+				for (int i = 0; i < NUMBER_OF_BUTTON_SETTINGS-1; i++){
+					ChangeSettingsWithButton(buttonSettingArray[i]);
+					drawButton(buttonSettingArray[i]);
+				}				
 			}
 			if (strcmp(menu, "J") == 0 || strcmp(menu, "P") == 0) {
 				for (int i = 0; i < game.ballContainer.size; i++)
