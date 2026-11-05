@@ -20,18 +20,6 @@
 // Global variable :( for error handling
 int abortCurrentOperation = 0;
 
-typedef struct ArduinoComData {
-	char portName[20];
-	struct sp_port* port;
-	struct sp_port_config* config;
-	int baudrate;
-	int ok;
-	char* receiveBuffer;
-	char* temporaryReceiveBuffer;
-	int bufferSize;
-	int posInTempBuffer;
-} ArduinoComData;
-
 /* Helper function to give a name for each parity mode. */
 const char* parity_name(enum sp_parity parity)
 {

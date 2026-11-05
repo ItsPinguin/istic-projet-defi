@@ -147,8 +147,8 @@ void tryLaunchBall(GameData* game)
 
 void updateGame(GameData* game)
 {
-	updateInputData(&game->inputData, &game->ball.lastDrift);
-	moveBall(game);
+	updateInputData(&game->inputData, &game->paddle.lastDrift, game->sCom);
+	moveBalls(game);
 	movePaddle(&game->paddle, game->inputData.paddleXMovement);
 	removeDestroyedBricks(&game->brickContainer,game);
 }
