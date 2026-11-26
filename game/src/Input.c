@@ -25,7 +25,7 @@ void updateInputData(InputData* previousInput, int* drift, SerialCom sCom)
 {
 	clearInputData(&*previousInput);
 	updateInputDataWithKeyBoard(&*previousInput, drift);
-	updateInputDataWithArduino(&*previousInput, sCom);
+	//updateInputDataWithArduino(&*previousInput, sCom);
 	previousInput->paddleXMovement = fmax(fmin(previousInput->paddleXMovement, 1.0), -1.0);
 }
 

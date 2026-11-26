@@ -2,7 +2,7 @@
 
 #include <raylib.h>
 #include <raymath.h>
-#define NUMBER_OF_IMAGES 9
+#define NUMBER_OF_IMAGES 10
 #define NUMBER_OF_SOUNDS 4
 #define NUMBER_OF_SHADERS 2
 

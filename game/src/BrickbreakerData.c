@@ -1,7 +1,9 @@
+#include "Constant.h"
 #include "BrickbreakerData.h"
 #include "DrawingFunctions.h"
 #include <time.h>
 #include <stdlib.h>
+#include <string.h>
 // ----------------
 
 Ball createBall(Vector2 startPos, AssetsPack* ap)
@@ -151,11 +153,14 @@ GameData createGame()
 		.ballContainer = createBallContainer(),
 		.brickContainer = createLevel1(),
 		.paddle = createPaddle(),
-		.screenShake = (Vector2) { 0, 0 },
+		.screenShake = (Vector2){ 0, 0 },
 		.level = 1,
 		.drawingData = createDrawingData(600, 800),
 		.inputData = createInputData(),
-		.menu = "C",
+		.menu = "Start",
+		.lastMenu = "Start",
+		.sCom = startArduinoConnection(PORT, 9600),
+		.gameState = 1,
 		};
 	gd.ballContainer.balls[0].velocity = Vector2Normalize((Vector2) { -1.f, -0.2f });
 	addBall(&gd.ballContainer, createBall((Vector2) { 750, 150 },0));
@@ -249,16 +254,3 @@ void ChangeAssetsPack(GameData* gd, AssetsPack* ap) {
 
 
 
-void manageArrow(Triangle* tri, Rectangle* rect,char* menu,char* lastMenu) {
-	if (CheckCollisionPointTriangle(GetMousePosition(), tri->v1, tri->v2, tri->v3) || CheckCollisionPointRec(GetMousePosition(), *rect)) {
-		DrawRectangleRec(*rect, BLUE);
-		DrawTriangle(tri->v1, tri->v2, tri->v3, BLUE);
-		if (IsMouseButtonDown(0)){
-			menu[0] = *(lastMenu);
-		}
-	}
-	else {
-		DrawTriangle(tri->v1, tri->v2, tri->v3, RED);
-		DrawRectangleRec(*rect, RED);
-	}
-}

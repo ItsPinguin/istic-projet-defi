@@ -39,18 +39,17 @@ MovingCircle ballAsMC(Ball b)
 
 void moveBall(GameData* game, int i)
 {	
-	float distanceAParcourir = game->ballContainer.balls[i].speed * GetFrameTime();
+	float distanceAParcourir = game->ballContainer.balls[i].speed*GetFrameTime();
 
 	while (distanceAParcourir > 0) {
 		IntersectionData inter = collide(game, i);
-
 		if (inter.hasIntersection && inter.intersectionDistance <= distanceAParcourir)
 		{
 			game->ballContainer.balls[i].pos = inter.intersectionPoint;
 			game->ballContainer.balls[i].velocity = inter.reflectedDirection;
-
 			if (inter.hittenBrickOrNULL) {
 				game->score++;
+				game->ballContainer.balls[i].speed = game->ballContainer.balls[i].speed * 2.05;
 				inter.hittenBrickOrNULL->remainingHits--;
 				inter.hittenBrickOrNULL->color = BLANK;
 				inter.hittenBrickOrNULL->lastHit = clock();
@@ -71,7 +70,7 @@ IntersectionData collide(GameData* game,int i)
 	IntersectionData interBrick = collideBricks(game->ballContainer.balls[i], &game->brickContainer);
 	IntersectionData interData = closestCollisionData(interPaddle, interBrick);
 	interData = closestCollisionData(interData, collideWall(game->ballContainer.balls[i], game->inputData.bottomWall));
-
+	
 	return interData;
 }
 
@@ -136,7 +135,7 @@ void moveBalls(GameData* game)
 {
 	for (int i = 0; i < game->ballContainer.size; i++)
 	{
-		moveBall(game,i );
+		moveBall(game, i);
 	}
 }
 
@@ -147,9 +146,10 @@ void tryLaunchBall(GameData* game)
 
 void updateGame(GameData* game)
 {
-	updateInputData(&game->inputData, &game->ball.lastDrift);
-	moveBall(game);
+
+	updateInputData(&game->inputData, &game->paddle.lastDrift,game->sCom);
 	movePaddle(&game->paddle, game->inputData.paddleXMovement);
+	moveBalls(game);
 	removeDestroyedBricks(&game->brickContainer,game);
 }
 

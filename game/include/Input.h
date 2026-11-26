@@ -8,7 +8,7 @@
  * Ce fichier contient tout le nécessaire pour gérer les entrées utilisateur
  */
 
-typedef struct {
+typedef struct InputData {
 	float paddleXMovement;	// fleche gauche / fleche droite
 	// Cheat
 	Vector2 ballMovement;	// zqsd

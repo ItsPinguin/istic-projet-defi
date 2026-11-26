@@ -7,10 +7,11 @@ const char* imageFilename[] = {
     "kebab",
     "inventory",
     "saucisson",
-    "volant2",
+    "volant",
     "poule2",
     "title",
-    "volant",
+    "volant2",
+    "settings-inverted",
     "settings",
 
 };
@@ -42,6 +43,7 @@ AssetsRepository createAssetsRepository(float ballRadius, Vector2 screen, Vector
     ResizeForBall(&repo.images[4], ballRadius);
     ResizeForBall(&repo.images[7], ballRadius);
     ImageResize(&repo.images[8], WIDTH / 16, WIDTH / 16);
+    ImageResize(&repo.images[9], WIDTH / 16, WIDTH / 16);
 
     //ResizeForBall(&repo.images[7], ballRadius);
 

@@ -44,3 +44,6 @@ void drawGame(GameData* game); // A DECOMMENTER
 void drawRotatingTexture(Texture2D* texture, Vector2 pos, int rotation);
 void drawButton(Button* button);
 void drawButtonRotating(Button* button);
+void DrawTexts(GameData* game);
+void DrawTheJeu(GameData* game, Shader shader, RenderTexture2D target, Button* buttonSettingArray, Button* ButtonArray, int cursorSlot);
+void Fading(int* isScreenFading, int* screenFadingIncrement);

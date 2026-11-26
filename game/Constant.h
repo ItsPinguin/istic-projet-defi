@@ -1,0 +1,11 @@
+#pragma once
+#define HEIGHT 800
+#define WIDTH 600
+#define NUMBER_OF_COLUMN 4
+#define NUMBER_OF_LINE 10
+#define BRICK_MAX_NUMBER ((NUMBER_OF_COLUMN)*(NUMBER_OF_LINE))
+#define PORT "COM4"
+#define NUMBER_OF_BUTTON_SETTINGS 4
+
+
+

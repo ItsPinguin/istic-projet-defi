@@ -1,6 +1,5 @@
 #pragma once
-#define HEIGHT 800.0
-#define WIDTH 600.0
+#include "Constant.h"
 #include <raylib.h>
 #include <raymath.h>
 

@@ -6,13 +6,13 @@
 #include "GeometryPrimitive.h"
 #include "Input.h"
 #include "AssetsManager.h"
-
+#include "Constant.h"
 /*
  * Ce fichier contient les structures de données principales de notre jeu
  */
 
 // Ball
-typedef struct {
+typedef struct Ball {
 	Vector2 pos ;
 	Vector2 velocity;
 	float radius ;
@@ -50,7 +50,7 @@ Paddle createPaddle(); // A DECOMMENTER
 // ----------------
 
 // Brick
-typedef struct {
+typedef struct Brick {
 	RectangleV rect;
 	Color color;
 	int remainingHits;
@@ -64,14 +64,12 @@ typedef struct {
 // ----------------
 Brick createBrick(Vector2 topLeft, Vector2 size, Color color, int remainingHits);
 // Nombre max de briques
-#define NUMBER_OF_COLUMN 4
-#define NUMBER_OF_LINE 10
-#define BRICK_MAX_NUMBER NUMBER_OF_COLUMN*NUMBER_OF_LINE
+
 
 /* Conteneur de brique 
  * Celui-ci contient un tableau de briques (bricks) et la taille de ce tableau (size)
  */
-typedef struct {
+typedef struct BrickContainer {
 	Brick bricks[BRICK_MAX_NUMBER];
 	int size;
 } BrickContainer;
@@ -95,7 +93,7 @@ void removeBrick(BrickContainer* brickContainer, int index);
 /* Conteneur de balles
  * Celui-ci contient un tableau de balles (balls) et la taille de ce tableau (size)
  */
-typedef struct {
+typedef struct BallContainer {
 	Ball balls[BALL_MAX_NUMBER];
 	int size;
 } BallContainer;
@@ -133,9 +131,11 @@ typedef struct GameData {
 	int score;
 	AssetsPack pack;
 	InputData inputData;
-	char menu;
-	char lastMenu;
+	char* menu;
+	char* lastMenu;
 	SerialCom sCom;
+	int timeSinceLastMenuChange;
+	int gameState;
 } GameData;
 void removeDestroyedBricks(BrickContainer* brickContainer, GameData* game);
 
@@ -156,9 +156,3 @@ BrickContainer createLevel(int level); // A DECOMMENTER
 
 void ChangeAssetsPack(GameData* gd, AssetsPack* ap);
 
-typedef struct Triangle {
-	Vector2 v1;
-	Vector2 v2;
-	Vector2 v3;
-}Triangle;
-void manageArrow(Triangle* tri, Rectangle* rect, char* menu, char* lastMenu);
