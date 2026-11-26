@@ -5,7 +5,18 @@
 
 /** Structure annonyme qui contient les données de la connection. 
     Vous n'avez pas besoin de vous en soucier. */
-struct ArduinoComData;
+
+typedef struct ArduinoComData {
+	char portName[20];
+	struct sp_port* port;
+	struct sp_port_config* config;
+	int baudrate;
+	int ok;
+	char* receiveBuffer;
+	char* temporaryReceiveBuffer;
+	int bufferSize;
+	int posInTempBuffer;
+} ArduinoComData;
 
 /** Structure SerialCom.
     C'est la donnée que vous aller passer aux différentes fonctions. */

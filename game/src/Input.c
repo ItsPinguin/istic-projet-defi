@@ -56,6 +56,7 @@ void updateInputDataWithKeyBoard(InputData* currentInput, int* drift)
 	
 void updateInputDataWithArduino(InputData* currentInput, SerialCom sCom)
 {
+	if (sCom.p_aCom->ok != 1) return;
 	char* message = arduinoReceiveLatestNewMsg(sCom, '<', '>');
 	if (!message) return;
 	int data_x;
