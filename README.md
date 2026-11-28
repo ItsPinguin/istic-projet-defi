@@ -1,10 +1,10 @@
 # Projet 1 - Martin et Yann
 Voila notre projet, nous avons peut-être été un peu loin mais cela en valait le coup.
 ## Mouvement et fonctionnalité 
-    Mouvement : 
-    - Q : aller a gauche
-    - D : aller a droite
-    Fonctionnalité : 
-    - Bouton :
-        -Menu settings avec plein de différentes façon de changer le jeu.
-        -Idée révolutionnaire (Quand vous jouez avec se mode activé il faut avoir 10 points et appuyé sur espace pour augmenté le nombre de balle par 1 et la vitesse des balles dépends aussi du nombre de points. )
+Mouvement : 
+- Q : aller a gauche
+- D : aller a droite
+Fonctionnalité : 
+- Bouton :
+    -Menu settings avec plein de différentes façon de changer le jeu.
+    -Idée révolutionnaire (Quand vous jouez avec se mode activé il faut avoir 10 points et appuyé sur espace pour augmenté le nombre de balle par 1 et la vitesse des balles dépends aussi du nombre de points. )
